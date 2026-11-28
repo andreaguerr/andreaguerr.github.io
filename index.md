@@ -93,22 +93,22 @@ description: "Andrea Guerrieri, Lecturer and Royal Society University Research F
 
   <section class="smx-panel" aria-labelledby="smx-title">
     <div class="smx-copy">
-      <p class="eyebrow">A new project · checked by a machine</p>
+      <p class="eyebrow">Projects on the S-matrix bootstrap</p>
       <h2 id="smx-title">The S-matrix Bootstrap</h2>
-      <p class="smx-lead">Do the assumptions of the bootstrap follow from the axioms of quantum field theory?</p>
-      <p>Starting from the Wightman axioms in 1+1 dimensions, and in parallel from an assumed analyticity domain, each step is proved and checked by the Lean proof assistant. A live map of what is proved is coming soon.</p>
+      <p class="smx-lead">What can unitarity, analyticity and crossing tell us about scattering?</p>
+      <p>A home for my projects on the S-matrix bootstrap. The first one asks whether the assumptions of the bootstrap follow from the axioms of quantum field theory, and checks every step with the Lean proof assistant, with a live map of what is proved.</p>
       <a class="button smx-button" href="https://smatrixbootstrap.com">Explore smatrixbootstrap.com <span class="arrow" aria-hidden="true"></span></a>
     </div>
     <svg class="smx-visual" viewBox="0 0 300 260" aria-hidden="true">
-      <g stroke="#9aa7a3" stroke-width="3" stroke-linecap="round"><line x1="40" y1="250" x2="40" y2="20"/><line x1="120" y1="250" x2="120" y2="20"/><line x1="180" y1="250" x2="180" y2="90"/><line x1="260" y1="250" x2="260" y2="90"/></g>
-      <g fill="#2f7d5b"><rect x="44" y="230" width="72" height="14" rx="3"/><rect x="44" y="206" width="72" height="14" rx="3"/><rect x="44" y="182" width="72" height="14" rx="3"/><rect x="44" y="158" width="72" height="14" rx="3"/><rect x="44" y="134" width="72" height="14" rx="3"/><rect x="44" y="110" width="72" height="14" rx="3"/><rect x="44" y="86" width="72" height="14" rx="3"/></g>
-      <rect x="44" y="62" width="72" height="14" rx="3" fill="#c98a1b"/>
-      <g fill="#c9cfc9"><rect x="44" y="38" width="72" height="14" rx="3"/></g>
-      <g fill="#2f7d5b"><rect x="184" y="230" width="72" height="14" rx="3"/><rect x="184" y="206" width="72" height="14" rx="3"/><rect x="184" y="182" width="72" height="14" rx="3"/><rect x="184" y="158" width="72" height="14" rx="3"/><rect x="184" y="134" width="72" height="14" rx="3"/></g>
-      <rect x="184" y="110" width="72" height="14" rx="3" fill="#c98a1b"/>
-      <path d="M120 69 Q150 160 180 141" fill="none" stroke="#b8475a" stroke-width="3.5"/>
-      <path d="M120 55 Q150 146 180 127" fill="none" stroke="#b8475a" stroke-width="1.2"/>
-      <text x="150" y="182" text-anchor="middle" font-size="11" fill="#b8475a" font-family="Georgia, serif" font-style="italic">the bridge</text>
+      <defs><radialGradient id="smx-blob" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2a4fbf" stop-opacity=".45"/><stop offset=".6" stop-color="#2a4fbf" stop-opacity=".12"/><stop offset="1" stop-color="#2a4fbf" stop-opacity="0"/></radialGradient></defs>
+      <g stroke-width="2.6" stroke-linecap="round" stroke-opacity=".55">
+        <line x1="22" y1="150" x2="128" y2="132" stroke="#2f7d5b"/><line x1="278" y1="110" x2="172" y2="128" stroke="#2f7d5b"/>
+        <line x1="150" y1="130" x2="226" y2="28" stroke="#b8475a"/><line x1="150" y1="130" x2="70" y2="238" stroke="#b8475a"/><line x1="150" y1="130" x2="262" y2="214" stroke="#c98a1b"/>
+      </g>
+      <circle cx="150" cy="130" r="62" fill="url(#smx-blob)"/>
+      <circle cx="150" cy="130" r="26" fill="#faf9f6" stroke="#2a4fbf" stroke-width="2.4"/>
+      <text x="150" y="139" text-anchor="middle" font-size="24" font-style="italic" font-weight="600" font-family="Georgia, serif" fill="#2a4fbf">S</text>
+      <g><circle cx="22" cy="150" r="6" fill="#2f7d5b"/><circle cx="278" cy="110" r="6" fill="#2f7d5b"/><circle cx="226" cy="28" r="6" fill="#b8475a"/><circle cx="70" cy="238" r="6" fill="#b8475a"/><circle cx="262" cy="214" r="6" fill="#c98a1b"/></g>
     </svg>
   </section>
 
