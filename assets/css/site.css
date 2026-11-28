@@ -273,3 +273,12 @@ main:focus { outline: none; }
   .site-footer { margin-top: 28px; padding: 20px 0 0; }
   .footer-main { display: block; }
 }
+
+/* smatrixbootstrap.com box on the homepage (2026-11-28) */
+.smx-panel { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; margin: 0 0 72px; padding: 49px 52px; background: var(--wash); border: 1px solid var(--line); border-radius: 3px; }
+.smx-panel h2 { font-size: 53px; }
+.smx-lead { margin-top: 12px; font: 23px/1.5 var(--serif); letter-spacing: -.02em; }
+.smx-copy > p:not(.eyebrow):not(.smx-lead) { margin-top: 17px; max-width: 470px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.smx-button { margin-top: 27px; background: var(--teal); color: var(--paper); }
+.smx-visual { width: 100%; max-width: 320px; margin-inline: auto; }
+@media (max-width: 760px) { .smx-panel { display: block; padding: 31px 26px 27px; } .smx-panel h2 { font-size: 45px; } .smx-visual { margin-top: 24px; } }

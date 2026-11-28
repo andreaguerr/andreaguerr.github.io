@@ -91,6 +91,27 @@ description: "Andrea Guerrieri, Lecturer and Royal Society University Research F
     </div>
   </section>
 
+  <section class="smx-panel" aria-labelledby="smx-title">
+    <div class="smx-copy">
+      <p class="eyebrow">A new project · checked by a machine</p>
+      <h2 id="smx-title">The S-matrix Bootstrap</h2>
+      <p class="smx-lead">Do the assumptions of the bootstrap follow from the axioms of quantum field theory?</p>
+      <p>Starting from the Wightman axioms in 1+1 dimensions, and in parallel from an assumed analyticity domain, each step is proved and checked by the Lean proof assistant. A live map of what is proved is coming soon.</p>
+      <a class="button smx-button" href="https://smatrixbootstrap.com">Explore smatrixbootstrap.com <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+    <svg class="smx-visual" viewBox="0 0 300 260" aria-hidden="true">
+      <g stroke="#9aa7a3" stroke-width="3" stroke-linecap="round"><line x1="40" y1="250" x2="40" y2="20"/><line x1="120" y1="250" x2="120" y2="20"/><line x1="180" y1="250" x2="180" y2="90"/><line x1="260" y1="250" x2="260" y2="90"/></g>
+      <g fill="#2f7d5b"><rect x="44" y="230" width="72" height="14" rx="3"/><rect x="44" y="206" width="72" height="14" rx="3"/><rect x="44" y="182" width="72" height="14" rx="3"/><rect x="44" y="158" width="72" height="14" rx="3"/><rect x="44" y="134" width="72" height="14" rx="3"/><rect x="44" y="110" width="72" height="14" rx="3"/><rect x="44" y="86" width="72" height="14" rx="3"/></g>
+      <rect x="44" y="62" width="72" height="14" rx="3" fill="#c98a1b"/>
+      <g fill="#c9cfc9"><rect x="44" y="38" width="72" height="14" rx="3"/></g>
+      <g fill="#2f7d5b"><rect x="184" y="230" width="72" height="14" rx="3"/><rect x="184" y="206" width="72" height="14" rx="3"/><rect x="184" y="182" width="72" height="14" rx="3"/><rect x="184" y="158" width="72" height="14" rx="3"/><rect x="184" y="134" width="72" height="14" rx="3"/></g>
+      <rect x="184" y="110" width="72" height="14" rx="3" fill="#c98a1b"/>
+      <path d="M120 69 Q150 160 180 141" fill="none" stroke="#b8475a" stroke-width="3.5"/>
+      <path d="M120 55 Q150 146 180 127" fill="none" stroke="#b8475a" stroke-width="1.2"/>
+      <text x="150" y="182" text-anchor="middle" font-size="11" fill="#b8475a" font-family="Georgia, serif" font-style="italic">the bridge</text>
+    </svg>
+  </section>
+
   <section class="section activity-section" aria-labelledby="activity-title">
     <div class="section-heading">
       <div><p class="eyebrow">Sharing ideas</p><h2 id="activity-title">Lectures &amp; recent activity</h2></div>
