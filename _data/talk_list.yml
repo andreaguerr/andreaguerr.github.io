@@ -1,0 +1,769 @@
+# All conference talks and seminars, newest first. Generated from the CV (cv_andrea_2026_web.tex); edit the CV, then regenerate.
+
+- year: 2026
+  date: "3 Dec."
+  title: "AI-boosted mathematics and physics: lessons from a lab of agents, in two voices"
+  where: "Porto University, PT"
+  kind: "Seminar"
+
+- year: 2026
+  date: "11 Nov."
+  title: "From nothing to strings: bootstrapping supergravity amplitudes"
+  where: "McGill University, Montreal"
+  kind: "Seminar"
+
+- year: 2026
+  date: "9 Nov."
+  title: "S-matrix Bootstrap: from theory to phenomenology"
+  where: "University of Toronto"
+  kind: "Seminar"
+
+- year: 2026
+  date: "15 Sep."
+  title: "From nothing to strings: bootstrapping supergravity amplitudes"
+  where: "Bootstrap Approaches to Scattering Amplitudes, BCTP, Bonn, DE"
+  kind: "Invited talk"
+
+- year: 2026
+  date: "11 Sep."
+  title: "The messy story of crossing dispersion relations"
+  where: "IHES, Bures-sur-Yvette"
+  kind: "Seminar"
+
+- year: 2026
+  date: "7 Sep."
+  title: "The Amplitude Space and a new Froissart-like bound"
+  where: "Fundamental Physics UK (FPUK) 2026, University of Liverpool, UK"
+  kind: "Invited talk"
+
+- year: 2026
+  date: "25 Aug."
+  title: "S-matrix Bootstrap"
+  where: "Selection Rules for S-Matrix Bootstrap from Quantum Complexity Theory, U. Bristol"
+  kind: "Invited talk"
+
+- year: 2026
+  date: "30 Jul."
+  title: "Bootstrapping M-theory"
+  where: "ICHEP 2026, Natal, BR"
+  kind: "Talk"
+  links:
+    - label: Slides
+      url: "https://indico.cern.ch/event/1522800/contributions/6982550/attachments/3322019/5947823/The%20Bootstrap%20siege%20of%20M%20theory%20.pdf"
+
+- year: 2026
+  date: "3 Jul."
+  title: "The tale of the missing tetraquark"
+  where: "XVII Quark Confinement & Hadron Spectrum"
+  kind: "Talk"
+  links:
+    - label: Slides
+      url: "https://indico.cern.ch/event/1531304/contributions/6969260/attachments/3308357/5919944/QCHS%202026.pdf"
+
+- year: 2026
+  date: "9 Jun."
+  title: "The Bootstrap Siege of String Theory"
+  where: "AnLy 8th in-person Meeting, LAPTh, Annecy"
+  kind: "Invited talk"
+
+- year: 2026
+  date: "5 May"
+  title: "The Bootstrap siege of M-theory"
+  where: "University of Oxford"
+  kind: "Seminar"
+
+- year: 2026
+  date: "25 Apr."
+  title: "The space of 4d scalar amplitudes and a new bound on cross-sections"
+  where: "Perimeter Institute for Theoretical Physics, Waterloo"
+  kind: "Seminar"
+
+- year: 2026
+  date: "18 Mar."
+  title: "S-matrix Bootstrap: from theory to phenomenology"
+  where: "Sissa, Trieste"
+  kind: "Seminar"
+
+- year: 2026
+  date: "25 Feb."
+  title: "S-matrix Bootstrap: from theory to phenomenology"
+  where: "Simons Center for Geometry and Physics, Stony Brook"
+  kind: "Seminar"
+
+- year: 2026
+  date: "18 Feb."
+  title: "S-matrix Bootstrap: from theory to phenomenology"
+  where: "Max Planck Institute for Physics, Garching, Munich"
+  kind: "Seminar"
+
+- year: 2026
+  date: "9 Jan."
+  title: "Discussion on “Bootstrapping the space of four dimensional scalar theories"
+  where: "13th Bangkok workshop on High-Energy Theory, Chulalongkorn University"
+  kind: "Talk"
+
+- year: 2026
+  date: "8 Jan."
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "13th Bangkok workshop on High-Energy Theory, Chulalongkorn University"
+  kind: "Talk"
+
+- year: 2025
+  date: "4 Dec."
+  title: "Huge operators in the Hoppe Model, sometimes, have no hair"
+  where: "DAMTP, Cambridge"
+  kind: "Seminar"
+
+- year: 2025
+  date: "26 Nov."
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "Quantum Gravity seminar, NBI, Copenhagen"
+  kind: "Seminar"
+
+- year: 2025
+  date: "21 Nov."
+  title: "Eliminating the impossible to find the truth"
+  where: "Humboldt University"
+  kind: "Colloquium"
+
+- year: 2025
+  date: "29 Oct."
+  title: "A geometric view on crossing symmetric dispersion relations"
+  where: "Mathematical Physics Seminar at the University of York, UK"
+  kind: "Seminar"
+
+- year: 2025
+  date: "24 Oct."
+  title: "A~fresh look at the Froissart bound"
+  where: "Southampton High-Energy Physics group seminar, UK"
+  kind: "Seminar"
+
+- year: 2025
+  date: "10 Oct."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Yau center at Southeast University, (online talk), Beijing"
+  kind: "Seminar"
+
+- year: 2025
+  date: "9 Oct."
+  title: "A~fresh look at the Froissart bound"
+  where: "Queen Mary University, London, UK"
+  kind: "Seminar"
+
+- year: 2025
+  date: "4 Aug."
+  title: "Maximizing the Interaction Strength"
+  where: "Bootstrap 2025, Instituto Principia, São Paulo (BR)"
+  kind: "Invited talk"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/live/gda049SQAho"
+
+- year: 2025
+  date: "16 Jul."
+  title: "Maximizing the interaction strength"
+  where: "DESY Research Center, Hamburg, DE"
+  kind: "Seminar"
+
+- year: 2025
+  date: "24 Jun."
+  title: "Overview Talk: “The S-Matrix Bootstrap: Tools and Applications"
+  where: "Amplitudes After Party in Taiwan, National Taiwan University"
+  kind: "Talk"
+
+- year: 2025
+  date: "16 Jun."
+  title: "Maximizing the Interaction Strength"
+  where: "Amplitudes 2025, Seoul National University"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://indico.global/event/13171/contributions/120367/attachments/60003/115528/09%20Guerrieri.pdf"
+
+- year: 2025
+  date: "10 Jun."
+  title: "The tale of the missing Tetraquark:"
+  where: "S-matrix Bootstrap meets the real world”, U. of Edinburgh"
+  kind: "Invited talk"
+
+- year: 2025
+  date: "31 May"
+  title: "Discussion on ”Non-perturbative Bootstrap of gravitational amplitudes” Bootstrap, Holography & Swampland: Imprint of UV principles on IR physics,"
+  where: "Aspen Center for Physics"
+  kind: "Talk"
+
+- year: 2025
+  date: "20 May"
+  title: "The missing tetraquark: the S-matrix Bootstrap meets the real world"
+  where: "Bootstrapping Amplitudes from Weak to Strong Coupling, CERN"
+  kind: "Invited talk"
+  links:
+    - label: Video
+      url: "https://lecturemedia.cern.ch/2025/1461236c5/"
+
+- year: 2025
+  date: "9 May"
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Institute for Theoretical Physics, Bern University, CH"
+  kind: "Seminar"
+
+- year: 2025
+  date: "23 Apr."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Genova University, Genoa, IT"
+  kind: "Seminar"
+
+- year: 2025
+  date: "16 Apr."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "South East Mathematical Physics Seminar (SEMPS), Hertfordshire University"
+  kind: "Invited talk"
+
+- year: 2025
+  date: "10 Mar."
+  title: "Bounds on the total cross-section reloaded"
+  where: "Non-perturbative methods in QFT, Kyushu IAS, Fukuoka, JP"
+  kind: "Talk"
+  links:
+    - label: Slides
+      url: "https://indico2.riken.jp/event/5013/contributions/24851/subcontributions/420/attachments/13499/20209/Andrea.pdf"
+
+- year: 2025
+  date: "6 Mar."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Yukawa Institute, Kyoto, JP"
+  kind: "Seminar"
+
+- year: 2025
+  date: "25 Feb."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "University of Amsterdam, Amsterdam, NL"
+  kind: "Seminar"
+
+- year: 2025
+  date: "4 Feb."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Torino University, Turin, IT"
+  kind: "Seminar"
+
+- year: 2025
+  date: "1 Feb."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Imperial College, London UK"
+  kind: "Seminar"
+
+- year: 2024
+  date: "20 Dec."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "CERN, CH"
+  kind: "Seminar"
+
+- year: 2024
+  date: "24 Oct."
+  title: "From data to the analytic S-matrix: a Bootstrap fit of pion amplitudes"
+  where: "Queen Mary, London, UK"
+  kind: "Seminar"
+
+- year: 2024
+  date: "23 Oct."
+  title: "Bootstrapping Strings"
+  where: "King's College, London, UK"
+  kind: "Seminar"
+
+- year: 2024
+  date: "2 Oct."
+  title: "Bootstrapping non-perturbative gravity amplitudes"
+  where: "ETH, Zurich, CH"
+  kind: "Seminar"
+
+- year: 2024
+  date: "2 Aug."
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "Amplitude Methods for Gravity and Cosmology II, KIAS, Seoul, KR"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://sites.google.com/view/apctp-kias-workshop/talks?authuser=0"
+
+- year: 2024
+  date: "19 Jul."
+  title: "Bounds on QCD observables: Hadronic Strings, Glueball Scattering, and Meson Spectrum"
+  where: "IFIC, Valencia, ES"
+  kind: "Seminar"
+
+- year: 2024
+  date: "25 Jun."
+  title: "Discussion on “Bootstrap, lattice, and dispersion relations"
+  where: "S-matrix Bootstrap 2024, University of Iceland, Reykjavik, IS"
+  kind: "Talk"
+
+- year: 2024
+  date: "6 Jun."
+  title: "Bootstrapping Strings"
+  where: "Strings 2024, CERN"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://indico.cern.ch/event/1284995/contributions/5976285/attachments/2871876/5028247/Guerrieri.pdf"
+
+- year: 2024
+  date: "1 Mar."
+  title: "Bounds on QCD observables: hadronic strings, glueball scattering, and meson spectrum”, Luso-Brazilian Meeting in theoretical and mathematical physics"
+  where: "Universidade Federal de Pernambuco, Recife, BR"
+  kind: "Invited talk"
+
+- year: 2024
+  date: "21 Feb."
+  title: ""
+  where: "“Bounds on QCD observables: hadronic strings, glueball scattering, and meson spectrum” – slides 50+ε Years of Conformal Bootstrap, Pisa, IT"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://agenda.infn.it/event/38761/contributions/223407/attachments/116631/168158/Bounds_on_QCD_Observables_2.pdf"
+
+- year: 2024
+  date: "8 Feb."
+  title: "Bootstrapping Real QCD"
+  where: "Perimeter Institute, Waterloo, CA"
+  kind: "Seminar"
+
+- year: 2024
+  date: "1 Feb."
+  title: "A Bootstrap bridge between Gravity and QCD"
+  where: "Columbia University, New York, US"
+  kind: "Seminar"
+
+- year: 2024
+  date: "25 Jan."
+  title: "A Bootstrap bridge between Gravity and QCD"
+  where: "Rencontres theoriciennes, LPTHE Library, Paris, FR"
+  kind: "Seminar"
+
+- year: 2024
+  date: "23 Jan."
+  title: "Systematic EFT Bootstrap"
+  where: "IPhT, Saclay, FR"
+  kind: "Seminar"
+
+- year: 2024
+  date: "18 Jan."
+  title: "A Bootstrap bridge between Gravity and QCD"
+  where: "Iberian Strings 2024, Porto, PT"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://indico.cern.ch/event/1322387/contributions/5731598/attachments/2789803/4864885/Iberian_Strings_2024.pdf"
+
+- year: 2023
+  date: "20 Dec."
+  title: "Bootstrapping Fundamental and Effective Strings"
+  where: "ShanghaiTech, Shanghai, China"
+  kind: "Seminar"
+
+- year: 2023
+  date: "16 Dec."
+  title: "A Bootstrap bridge between Gravity and QCD"
+  where: "QCD meets Gravity, CERN"
+  kind: "Review talk"
+  links:
+    - label: Video
+      url: "https://cds.cern.ch/record/2884202"
+
+- year: 2023
+  date: "21 Aug."
+  title: "$S$-matrix Bootstrap: state of the art and beyond"
+  where: "Workshop on S-matrix Bootstrap V, Les Diablerets"
+  kind: "Invited talk"
+
+- year: 2023
+  date: "21 Mar."
+  title: "Bootstrapping QCD"
+  where: "Accessing and Understanding the QCD Spectra, UW, Seattle"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://www.int.washington.edu/sites/default/files/schedule_session_files/Guerrieri_A.pdf"
+
+- year: 2023
+  date: "14 Mar."
+  title: "Where is M theory?"
+  where: "Perimeter Institute, CA"
+  kind: "Seminar"
+
+- year: 2023
+  date: "8 Mar."
+  title: "Flux Tube S matrix"
+  where: "Confinement and QCD Strings Collaboration Zoom seminar"
+  kind: "Seminar"
+
+- year: 2023
+  date: "12 Jan."
+  title: "Where is M theory?"
+  where: "IPhT, Saclay, FR"
+  kind: "Seminar"
+
+- year: 2023
+  date: "11 Jan."
+  title: "Where is M theory?"
+  where: "Ecole Polytechnique, Paris, FR"
+  kind: "Seminar"
+
+- year: 2022
+  date: "21 Nov."
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "Tor Vergata University, IT"
+  kind: "Seminar"
+
+- year: 2022
+  date: "10 Nov."
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "University of Geneve, CH"
+  kind: "Seminar"
+
+- year: 2022
+  date: "7 Nov."
+  title: "Bridging positivity with the S-matrix Bootstrap bounds"
+  where: "EPFL, Lausanne, CH"
+  kind: "Seminar"
+
+- year: 2022
+  date: "26 Oct."
+  title: "Bridging positivity with the S-matrix Bootstrap bounds"
+  where: "Porto University, PT"
+  kind: "Seminar"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/watch?v=LarkyL8Ml18"
+
+- year: 2022
+  date: "11 Oct."
+  title: "Where is M Theory?"
+  where: "ICTP-Trieste, IT"
+  kind: "Seminar"
+
+- year: 2022
+  date: "22 Sep."
+  title: "Bridging Positivity and S-matrix Bootstrap Bounds"
+  where: "Tel Aviv University, IL"
+  kind: "Seminar"
+
+- year: 2022
+  date: "13 Jul."
+  title: "S-matrix Bootstrap for Effective Field Theories"
+  where: "Bootstrap 2022, Porto, PT"
+  kind: "Invited talk"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/watch?v=Dyhpei4Qz40&ab_channel=BootstrapCollaboration"
+
+- year: 2022
+  date: "23 Jun."
+  title: "S-matrix Bootstrap for Effective Field Theories"
+  where: "Pisa University, IT"
+  kind: "Seminar"
+
+- year: 2022
+  date: "11 May"
+  title: "S-matrix Bootstrap for Effective Field Theories"
+  where: "Durham University, UK"
+  kind: "Seminar"
+
+- year: 2022
+  date: "19 Apr."
+  title: "Is it String Theory?"
+  where: "S-matrix Bootstrap IV, Crete, GR"
+  kind: "Invited talk"
+
+- year: 2022
+  date: "9 Mar."
+  title: "Quantum gravity S-matrix Bootstrap"
+  where: "Durham University, Durham, UK"
+  kind: "Seminar"
+
+- year: 2022
+  date: "8 Mar."
+  title: "Quantum gravity S-matrix Bootstrap"
+  where: "Imperial College, London, UK"
+  kind: "Seminar"
+
+- year: 2022
+  date: "22 Feb."
+  title: "Quantum gravity S-matrix Bootstrap"
+  where: "Parma University, Parma, IT"
+  kind: "Seminar"
+
+- year: 2022
+  date: "15 Feb."
+  title: "Mapping the space of QFTs: the numerical S-matrix Bootstrap"
+  where: "Milano Bicocca, Milan, IT"
+  kind: "Seminar"
+
+- year: 2022
+  date: "14 Jan."
+  title: "Review of fluxtube S-matrix bootstrap"
+  where: "KITP Program: Confinement, Flux Tubes, and Large N"
+  kind: "Invited talk"
+  links:
+    - label: Video
+      url: "https://online.kitp.ucsb.edu/online/fluxtube22/guerrieri/"
+
+- year: 2021
+  date: "15 Dec."
+  title: "Rigorous bounds on the analytic S-matrix"
+  where: "Porto University, Porto, PT"
+  kind: "Seminar"
+
+- year: 2021
+  date: "29 Jul."
+  title: "S-matrix Bootstrap for Effective Field Theories"
+  where: "Hadron 2021, Mexico City (online conference)"
+  kind: "Invited talk"
+
+- year: 2021
+  date: "1 Jul."
+  title: "S-matrix Bootstrap for effective field theories"
+  where: "Summer Seminar Series, Simons Center, Stony Brook, US"
+  kind: "Seminar"
+
+- year: 2021
+  date: "16 Jun."
+  title: "Where is String Theory?"
+  where: "Theory Seminar, Tor Vergata University of Rome, IT"
+  kind: "Seminar"
+
+- year: 2021
+  date: "2 Jun."
+  title: "Rigorous bounds on the analytic S-matrix"
+  where: "Positivity and the Bootstrap, CERN (online conference)"
+  kind: "Invited talk"
+
+- year: 2021
+  date: "31 May"
+  title: "Where is String Theory?"
+  where: "Particle Physics JC, Tel Aviv University, IL"
+  kind: "Seminar"
+
+- year: 2021
+  date: "12 Apr."
+  title: "Where is String Theory?"
+  where: "Ben Gurion University, Be'er Sheva, IL"
+  kind: "Seminar"
+
+- year: 2021
+  date: "1 Apr."
+  title: "Where is String Theory?"
+  where: "Padova theory group seminar, Università di Padova, IT"
+  kind: "Seminar"
+
+- year: 2021
+  date: "29 Mar."
+  title: "Where is String Theory?"
+  where: "Kadanoff Seminar, Chicago University, US"
+  kind: "Seminar"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/watch?v=SSshuDfjVK0"
+
+- year: 2021
+  date: "25 Mar."
+  title: "Where is String Theory?"
+  where: "String Theory Journal Club, ICTP, Trieste, IT"
+  kind: "Seminar"
+
+- year: 2021
+  date: "24 Mar."
+  title: "Where is String Theory?"
+  where: "Porto Journal Club, Porto University, Porto, PR"
+  kind: "Seminar"
+
+- year: 2021
+  date: "18 Mar."
+  title: "Where is String Theory?"
+  where: "Rencontres de la physique theorique, Paris, FR"
+  kind: "Seminar"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/watch?v=suj0wxSsNtk"
+
+- year: 2021
+  date: "16 Mar."
+  title: "Where is String Theory?"
+  where: "HET Journal Club, Università di Pisa, Pisa, IT"
+  kind: "Seminar"
+
+- year: 2021
+  date: "9 Mar."
+  title: "Where is String Theory?"
+  where: "CERN string theory group, online seminar"
+  kind: "Seminar"
+
+- year: 2021
+  date: "1 Mar."
+  title: "Where is String Theory?"
+  where: "HET group meeting, Weizmann Institute, Tel Aviv, IL"
+  kind: "Seminar"
+
+- year: 2021
+  date: "22 Feb."
+  title: "Where is String Theory?"
+  where: "Israel Physical Society 2021, Weizmann Institute (online conference)"
+  kind: "Talk"
+
+- year: 2021
+  date: "17 Feb."
+  title: "Where is String Theory?"
+  where: "String Journal Club, ICTP-SAIFR, São Paulo, BR"
+  kind: "Seminar"
+
+- year: 2020
+  date: "10 Dec."
+  title: "EFT Bootstrap and the pion S-matrix” – https://indico.ifae.es/event/955/attachments/1494/2274/Talk_EFT_10dec2020.pdfslides"
+  where: "IFAE Virtual Seminar Room, IFAE, Barcelona, ES"
+  kind: "Seminar"
+
+- year: 2020
+  date: "22 Oct."
+  title: "EFT Bootstrap and the pion S-matrix” – https://indico.ifae.es/event/955/attachments/1494/2274/Talk_EFT_10dec2020.pdfslides"
+  where: "Tel Aviv University theory group seminar, Tel Aviv, IL"
+  kind: "Seminar"
+
+- year: 2020
+  date: "7 Oct."
+  title: "Exploring the Dual S-matrix Bootstrap"
+  where: "Bootstrap Zoom seminar"
+  kind: "Seminar"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/watch?v=gQfLfMcQjCA&list=PLcxG181Xrg97n1l_YQPPZijYg0JZJXUt6&index=20"
+
+- year: 2020
+  date: "19 Feb."
+  title: "Flux Tube $S$-matrix Bootstrap"
+  where: "Large N theories and strings, PCTS, Princeton, NJ–US"
+  kind: "Invited talk"
+
+- year: 2019
+  date: "20 Dec."
+  title: "Bootstrapping EFTs: Pion amplitudes and QCD strings"
+  where: "Universit`a di Roma Tor Vergata, Rome, IT"
+  kind: "Seminar"
+
+- year: 2019
+  date: "11 Sep."
+  title: "Bootstrapping Flux-Tubes"
+  where: "Workshop on S-matrix Bootstrap, ICTP-SAIFR/IFT-UNESP, São Paulo, BR"
+  kind: "Invited talk"
+  links:
+    - label: Video
+      url: "https://www.youtube.com/watch?v=0VEYwmqdnBk&feature=youtu.be"
+
+- year: 2019
+  date: "19 Jul."
+  title: "Flux Tube S-matrix Bootstrap"
+  where: "Bootstrap 2019, Perimeter Institute, Waterloo, ON–CA"
+  kind: "Invited talk"
+  links:
+    - label: Video
+      url: "https://pirsa.org/19070037"
+
+- year: 2019
+  date: "2 May"
+  title: "Bootstrapping QCD: the Lake, the Peninsula and the Kink"
+  where: "Particle Physics journal club, ICTP-SAIFR, São Paulo, BR"
+  kind: "Seminar"
+
+- year: 2019
+  date: "4 Apr."
+  title: "Bootstrapping the QCD Flux-Tube"
+  where: "Nonperturbative methods for conformal theories, IIP, Natal, BR"
+  kind: "Invited talk"
+
+- year: 2018
+  date: "13 Nov."
+  title: "Bootstrapping QCD: the pion lake and the peninsula"
+  where: "Purdue University, West Lafayette, IN–US"
+  kind: "Seminar"
+
+- year: 2018
+  date: "1 Nov."
+  title: "The pion lake and the peninsula” – http://pirsa.org/index.php?p=speaker&name=Andrea_Guerrierivideo link"
+  where: "Perimeter Institute, Waterloo, ON–CA"
+  kind: "Seminar"
+
+- year: 2018
+  date: "16 Jul."
+  title: "The pion lake"
+  where: "Bootstrap 2018, Caltech, Pasadena, US"
+  kind: "Invited talk"
+
+- year: 2017
+  date: "21 Dec."
+  title: "Bounding the space of S-matrices: Rebooting the Bootstrap"
+  where: "Joint Rome Seminar, Dip. di Fisica, La Sapienza, Rome, IT"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://agenda.infn.it/event/14736/contributions/26184/attachments/18570/21056/JRS_AndreaGuerrieri.pdf"
+
+- year: 2016
+  date: "2 Sep."
+  title: "Constraining effective actions via scattering amplitudes"
+  where: "XII-th Quark Confinement and Hadron Spectrum, Thessaloniki, GR"
+  kind: "Invited talk"
+  links:
+    - label: Slides
+      url: "https://indico.cern.ch/event/353906/contributions/2267192/attachments/1330928/2000135/Talk_Confinement.pdf"
+
+- year: 2016
+  date: "15 Jun."
+  title: "Soft behaviour of string amplitudes with massive insertions"
+  where: "Mathematics and Physics at the Crossroads, INFN Frascati, IT"
+  kind: "Invited talk"
+
+- year: 2015
+  date: "16 Sep."
+  title: "Soft theorems and string theory"
+  where: "Journal Club XXIX Ciclo, Univ. di Roma Tor Vergata, Rome, IT"
+  kind: "Seminar"
+
+- year: 2015
+  date: "17 Jul."
+  title: "On the soft limit of string amplitudes"
+  where: "Fourteenth Marcel Grossmann Meeting, Rome, IT"
+  kind: "Talk"
+
+- year: 2015
+  date: "9 Jun."
+  title: "Exotic spectroscopy and Lattice QCD"
+  where: "Universit`a di Pavia, Pavia, IT"
+  kind: "Seminar"
+
+- year: 2015
+  date: "27 May"
+  title: "Production of tetraquarks at LHC"
+  where: "Incontro sulla fisica con ioni pesanti a LHC, Bologna, IT"
+  kind: "Talk"
+  links:
+    - label: Slides
+      url: "https://agenda.infn.it/event/9453/contributions/79930/attachments/57911/68302/Guerrieri.pdf"
+
+- year: 2015
+  date: "27 Apr."
+  title: "Tetraquark spectroscopy at Belle II"
+  where: "2nd Belle II Theory Interface Platform (B2TiP), Krakow, PL"
+  kind: "Talk"
+
+- year: 2015
+  date: "9 Jan."
+  title: "Exotic hadron spectroscopy"
+  where: "Universit`a di Roma Tor Vergata, Rome, IT"
+  kind: "Seminar"
+
+- year: 2014
+  date: "25 Jun."
+  title: "Flavored tetraquark spectroscopy"
+  where: "Lattice 2014, Columbia University, New York, NY-US"
+  kind: "Talk"
+  links:
+    - label: Slides
+      url: "https://indico.bnl.gov/event/736/contributions/17414/attachments/15439/18984/Talk.pdf"
