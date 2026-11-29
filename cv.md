@@ -7,7 +7,7 @@ nav: cv
 permalink: /cv.html
 ---
 
-<p><a class="button button-primary" href="{{ '/cv/cv_andrea_2025.pdf' | relative_url }}">Download curriculum vitae <span class="file-type">PDF</span></a></p>
+<p><a class="button button-primary" href="{{ '/cv/cv_andrea_guerrieri.pdf' | relative_url }}">Download curriculum vitae <span class="file-type">PDF</span></a></p>
 
 ## Current position
 

@@ -26,7 +26,7 @@ description: "Andrea Guerrieri, Lecturer and Royal Society University Research F
       <p class="hero-description">I study what fundamental principles — unitarity, analyticity and crossing symmetry — can tell us about quantum field theories and gravitational scattering.</p>
       <div class="actions">
         <a class="button button-primary" href="{{ '/research.html' | relative_url }}">Explore my research <span class="arrow" aria-hidden="true"></span></a>
-        <a class="text-link" href="{{ '/cv/cv_andrea_2025.pdf' | relative_url }}">Download CV <span class="file-type">PDF</span></a>
+        <a class="text-link" href="{{ '/cv/cv_andrea_guerrieri.pdf' | relative_url }}">Download CV <span class="file-type">PDF</span></a>
       </div>
       <div class="hero-profiles" aria-label="Research profiles">
         <a href="https://inspirehep.net/authors/1275267">INSPIRE <span class="arrow" aria-hidden="true"></span></a>
