@@ -7,7 +7,21 @@ nav: talks
 permalink: /talks.html
 ---
 
-[Talks](#talks) · [Lectures](#lectures) · [Media and interviews](#media-and-interviews)
+[Slides and videos](#slides-and-videos) · [Talks](#talks) · [Lectures](#lectures) · [Media and interviews](#media-and-interviews)
+
+## Slides and videos
+
+<div class="talk-gallery">
+{%- for t in site.data.talk_gallery -%}
+<a class="talk-card" href="{{ t.url }}">
+<span class="talk-thumb{% unless t.youtube or t.thumb %} talk-thumb-{{ t.type }}{% endunless %}">{%- if t.youtube -%}<img src="https://i.ytimg.com/vi/{{ t.youtube }}/hqdefault.jpg" alt="" loading="lazy">{%- elsif t.thumb -%}<img src="{{ t.thumb | relative_url }}" alt="" loading="lazy">{%- else -%}<span class="talk-thumb-title">{{ t.title }}</span>{%- endif -%}<span class="talk-badge">{% if t.type == 'video' %}▶ Video{% elsif t.type == 'notes' %}Notes{% else %}Slides{% endif %}</span></span>
+<span class="talk-meta">{{ t.date }} · {{ t.host }}</span>
+<span class="talk-title">{{ t.title }}</span>
+<span class="talk-where">{{ t.where }}</span>
+</a>
+{%- endfor -%}
+</div>
+
 
 ## Talks
 

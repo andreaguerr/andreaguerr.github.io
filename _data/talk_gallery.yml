@@ -1,0 +1,211 @@
+# Talks with slides or a video online, newest first. To add one, copy a block and change it.
+# type: video, slides or notes. youtube: the 11-character video id (optional; gives the preview image).
+# thumb: a picture of the first slide in assets/images/talks/ (optional).
+
+- date: "30 Jul. 2026"
+  title: "Bootstrapping M-theory"
+  where: "ICHEP 2026, Natal, BR"
+  type: slides
+  url: "https://indico.cern.ch/event/1522800/contributions/6982550/attachments/3322019/5947823/The%20Bootstrap%20siege%20of%20M%20theory%20.pdf"
+  thumb: "/assets/images/talks/5a94b38f7a.jpg"
+  host: "CERN Indico"
+
+- date: "3 Jul. 2026"
+  title: "The tale of the missing tetraquark"
+  where: "XVII Quark Confinement & Hadron Spectrum, Wrocław, PL"
+  type: slides
+  url: "https://indico.cern.ch/event/1531304/contributions/6969260/attachments/3308357/5919944/QCHS%202026.pdf"
+  thumb: "/assets/images/talks/bb43548598.jpg"
+  host: "CERN Indico"
+
+- date: "26 Nov. 2025"
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "Quantum Gravity seminar, NBI, Copenhagen"
+  type: notes
+  url: "https://github.com/andreaguerr/andreaguerr-assets/raw/main/talks/Review_Talk_Copenhagen.pdf"
+  thumb: "/assets/images/talks/47c312c2ef.jpg"
+  host: "PDF"
+
+- date: "21 Nov. 2025"
+  title: "Eliminating the impossible to find the truth"
+  where: "Colloquium, Humboldt University, Berlin"
+  type: slides
+  url: "https://github.com/andreaguerr/andreaguerr-assets/raw/main/talks/Humboldt_Colloquium_2025.pdf"
+  thumb: "/assets/images/talks/29c86be684.jpg"
+  host: "PDF"
+
+- date: "4 Aug. 2025"
+  title: "Maximizing the Interaction Strength"
+  where: "Bootstrap 2025, Instituto Principia, São Paulo (BR)"
+  type: video
+  url: "https://www.youtube.com/live/gda049SQAho"
+  host: "YouTube"
+  youtube: gda049SQAho
+
+- date: "Jul. 2025"
+  title: "Maximizing the Interaction Strength"
+  where: "IGST 2025"
+  type: video
+  url: "https://www.youtube.com/watch?v=yN3z81oIdeI"
+  host: "YouTube"
+  youtube: yN3z81oIdeI
+
+- date: "16 Jun. 2025"
+  title: "Maximizing the Interaction Strength"
+  where: "Amplitudes 2025, Seoul National University"
+  type: slides
+  url: "https://indico.global/event/13171/contributions/120367/attachments/60003/115528/09%20Guerrieri.pdf"
+  thumb: "/assets/images/talks/0c3ef1f29e.jpg"
+  host: "Indico"
+
+- date: "20 May 2025"
+  title: "The missing tetraquark: the S-matrix Bootstrap meets the real world"
+  where: "Bootstrapping Amplitudes from Weak to Strong Coupling, CERN"
+  type: video
+  url: "https://lecturemedia.cern.ch/2025/1461236c5/"
+  host: "CERN Lecture Media"
+
+- date: "10 Mar. 2025"
+  title: "Bounds on the total cross-section reloaded"
+  where: "Non-perturbative methods in QFT, Kyushu IAS, Fukuoka, JP"
+  type: slides
+  url: "https://indico2.riken.jp/event/5013/contributions/24851/subcontributions/420/attachments/13499/20209/Andrea.pdf"
+  thumb: "/assets/images/talks/f16075cfb1.jpg"
+  host: "RIKEN Indico"
+
+- date: "2 Aug. 2024"
+  title: "Quantum Gravity S-matrix Bootstrap"
+  where: "Amplitude Methods for Gravity and Cosmology II, KIAS, Seoul, KR"
+  type: slides
+  url: "https://sites.google.com/view/apctp-kias-workshop/talks?authuser=0"
+  host: "Workshop site"
+
+- date: "6 Jun. 2024"
+  title: "Bootstrapping Strings"
+  where: "Strings 2024, CERN"
+  type: slides
+  url: "https://indico.cern.ch/event/1284995/contributions/5976285/attachments/2871876/5028247/Guerrieri.pdf"
+  thumb: "/assets/images/talks/341b3c3440.jpg"
+  host: "CERN Indico"
+
+- date: "21 Feb. 2024"
+  title: "Bounds on QCD observables: hadronic strings, glueball scattering, and meson spectrum"
+  where: "50+ε Years of Conformal Bootstrap, Pisa, IT"
+  type: slides
+  url: "https://agenda.infn.it/event/38761/contributions/223407/attachments/116631/168158/Bounds_on_QCD_Observables_2.pdf"
+  host: "INFN Agenda"
+
+- date: "18 Jan. 2024"
+  title: "A Bootstrap bridge between Gravity and QCD"
+  where: "Iberian Strings 2024, Porto, PT"
+  type: slides
+  url: "https://indico.cern.ch/event/1322387/contributions/5731598/attachments/2789803/4864885/Iberian_Strings_2024.pdf"
+  thumb: "/assets/images/talks/8d750c6870.jpg"
+  host: "CERN Indico"
+
+- date: "16 Dec. 2023"
+  title: "A Bootstrap bridge between Gravity and QCD"
+  where: "QCD meets Gravity, CERN"
+  type: video
+  url: "https://cds.cern.ch/record/2884202"
+  host: "CERN Document Server"
+
+- date: "21 Mar. 2023"
+  title: "Bootstrapping QCD"
+  where: "Accessing and Understanding the QCD Spectra, UW, Seattle"
+  type: slides
+  url: "https://www.int.washington.edu/sites/default/files/schedule_session_files/Guerrieri_A.pdf"
+  thumb: "/assets/images/talks/39df143702.jpg"
+  host: "INT Seattle"
+
+- date: "26 Oct. 2022"
+  title: "Bridging positivity with the S-matrix Bootstrap bounds"
+  where: "Porto University, PT"
+  type: video
+  url: "https://www.youtube.com/watch?v=LarkyL8Ml18"
+  host: "YouTube"
+  youtube: LarkyL8Ml18
+
+- date: "13 Jul. 2022"
+  title: "S-matrix Bootstrap for Effective Field Theories"
+  where: "Bootstrap 2022, Porto, PT"
+  type: video
+  url: "https://www.youtube.com/watch?v=Dyhpei4Qz40&ab_channel=BootstrapCollaboration"
+  host: "YouTube"
+  youtube: Dyhpei4Qz40
+
+- date: "14 Jan. 2022"
+  title: "Review of fluxtube S-matrix bootstrap"
+  where: "KITP Program: Confinement, Flux Tubes, and Large N"
+  type: video
+  url: "https://online.kitp.ucsb.edu/online/fluxtube22/guerrieri/"
+  host: "KITP"
+
+- date: "29 Mar. 2021"
+  title: "Where is String Theory?"
+  where: "Kadanoff Seminar, Chicago University, US"
+  type: video
+  url: "https://www.youtube.com/watch?v=SSshuDfjVK0"
+  host: "YouTube"
+  youtube: SSshuDfjVK0
+
+- date: "18 Mar. 2021"
+  title: "Where is String Theory?"
+  where: "Rencontres de la physique theorique, Paris, FR"
+  type: video
+  url: "https://www.youtube.com/watch?v=suj0wxSsNtk"
+  host: "YouTube"
+  youtube: suj0wxSsNtk
+
+- date: "7 Oct. 2020"
+  title: "Exploring the Dual S-matrix Bootstrap"
+  where: "Bootstrap Zoom seminar"
+  type: video
+  url: "https://www.youtube.com/watch?v=gQfLfMcQjCA&list=PLcxG181Xrg97n1l_YQPPZijYg0JZJXUt6&index=20"
+  host: "YouTube"
+  youtube: gQfLfMcQjCA
+
+- date: "11 Sep. 2019"
+  title: "Bootstrapping Flux-Tubes"
+  where: "Workshop on S-matrix Bootstrap, ICTP-SAIFR/IFT-UNESP, São Paulo, BR"
+  type: video
+  url: "https://www.youtube.com/watch?v=0VEYwmqdnBk&feature=youtu.be"
+  host: "YouTube"
+  youtube: 0VEYwmqdnBk
+
+- date: "19 Jul. 2019"
+  title: "Flux Tube S-matrix Bootstrap"
+  where: "Bootstrap 2019, Perimeter Institute, Waterloo, ON, CA"
+  type: video
+  url: "https://pirsa.org/19070037"
+  host: "PIRSA, Perimeter Institute"
+
+- date: "21 Dec. 2017"
+  title: "Bounding the space of S-matrices: Rebooting the Bootstrap"
+  where: "Joint Rome Seminar, Dip. di Fisica, La Sapienza, Rome, IT"
+  type: slides
+  url: "https://agenda.infn.it/event/14736/contributions/26184/attachments/18570/21056/JRS_AndreaGuerrieri.pdf"
+  host: "INFN Agenda"
+
+- date: "2 Sep. 2016"
+  title: "Constraining effective actions via scattering amplitudes"
+  where: "XII-th Quark Confinement and Hadron Spectrum, Thessaloniki, GR"
+  type: slides
+  url: "https://indico.cern.ch/event/353906/contributions/2267192/attachments/1330928/2000135/Talk_Confinement.pdf"
+  thumb: "/assets/images/talks/39211987c9.jpg"
+  host: "CERN Indico"
+
+- date: "27 May 2015"
+  title: "Production of tetraquarks at LHC"
+  where: "Incontro sulla fisica con ioni pesanti a LHC, Bologna, IT"
+  type: slides
+  url: "https://agenda.infn.it/event/9453/contributions/79930/attachments/57911/68302/Guerrieri.pdf"
+  host: "INFN Agenda"
+
+- date: "25 Jun. 2014"
+  title: "Flavored tetraquark spectroscopy"
+  where: "Lattice 2014, Columbia University, New York, NY, US"
+  type: slides
+  url: "https://indico.bnl.gov/event/736/contributions/17414/attachments/15439/18984/Talk.pdf"
+  thumb: "/assets/images/talks/b0b5a36cab.jpg"
+  host: "BNL Indico"
