@@ -327,4 +327,15 @@ main:focus { outline: none; }
 .tl-year-inline { font: 400 22px var(--serif); }
 .lecture-list, .media-list { margin: 14px 0 18px; }
 @media (max-width: 700px) { .talk-list li { grid-template-columns: 1fr; gap: 2px; } .tl-links a { margin: 4px 8px 0 0; } }
+/* Teaching: TASI as the featured lecture course (2026-11-29) */
+.tasi-panel { margin: 8px 0 56px; grid-template-columns: 1.4fr 1fr; gap: 36px; padding: 42px 44px; }
+.tasi-panel .project-lead { font-size: 18px; }
+.tasi-panel h2 { font-size: clamp(28px, 2.6vw, 36px); color: var(--paper); }
+.tasi-panel .button { margin-right: 18px; }
+.tasi-link { display: inline-block; margin-top: 14px; color: #d5e1dc; font-size: 13px; font-weight: 550; text-decoration: none; border-bottom: 1px solid #507477; }
+.tasi-visual { display: grid; place-items: center; text-align: center; border: 1px solid #507477; border-radius: 50%; width: 200px; height: 200px; margin-inline: auto; align-content: center; gap: 2px; }
+.tasi-big { font: italic 52px/1 var(--serif); color: var(--paper); letter-spacing: -.02em; }
+.tasi-year { font: 400 26px/1.2 var(--serif); color: #c4d7c9; }
+.tasi-place { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9ab2aa; margin-top: 6px; }
+@media (max-width: 760px) { .tasi-visual { display: none; } }
 

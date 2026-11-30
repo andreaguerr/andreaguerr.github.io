@@ -1,31 +1,27 @@
 ---
 layout: page
 title: Teaching
-eyebrow: Courses & lecture series
-intro: "University teaching, and lecture courses on the S-matrix bootstrap and quantum field theory at international schools, with recordings where available."
+eyebrow: Lecture courses & teaching
+intro: "Lecture courses on the S-matrix bootstrap and quantum field theory at international schools, with recordings where available, and my university teaching."
 nav: teaching
 permalink: /teaching.html
 ---
 
-## University teaching
-
-### AS2052 — Calculus & Linear Algebra
-
-**Bayes Business School, City St George’s, University of London · since September 2025**
-
-Undergraduate teaching in calculus and linear algebra.
-
-### MA3697 — Group project: Dual convex optimization
-
-**City St George’s, University of London · January–April 2026**
+<section class="project-panel tasi-panel" aria-labelledby="tasi-title">
+  <div class="project-copy">
+    <p class="eyebrow">Featured lecture course · TASI 2026</p>
+    <h2 id="tasi-title">The S-Matrix Bootstrap and Applications to QCD</h2>
+    <p class="project-lead">Theoretical Advanced Study Institute in Elementary Particle Physics</p>
+    <p>University of Colorado Boulder · 22–26 June 2026. A lecture course for PhD students on the modern S-matrix bootstrap and its applications to the strong interactions.</p>
+    <a class="button button-light" href="https://drive.google.com/drive/folders/1i_YOKjGBaEcQ6ES6Q2e3-_tdwI2T_z1q?usp=share_link">Lecture materials <span class="arrow" aria-hidden="true"></span></a>
+    <a class="tasi-link" href="https://sites.google.com/colorado.edu/tasi-2026-hub/lectures">TASI 2026 lecture programme <span class="arrow" aria-hidden="true"></span></a>
+  </div>
+  <div class="tasi-visual" aria-hidden="true">
+    <span class="tasi-big">TASI</span><span class="tasi-year">2026</span><span class="tasi-place">Boulder, Colorado</span>
+  </div>
+</section>
 
 ## Lecture series {#lectures}
-
-### The S-Matrix Bootstrap and Applications to QCD
-
-**TASI 2026 · University of Colorado Boulder · 22–26 June 2026**
-
-[Lecture materials](https://drive.google.com/drive/folders/1i_YOKjGBaEcQ6ES6Q2e3-_tdwI2T_z1q?usp=share_link) · [TASI lecture programme](https://sites.google.com/colorado.edu/tasi-2026-hub/lectures)
 
 ### S-matrix Bootstrap
 
@@ -67,3 +63,15 @@ Two lectures.
 </ul>
 
 [Bootstrap School 2021](https://bootstrapcollaboration.com/bootstrap2021/school/)
+
+## University teaching
+
+### AS2052 — Calculus & Linear Algebra
+
+**Bayes Business School, City St George’s, University of London · since September 2025**
+
+Undergraduate teaching in calculus and linear algebra.
+
+### MA3697 — Group project: Dual convex optimization
+
+**City St George’s, University of London · January–April 2026**
