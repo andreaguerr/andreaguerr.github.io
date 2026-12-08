@@ -2,6 +2,14 @@
 # type: video, slides or notes. youtube: the 11-character video id (optional; gives the preview image).
 # thumb: a picture of the first slide in assets/images/talks/ (optional).
 
+- date: "3 Dec. 2026"
+  title: "AI-boosted mathematics and physics: lessons from a lab of agents, in two voices"
+  where: "Porto University, PT"
+  type: slides
+  url: "/talks/ai-boosted-mathematics-and-physics/"
+  thumb: "/assets/images/talks/5aad4e584d.jpg"
+  host: "Web slides"
+
 - date: "30 Jul. 2026"
   title: "Bootstrapping M-theory"
   where: "ICHEP 2026, Natal, BR"

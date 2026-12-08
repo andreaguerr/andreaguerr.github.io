@@ -5,6 +5,9 @@
   title: "AI-boosted mathematics and physics: lessons from a lab of agents, in two voices"
   where: "Porto University, PT"
   kind: "Seminar"
+  links:
+    - label: Slides
+      url: "/talks/ai-boosted-mathematics-and-physics/"
 
 - year: 2026
   date: "11 Nov."
