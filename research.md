@@ -29,14 +29,14 @@ I also work on matrix quantum mechanics and large-*N* systems, using bootstrap t
 
 ## Selected papers
 
-### Cross-Section Bootstrap: Unveiling the Froissart Amplitude
+### Bootstrapping the Froissart Bound at Finite Energy
 
 Miguel Correia, Alessandro Georgoudis and Andrea L. Guerrieri<br>
-**arXiv:2506.04313 · 2025 · Preprint**
+**Physical Review Letters 137, 231905 · 2026**
 
 We derive a universal bound on the integrated total scattering cross-section at finite energies, expressed through a low-energy coefficient constrained by the S-matrix bootstrap. We also investigate candidate extremal amplitudes with rising cross-sections, diffraction patterns and Regge-like resonance spectra.
 
-[Read on arXiv](https://arxiv.org/abs/2506.04313) · [INSPIRE record](https://inspirehep.net/literature/2929755)
+[Read on arXiv](https://arxiv.org/abs/2506.04313) · [Published article](https://doi.org/10.1103/8dqf-qpd6) · [INSPIRE record](https://inspirehep.net/literature/2929755)
 
 ### From data to the analytic S-matrix: A Bootstrap fit of the pion scattering amplitude
 

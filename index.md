@@ -103,7 +103,7 @@ description: "Andrea Guerrieri, Lecturer and Royal Society University Research F
       <a class="text-link" href="https://inspirehep.net/authors/1275267">All papers on INSPIRE <span class="arrow" aria-hidden="true"></span></a>
     </div>
     <ul class="paper-list">
-      <li><a href="https://arxiv.org/abs/2506.04313">Cross-Section Bootstrap: Unveiling the Froissart Amplitude</a><span>Scattering bounds · 2025</span></li>
+      <li><a href="https://doi.org/10.1103/8dqf-qpd6">Bootstrapping the Froissart Bound at Finite Energy</a><span>Scattering bounds · Phys. Rev. Lett., 2026</span></li>
       <li><a href="https://doi.org/10.21468/SciPostPhys.20.2.034">From data to the analytic S-matrix: a bootstrap fit of the pion scattering amplitude</a><span>QCD &amp; hadrons · SciPost Physics, 2026</span></li>
       <li><a href="https://arxiv.org/abs/2212.00151">Where is M-theory in the space of scattering amplitudes?</a><span>Quantum gravity · JHEP, 2023</span></li>
     </ul>
