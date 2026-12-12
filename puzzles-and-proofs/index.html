@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<!-- Puzzles and proofs. To link the paper once it is online: search for class="paperlink" below, put the paper's address in its href, and delete the word hidden. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzles and proofs</title>
+<meta name="description" content="An interactive cube puzzle that you can scramble, turn layer by layer and watch being solved, with two to six layers along each edge. You turn a layer by dragging a sticker or with the buttons and keys, undo or reset, and press Solve to watch a solution played turn by turn, at the speed you choose. The cube is drawn twice, seen from one corner and unfolded flat, in six bright face colours on a calm grey page with a dark mode.">
+<style>
+/* The colours, type and layout of the page, then the cube's own styles. */
+:root{
+  --bg:#e8ecf0; --panel:#f6f8fa; --fg:#18212c; --muted:#556172; --line:#cbd3dc; --accent:#0e7490; --accent-soft:#cfe8ee;
+  --hot:#b4532a; --hot-soft:#f3d9cb; --good:#0e7490; --good-soft:#cfe8ee; --track:#dde3ea; --bar:#0072B2;
+  --ink:#0b0e12; --f-r:#D55E00; --f-l:#E69F00; --f-b:#0072B2; --f-f:#009E73; --f-u:#f2f4f6; --f-d:#F0E442;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --math:"STIX Two Text","Cambria","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --panel:#1a2129; --fg:#e4e9ef; --muted:#9aa6b5; --line:#2c3642; --accent:#5cc3d6; --accent-soft:#163a43;
+  --hot:#f0a37f; --hot-soft:#4a2a1c; --good:#5cc3d6; --good-soft:#163a43; --track:#232c36; --bar:#3a8fd8; --ink:#05070a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --panel:#1a2129; --fg:#e4e9ef; --muted:#9aa6b5; --line:#2c3642; --accent:#5cc3d6; --accent-soft:#163a43;
+  --hot:#f0a37f; --hot-soft:#4a2a1c; --good:#5cc3d6; --good-soft:#163a43; --track:#232c36; --bar:#3a8fd8; --ink:#05070a; color-scheme:dark}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:64rem;margin:0 auto;padding-block:1.75rem 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:1.4rem}
+main>*{min-width:0}
+header.top{display:grid;gap:.5rem;max-width:46rem}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.08rem;margin:0}
+h4{font-family:var(--body);font-weight:600;font-size:.95rem;margin:0}
+p{margin:0}
+.lede{color:var(--muted);max-width:44rem}
+.nav{display:grid;gap:.7rem;min-width:0}
+.fams{display:flex;flex-wrap:wrap;gap:0 .2rem;border-bottom:1px solid var(--line)}
+.fams button{flex:0 0 auto;border:0;border-bottom:3px solid transparent;border-radius:0;padding:.5rem .75rem;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--muted);background:transparent}
+.fams button:hover{border-bottom-color:var(--line)}
+.fams button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+@media (max-width:480px){.fams button{padding:.45rem .5rem;font-size:.98rem}}
+.view{display:grid;gap:1.2rem;min-width:0}
+.view[hidden]{display:none}
+.view>*{min-width:0}
+.view>header{display:grid;gap:.4rem;max-width:46rem}
+.stagebox{display:grid;gap:.5rem;min-width:0}
+.stage{position:relative;width:100%;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:.9rem .8rem .7rem}
+.stage.done{border-color:var(--accent)}
+.counter{position:absolute;right:14px;top:10px;text-align:right;pointer-events:none}
+.counter .big{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1;font-variant-numeric:tabular-nums}
+.counter .small{color:var(--muted);font-size:.85rem}
+.phase{font-size:.95rem;color:var(--muted);font-weight:600;min-height:1.5em}
+.phase.ok{color:var(--accent)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(16.5rem,1fr));gap:1.1rem 1.5rem;min-width:0}
+.group{display:grid;gap:.45rem;align-content:start;min-width:0}
+.group.wide{grid-column:1/-1}
+.group.wide>p,.group.wide>figure{max-width:46rem}
+.group[hidden]{display:none}
+.label{font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:.35rem}
+button{font:inherit;font-size:.92rem;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:7px;padding:.4rem .7rem;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+button.mvbtn{font-family:var(--mono);font-weight:500;min-width:2.7rem;padding:.3rem .5rem;font-size:.88rem}
+button[hidden]{display:none}
+.note{font-size:.88rem;color:var(--muted);overflow-wrap:break-word}
+.note.own{color:var(--fg)}
+.cite{margin:.2rem 0 .5rem}.cite cite{font-style:italic}
+/* the cube: a view from one corner and the unfolded net */
+.cubeStage{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:.4rem .8rem;align-items:center}
+.cubeStage svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.cubeStage .v3d{max-width:25rem;justify-self:center}
+@media (max-width:640px){.cubeStage{grid-template-columns:minmax(0,1fr)}.cubeStage .v3d{max-width:17.5rem;margin-top:1.6rem}}
+.body3{fill:var(--ink)}
+.stk{stroke:var(--ink);stroke-width:1px;vector-effect:non-scaling-stroke;cursor:grab;stroke-linejoin:round}
+.stk.sel{stroke:#fff;stroke-width:2.6px}
+.c0{fill:var(--f-r)}.c1{fill:var(--f-l)}.c2{fill:var(--f-b)}.c3{fill:var(--f-f)}.c4{fill:var(--f-u)}.c5{fill:var(--f-d)}
+.netbg{fill:var(--ink)}
+.slab{font-family:var(--mono);font-weight:500;fill:#141a22;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.slab.onb{fill:#fff}
+.facename{font-family:var(--display);font-weight:700;fill:#10151b;stroke:#fff;stroke-width:.07px;paint-order:stroke;opacity:.5;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <p class="note" style="margin:0 0 .5rem"><a href="/" style="color:inherit">← Andrea Guerrieri</a></p>
+  <h1 id="h1">Puzzles and proofs</h1>
+</header>
+<nav class="nav" aria-label="Puzzles" hidden><div class="fams" role="tablist" id="tabs"></div></nav>
+<div id="views"></div>
+</main>
+<script>/* engine.js */
+/* The engine of the n×n×n cube, and a full search of the 2×2×2 cube. No DOM here: the same code is tested in node.
+   Doubled, centred coordinates; a move is a permutation of sticker places. */
+(function (root) {
+  'use strict';
+  const compose = (P, Q) => { const R = new Int32Array(P.length); for (let i = 0; i < P.length; i++) R[i] = Q[P[i]]; return R; }; // first P, then Q
+  const applyPerm = (st, P) => { const ns = new (st.constructor)(st.length); for (let i = 0; i < st.length; i++) ns[P[i]] = st[i]; return ns; };
+  const identity = m => { const P = new Int32Array(m); for (let i = 0; i < m; i++) P[i] = i; return P; };
+  const same = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; };
+  function closure(gens, m) { // the group generated by the permutations gens, as a list of states of the start position
+    const start = identity(m), seen = new Map([[start.join(), start]]), queue = [start];
+    for (let h = 0; h < queue.length; h++) for (const g of gens) { const t = applyPerm(queue[h], g), k = t.join(); if (!seen.has(k)) { seen.set(k, t); queue.push(t); } }
+    return queue;
+  }
+
+  /* ---------- the n×n×n cube. Faces 0..5 = R (+x), L (−x), B (+y), F (−y), U (+z), D (−z); axes x right, y back, z up.
+     A sticker place is the point of its cubie pushed out by one step along the normal (one coordinate ±n). ---------- */
+  const FACES = ['R', 'L', 'B', 'F', 'U', 'D'];
+  const ROT = [p => [p[0], -p[2], p[1]], p => [p[2], p[1], -p[0]], p => [-p[1], p[0], p[2]]]; // R1, R2, R3: quarter turns by the right-hand rule
+  function Cube(n) {
+    const h = n - 1, nn = n * n, m = 6 * nn, self = { n, h, m, FACES };
+    // the point of the sticker at row r, column c of face f, in the picture of the unfolded net (see ui.js)
+    const facePoint = (f, r, c) => {
+      const u = -h + 2 * c, v = h - 2 * r;
+      switch (f) {
+        case 0: return [n, u, v];            // R: columns front → back, rows top → bottom
+        case 1: return [-n, -u, v];          // L: columns back → front
+        case 2: return [-u, n, v];           // B: columns right → left
+        case 3: return [u, -n, v];           // F: columns left → right
+        case 4: return [u, v, n];            // U: rows back → front
+        default: return [u, -v, -n];         // D: rows front → back
+      }
+    };
+    const pts = [], index = new Map();
+    for (let f = 0; f < 6; f++) for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { const p = facePoint(f, r, c); index.set(p.join(), pts.length); pts.push(p); }
+    self.point = i => pts[i]; self.idOf = p => index.get(p.join()); self.faceOf = i => (i / nn) | 0;
+    self.axisOf = f => f >> 1; self.signOf = f => (f & 1 ? -1 : 1);
+    const clip = v => (v > h ? h : v < -h ? -h : v);
+    self.layerOf = (i, a) => (clip(pts[i][a]) + h) / 2;       // which of the n layers of axis a holds the cubie of sticker i
+    // the quarter turn (a, s, d): slice coordinate s = −h + 2j, sense d = ±1
+    const slice = (a, j, d) => {
+      const P = identity(m), s = -h + 2 * j, R = ROT[a];
+      for (let i = 0; i < m; i++) if (clip(pts[i][a]) === s) { let p = R(pts[i]); if (d < 0) p = R(R(p)); P[i] = index.get(p.join()); }
+      return P;
+    };
+    const cache = new Map();
+    // a turn: the layers lo..hi of axis a together, by q quarter turns (q = 1, −1 or 2)
+    self.perm = t => {
+      const key = t.a + ',' + t.lo + ',' + t.hi + ',' + t.q; if (cache.has(key)) return cache.get(key);
+      let P = identity(m); const d = t.q < 0 ? -1 : 1, reps = t.q === 2 ? 2 : 1;
+      for (let j = t.lo; j <= t.hi; j++) for (let k = 0; k < reps; k++) P = compose(P, slice(t.a, j, d));
+      cache.set(key, P); return P;
+    };
+    self.inverse = t => ({ a: t.a, lo: t.lo, hi: t.hi, q: t.q === 2 ? 2 : -t.q });
+    // the face letters, clockwise seen from outside (the sense + is counterclockwise seen from the + side)
+    self.faceTurn = (letter, inv) => { const f = FACES.indexOf(letter), a = f >> 1, plus = !(f & 1), j = plus ? n - 1 : 0; return { a, lo: j, hi: j, q: (plus ? -1 : 1) * (inv ? -1 : 1) }; };
+    self.start = () => { const st = new Int16Array(m); for (let i = 0; i < m; i++) st[i] = i; return st; };
+    self.apply = (st, t) => applyPerm(st, self.perm(t));
+    self.colour = (st, i) => (st[i] / nn) | 0;
+    let rots = null;
+    self.rotations = () => rots || (rots = closure([self.perm({ a: 0, lo: 0, hi: n - 1, q: 1 }), self.perm({ a: 2, lo: 0, hi: n - 1, q: 1 })], m));
+    // identical centres: every face shows one colour (the solved state taken up to rotation)
+    self.solvedID = st => { for (let f = 0; f < 6; f++) { const c = (st[f * nn] / nn) | 0; for (let i = 1; i < nn; i++) if (((st[f * nn + i] / nn) | 0) !== c) return false; } return true; };
+    // labelled centres: the start position or one of its 24 rotations
+    self.solvedMK = st => self.rotations().some(r => same(r, st));
+    // the turns of a move set: 'sq' slice quarter turns (6n), 'st' slice turns by 90°, 180°, 270° (9n), 'wide' wide turns
+    self.moves = set => {
+      const out = [], qs = set === 'sq' ? [1, -1] : [1, -1, 2];
+      for (let a = 0; a < 3; a++) {
+        if (set === 'wide') { for (let k = 1; k <= n - 1; k++) for (const q of qs) { out.push({ a, lo: n - k, hi: n - 1, q }); out.push({ a, lo: 0, hi: k - 1, q }); } }
+        else for (let j = 0; j < n; j++) for (const q of qs) out.push({ a, lo: j, hi: j, q });
+      }
+      return out;
+    };
+    return self;
+  }
+
+  /* ---------- full search of the 2×2×2 cube in slice quarter turns, with the 24 rotated start positions as the solved set.
+     Positions are taken up to rotations of the whole cube by holding the cubie of the corner (−,−,−) in place; the three
+     slices that do not hold it then give 6 moves, and a turn of a slice that holds it is the turn of the opposite slice
+     followed by a rotation of the whole cube, so the distances are those of all 12 quarter turns. ---------- */
+  function Pocket() {
+    const C = Cube(2), self = { cube: C };
+    const slotOf = p => (p[0] > 0 ? 1 : 0) | (p[1] > 0 ? 2 : 0) | (p[2] > 0 ? 4 : 0);
+    const corner = s => [s & 1 ? 1 : -1, s & 2 ? 1 : -1, s & 4 ? 1 : -1];
+    // the three sticker places of a slot: 0 the one on the z face, then the two others in the same sense round every corner
+    const places = [];
+    for (let s = 0; s < 8; s++) {
+      const c = corner(s), even = c[0] * c[1] * c[2] > 0, order = even ? [2, 0, 1] : [2, 1, 0];
+      places.push(order.map(ax => { const p = c.slice(); p[ax] *= 2; return C.idOf(p); }));
+    }
+    const slotOfPlace = new Int8Array(24), posOfPlace = new Int8Array(24);
+    places.forEach((pl, s) => pl.forEach((i, k) => { slotOfPlace[i] = s; posOfPlace[i] = k; }));
+    const FREE = [1, 2, 3, 4, 5, 6, 7];                                  // slot 0 is the corner (−,−,−), held in place
+    const gens = []; for (let a = 0; a < 3; a++) for (const q of [1, -1]) gens.push({ a, lo: 1, hi: 1, q });
+    const G = gens.map(t => { const P = C.perm(t), to = new Int8Array(8), tw = new Int8Array(8); for (let s = 0; s < 8; s++) { const j = P[places[s][0]]; to[s] = slotOfPlace[j]; tw[s] = posOfPlace[j]; } return { to, tw }; });
+    const FACT = [1, 1, 2, 6, 24, 120, 720, 5040];
+    const encP = p => { let x = 0; for (let i = 0; i < 7; i++) { let c = 0; for (let j = i + 1; j < 7; j++) if (p[j] < p[i]) c++; x += c * FACT[6 - i]; } return x; };
+    const decP = x => { const el = [0, 1, 2, 3, 4, 5, 6], p = []; for (let i = 0; i < 7; i++) { const f = FACT[6 - i], c = (x / f) | 0; x %= f; p.push(el.splice(c, 1)[0]); } return p; };
+    const encO = o => { let x = 0; for (let i = 5; i >= 0; i--) x = x * 3 + o[i]; return x; };
+    const decO = x => { const o = []; let s = 0; for (let i = 0; i < 6; i++) { o.push(x % 3); s += x % 3; x = (x / 3) | 0; } o.push((300 - s) % 3); return o; };
+    let dist = null;
+    self.build = () => {
+      if (dist) return self.info;
+      const pm = new Uint16Array(5040 * 6), om = new Uint16Array(729 * 6);
+      for (let g = 0; g < 6; g++) {
+        const { to, tw } = G[g];
+        for (let x = 0; x < 5040; x++) { const p = decP(x), q = new Array(7); for (let i = 0; i < 7; i++) q[to[FREE[i]] - 1] = p[i]; pm[x * 6 + g] = encP(q); }
+        for (let x = 0; x < 729; x++) { const o = decO(x), q = new Array(7); for (let i = 0; i < 7; i++) q[to[FREE[i]] - 1] = (o[i] + tw[FREE[i]]) % 3; om[x * 6 + g] = encO(q); }
+      }
+      const total = 5040 * 729; dist = new Uint8Array(total).fill(255);
+      const queue = new Int32Array(total); let head = 0, tail = 0, far = 0; const byDepth = [];
+      dist[0] = 0; queue[tail++] = 0;
+      while (head < tail) {
+        const s = queue[head++], d = dist[s], p = (s / 729) | 0, o = s % 729; byDepth[d] = (byDepth[d] || 0) + 1; if (d > far) far = d;
+        for (let g = 0; g < 6; g++) { const t = pm[p * 6 + g] * 729 + om[o * 6 + g]; if (dist[t] === 255) { dist[t] = d + 1; queue[tail++] = t; } }
+      }
+      self.info = { positions: tail, farthest: far, byDepth };
+      return self.info;
+    };
+    // the code of a cube state: turn the whole cube so that the cubie of the corner (−,−,−) is at home, then read the 7 others
+    const homeSlot = i => slotOfPlace[i], homePos = i => posOfPlace[i];
+    self.code = st => {
+      let t = null;
+      for (const r of C.rotations()) { const u = applyPerm(st, r); if (u[places[0][0]] === places[0][0] && u[places[0][1]] === places[0][1]) { t = u; break; } }
+      if (!t) return -1;
+      const p = [], o = [];
+      for (let i = 0; i < 7; i++) { const s = FREE[i]; let cub = -1, ori = -1; for (let k = 0; k < 3; k++) { const hm = t[places[s][k]]; if (homePos(hm) === 0) { cub = homeSlot(hm); ori = k; } } p.push(cub - 1); o.push(ori); }
+      return encP(p) * 729 + encO(o);
+    };
+    self.distance = st => { self.build(); const c = self.code(st); return c < 0 ? -1 : dist[c]; };
+    const ALL = C.moves('sq');
+    // a shortest word of slice quarter turns from the state st into the solved set
+    self.solve = st => {
+      self.build(); const out = []; let cur = st, d = self.distance(cur);
+      while (d > 0) { let found = false; for (const t of ALL) { const nx = C.apply(cur, t); if (self.distance(nx) === d - 1) { out.push(t); cur = nx; d--; found = true; break; } } if (!found) throw new Error('search table is not consistent'); }
+      return out;
+    };
+    return self;
+  }
+
+  const API = { Cube, Pocket, applyPerm, compose, identity, same, FACES };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.CUBEGAL_ENGINE = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* solver.js */
+/* A solver for the n×n×n cube, n = 3 to 6. It finds a solution, not a shortest one. Method: the cubies fall into orbits
+   (corners, middle edges, the edge pieces of each depth, the centre pieces of each kind); one quarter turn per orbit of
+   odd permutation makes every orbit even; then every orbit is put right by 3-cycles of its pieces. Each 3-cycle is a
+   commutator found by the engine itself and checked to move exactly three pieces, brought onto the pieces wanted by a
+   setup sequence S found by a breadth-first search, and undone by S⁻¹. No DOM here: the same code is tested in node. */
+(function (root) {
+  'use strict';
+  const E = root.CUBEGAL_ENGINE;
+  const built = new Map();
+
+  function build(n) {
+    if (built.has(n)) return built.get(n);
+    const C = E.Cube(n), m = C.m, h = n - 1, nn = n * n;
+    const clip = v => (v > h ? h : v < -h ? -h : v);
+    // the cubies: sticker places grouped by the cubie they sit on
+    const pieceOf = new Int32Array(m), pieces = [], byKey = new Map();
+    for (let i = 0; i < m; i++) { const k = C.point(i).map(clip).join(); let p = byKey.get(k); if (p === undefined) { p = pieces.length; byKey.set(k, p); pieces.push([]); } pieceOf[i] = p; pieces[p].push(i); }
+    // the moves: one slice, a quarter turn either way or a half turn
+    const MV = []; for (let a = 0; a < 3; a++) for (let j = 0; j < n; j++) for (const q of [1, -1, 2]) MV.push({ a, lo: j, hi: j, q });
+    const M = MV.length, PM = MV.map(t => C.perm(t));
+    const inv = MV.map(t => MV.findIndex(u => u.a === t.a && u.lo === t.lo && u.q === (t.q === 2 ? 2 : -t.q)));
+    const invSeq = s => s.slice().reverse().map(i => inv[i]);
+    // the orbits of the cubies under the moves
+    const par = pieces.map((_, i) => i), find = x => { while (par[x] !== x) x = par[x] = par[par[x]]; return x; };
+    for (const P of PM) for (let i = 0; i < m; i++) { const a = find(pieceOf[i]), b = find(pieceOf[P[i]]); if (a !== b) par[a] = b; }
+    const orbits = [], oIdx = new Map(), orbitOf = new Int32Array(pieces.length);
+    pieces.forEach((s, p) => { const r = find(p); if (!oIdx.has(r)) { oIdx.set(r, orbits.length); orbits.push({ pieces: [], k: s.length }); } const o = oIdx.get(r); orbits[o].pieces.push(p); orbitOf[p] = o; });
+    for (const o of orbits) {
+      o.frame = o.k === 1 && o.pieces.length === 6;             // the six face centres of an odd cube: they move only as a frame
+      o.places = []; for (const p of o.pieces) o.places.push(...pieces[p]);
+      o.local = new Int32Array(m).fill(-1); o.places.forEach((x, i) => { o.local[x] = i; });
+      o.lib = [];
+    }
+    // the library: commutators [X, Y] = X Y X⁻¹ Y⁻¹ with X = A B A⁻¹ or X = B and Y one move, kept when they move exactly
+    // three cubies, all of one orbit, each sticker on a cycle of length 3
+    const want = orbits.filter(o => !o.frame), LIM = 24;
+    const Xs = []; for (let b = 0; b < M; b++) Xs.push([b]); for (let a = 0; a < M; a++) for (let b = 0; b < M; b++) if (MV[a].a !== MV[b].a) Xs.push([a, b, inv[a]]);
+    const seqPerm = s => { let P = E.identity(m); for (const i of s) P = E.compose(P, PM[i]); return P; };
+    const invPerm = P => { const R = new Int32Array(m); for (let i = 0; i < m; i++) R[P[i]] = i; return R; };
+    const sup = new Int32Array(12);
+    search: for (const xs of Xs) {
+      const X = seqPerm(xs), XI = invPerm(X);
+      for (let y = 0; y < M; y++) {
+        if (MV[y].a === MV[xs[xs.length === 1 ? 0 : 1]].a && xs.length === 1) continue;
+        const Y = PM[y], YI = PM[inv[y]]; let cnt = 0, bad = false;
+        for (let i = 0; i < m; i++) { const c = YI[XI[Y[X[i]]]]; if (c !== i) { if (cnt >= 9) { bad = true; break; } sup[cnt++] = i; } }
+        if (bad || cnt === 0) continue;
+        const o = orbits[orbitOf[pieceOf[sup[0]]]]; if (o.frame || cnt !== 3 * o.k || o.lib.length >= LIM) continue;
+        const seq = [...xs, y, ...invSeq(xs), inv[y]], P = seqPerm(seq); let ok = true;
+        const ps = new Set(); for (let k = 0; k < cnt; k++) { const s = sup[k]; if (orbits[orbitOf[pieceOf[s]]] !== o || P[P[P[s]]] !== s || P[s] === s || pieceOf[P[s]] === pieceOf[s]) ok = false; ps.add(pieceOf[s]); }
+        if (!ok || ps.size !== 3) continue;
+        o.lib.push({ seq, P });
+        if (want.every(w => w.lib.length >= LIM)) break search;
+      }
+    }
+    for (const o of want) if (!o.lib.length) throw new Error('no 3-cycle found for an orbit');
+    // setups: for every triple (u, v, w) of sticker places of an orbit, the first move of a shortest sequence S that takes
+    // u, v, w to a triple (x, y, z) of the library; S, then the library entry, then S⁻¹ sends the content of u to v, of v to w
+    // and of w to u, and changes nothing else
+    for (const o of want) {
+      const K = o.places.length, loc = o.local, code = (u, v, w) => (loc[u] * K + loc[v]) * K + loc[w];
+      // a search by total length: a library entry of length L costs L, each move of S costs 2 (S and S⁻¹)
+      const first = new Int16Array(K * K * K).fill(-1), cost = new Uint8Array(K * K * K).fill(255), srcs = [], buckets = [];
+      const put = (c, d) => { (buckets[d] || (buckets[d] = [])).push(c); };
+      const addSrc = (u, v, w, seq) => { const c = code(u, v, w); if (cost[c] <= seq.length) return; cost[c] = seq.length; first[c] = -2 - srcs.length; srcs.push(seq); put(c, seq.length); };
+      for (const e of o.lib) {
+        const iseq = invSeq(e.seq);
+        for (let s = 0; s < m; s++) if (e.P[s] !== s) { addSrc(s, e.P[s], e.P[e.P[s]], e.seq); addSrc(s, e.P[e.P[s]], e.P[s], iseq); }
+      }
+      const PI = PM.map(invPerm), pl = o.places;
+      for (let d = 0; d < buckets.length; d++) {
+        const B = buckets[d]; if (!B) continue;
+        for (let hd = 0; hd < B.length; hd++) {
+          const c = B[hd]; if (cost[c] !== d) continue;
+          const w = pl[c % K], v = pl[((c / K) | 0) % K], u = pl[(c / (K * K)) | 0];
+          if (d + 2 > 250) continue;
+          for (let g = 0; g < M; g++) { const Q = PI[g], c2 = code(Q[u], Q[v], Q[w]); if (cost[c2] > d + 2) { cost[c2] = d + 2; first[c2] = g; put(c2, d + 2); } }
+        }
+      }
+      const valid = (u, v, w) => !(loc[u] < 0 || loc[v] < 0 || loc[w] < 0 || u === v || v === w || u === w);
+      o.cost = (u, v, w) => { if (!valid(u, v, w)) return -1; const c = cost[code(u, v, w)]; return c === 255 ? -1 : c; };
+      o.cycle = (u, v, w) => {
+        if (!valid(u, v, w)) return null;
+        let c = code(u, v, w); if (cost[c] === 255) return null;
+        const S = [];
+        while (first[c] >= 0) { const g = first[c], P = PM[g]; S.push(g); u = P[u]; v = P[v]; w = P[w]; c = code(u, v, w); }
+        return [...S, ...srcs[-2 - first[c]], ...invSeq(S)];
+      };
+    }
+    const T = { n, C, m, nn, pieces, pieceOf, orbits, MV, PM, inv, mid: n % 2 ? (n - 1) / 2 : -1 };
+    built.set(n, T); return T;
+  }
+
+  // one attempt: reach the solved position R (a rotation of the start) from st0. Returns the turns, not yet merged.
+  function attempt(T, st0, conv, R) {
+    const { C, m, nn, pieces, pieceOf, orbits, MV, PM } = T;
+    let st = Int16Array.from(st0);
+    const home = new Int32Array(m); for (let i = 0; i < m; i++) home[R[i]] = i;
+    let cur = new Int32Array(m); for (let i = 0; i < m; i++) cur[i] = home[st[i]];     // cur[i]: the home place of the sticker at i
+    const tcol = new Int8Array(m); for (let i = 0; i < m; i++) tcol[i] = (R[i] / nn) | 0; // the colour that place i must show
+    const out = [], flags = { parity: 0, turned: 0 };
+    const turn = g => { st = E.applyPerm(st, PM[g]); cur = E.applyPerm(cur, PM[g]); out.push(MV[g]); };
+    const colourOnly = o => conv !== 'MK' && o.k === 1;
+    // parity: the orbits whose pieces can be told apart must be even permutations; one quarter turn per orbit to fix
+    const live = orbits.filter(o => !o.frame && !colourOnly(o));
+    const parity = (o, img) => {
+      const seen = new Set(); let par = 0;
+      for (const p of o.pieces) { if (seen.has(p)) continue; let q = p, len = 0; while (!seen.has(q)) { seen.add(q); q = img(q); len++; } par ^= (len - 1) & 1; }
+      return par;
+    };
+    const vec = img => live.reduce((v, o, k) => v | (parity(o, img) << k), 0);
+    const want = vec(p => pieceOf[cur[pieces[p][0]]]);
+    if (want) {
+      const qt = []; MV.forEach((t, g) => { if (t.q === 1 && t.lo !== T.mid) qt.push(g); });   // not the middle slice: it would move the face centres
+      const eff = qt.map(g => vec(p => pieceOf[PM[g][pieces[p][0]]]));
+      const from = new Map([[0, null]]), queue = [0];
+      for (let hd = 0; hd < queue.length && !from.has(want); hd++) for (let k = 0; k < qt.length; k++) { const v = queue[hd] ^ eff[k]; if (!from.has(v)) { from.set(v, [queue[hd], k]); queue.push(v); } }
+      if (!from.has(want)) throw new Error('parity cannot be fixed');
+      for (let v = want; v; ) { const [u, k] = from.get(v); turn(qt[k]); v = u; flags.parity++; }
+    }
+    const doCycle = (o, u, v, w) => { const s = o.cycle(u, v, w); if (!s) return false; for (const g of s) turn(g); return true; };
+    let guard = 0;
+    for (const o of orbits) {
+      if (o.frame) continue;
+      const co = colourOnly(o), isOk = i => (co ? tcol[cur[i]] === tcol[i] : cur[i] === i), pieceOk = p => pieces[p].every(isOk);
+      for (;;) {
+        const uns = o.pieces.filter(p => !pieceOk(p)); if (!uns.length) break;
+        if (++guard > 3000) throw new Error('the solver does not converge');
+        // the 3-cycle that puts the most pieces right per move, among those that put one piece home and spoil none
+        let best = null, score = Infinity;
+        const consider = (u, v, w, gain) => { if (gain < 1) return; const c = o.cost(u, v, w); if (c < 0) return; if (c / gain < score) { score = c / gain; best = [u, v, w]; } };
+        if (co) {
+          const up = uns.map(p => pieces[p][0]);
+          for (const t of up) for (const l of up) {
+            if (l === t || tcol[cur[l]] !== tcol[t]) continue;
+            for (const z of o.places) if (z !== t && z !== l) consider(l, t, z, 1 + (tcol[cur[t]] === tcol[z]) - isOk(z) + (tcol[cur[z]] === tcol[l]));
+          }
+        } else {
+          for (const P of uns) {
+            const t0 = pieces[P][0], l = o.places.find(i => cur[i] === t0), L = pieceOf[l];
+            if (L === P) continue;
+            for (const w of o.places) { const W = pieceOf[w]; if (W !== P && W !== L) consider(l, t0, w, 1 + (cur[t0] === w) - pieceOk(W) + (cur[w] === l)); }
+          }
+        }
+        if (best) { if (!doCycle(o, best[0], best[1], best[2])) throw new Error('a 3-cycle is missing'); continue; }
+        // every piece left is home but turned: send one away, with a solved piece as the third if need be
+        const P = uns[0], t0 = pieces[P][0], l = o.places.find(i => cur[i] === t0);
+        const pool = uns.length >= 3 ? uns.filter(p => p !== P) : [...uns.filter(p => p !== P), ...o.pieces.filter(p => !uns.includes(p))];
+        let done = false;
+        for (let a = 0; a < pool.length && !done; a++) for (let b = 0; b < pool.length && !done; b++) {
+          if (a === b) continue;
+          for (const x of pieces[pool[a]]) { for (const y of pieces[pool[b]]) if (doCycle(o, l, x, y)) { done = true; break; } if (done) break; }
+        }
+        if (!done) throw new Error('no 3-cycle for a turned piece');
+        flags.turned++;
+      }
+    }
+    if (!(conv === 'MK' ? C.solvedMK(st) : C.solvedID(st))) throw new Error('the solution does not solve the cube');
+    return { out, flags };
+  }
+
+  // a solution of the state st (the engine's state of Cube(n)); conv 'ID' (identical centres) or 'MK' (labelled centres).
+  // Returns a list of slice turns { a, lo, hi, q }.
+  function solve(n, st0, conv) {
+    const T = build(n), { C, orbits, MV } = T;
+    const done = s => (conv === 'MK' ? C.solvedMK(s) : C.solvedID(s));
+    // a position at most two turns from a solved one: those turns
+    if (done(st0)) return [];
+    for (const t of C.moves('wide')) if (done(C.apply(st0, t))) { const w = []; for (let j = t.lo; j <= t.hi; j++) w.push({ a: t.a, lo: j, hi: j, q: t.q }); return w; }
+    const near = [];
+    for (let g = 0; g < MV.length; g++) { const s1 = C.apply(st0, MV[g]); if (done(s1)) return [MV[g]]; near.push(s1); }
+    for (let g = 0; g < MV.length; g++) for (let g2 = 0; g2 < MV.length; g2++) if (MV[g2].a !== MV[g].a || MV[g2].lo !== MV[g].lo) { if (done(C.apply(near[g], MV[g2]))) return [MV[g], MV[g2]]; }
+    // otherwise the 3-cycles, towards the rotation of the start that the face centres show (odd n), or towards each of
+    // the 24 rotations (even n), keeping the shortest
+    const frame = orbits.find(o => o.frame), rots = frame ? C.rotations().filter(r => frame.places.every(i => r[i] === st0[i])) : C.rotations();
+    if (!rots.length) throw new Error('the face centres are not a rotation of the start');
+    let best = null;
+    for (const R of rots) { const r = attempt(T, st0, conv, R), w = simplify(n, r.out); if (!best || w.length < best.length) { best = w; api.last = r.flags; } }
+    return best;
+  }
+
+  // merge turns of one slice that meet once the turns of one axis between them (which commute) are passed over
+  function simplify(n, turns) {
+    const out = [];
+    for (const t0 of turns) {
+      const t = { a: t0.a, lo: t0.lo, hi: t0.hi, q: t0.q }; let k = out.length - 1, merged = false;
+      while (k >= 0 && out[k].a === t.a) {
+        const u = out[k];
+        if (u.lo === t.lo && u.hi === t.hi) { const q = (((u.q + t.q) % 4) + 4) % 4; if (q === 0) out.splice(k, 1); else u.q = q === 3 ? -1 : q; merged = true; break; }
+        k--;                                                  // turns of one axis commute, so look further back
+      }
+      if (!merged) out.push(t);
+    }
+    return out;
+  }
+
+  // the same solution in the moves of a move set: 'sq' quarter turns only, 'st' quarter and half turns, 'wide' wide turns
+  function inSet(n, turns, set) {
+    let out = [];
+    for (const t of turns) {
+      if (set === 'wide' && t.lo > 0 && t.hi < n - 1) { out.push({ a: t.a, lo: 0, hi: t.hi, q: t.q }, { a: t.a, lo: 0, hi: t.lo - 1, q: t.q === 2 ? 2 : -t.q }); }
+      else out.push({ a: t.a, lo: t.lo, hi: t.hi, q: t.q });
+    }
+    if (set === 'wide') out = simplify(n, out);
+    if (set === 'sq') { const o2 = []; for (const t of out) { if (t.q === 2) o2.push({ a: t.a, lo: t.lo, hi: t.hi, q: 1 }, { a: t.a, lo: t.lo, hi: t.hi, q: 1 }); else o2.push(t); } out = o2; }
+    return out;
+  }
+
+  const api = { build, solve, simplify, inSet, sizes: [3, 4, 5, 6], last: null };
+  root.CUBEGAL_SOLVER = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* play.js */
+/* The game state, the scramble, the call of the solver and the saved state of the cube view. No DOM here: the same
+   code is tested in node. */
+(function (root) {
+  'use strict';
+  const SOL = root.CUBEGAL_SOLVER;
+  const pick = arr => arr[(Math.random() * arr.length) | 0];
+  function Game(eng) {
+    const g = { st: eng.start(), hist: [] };
+    g.push = (t, scr) => { g.st = eng.apply(g.st, t); g.hist.push({ t, scr: !!scr }); };
+    g.undo = () => { const x = g.hist.pop(); if (x) g.st = eng.apply(g.st, eng.inverse(x.t)); return x; };
+    g.reset = () => { g.st = eng.start(); g.hist = []; };
+    g.count = () => g.hist.reduce((a, x) => a + (x.scr ? 0 : 1), 0);
+    return g;
+  }
+  // a scramble: 10 + 8n random turns of the move set, never two turns of the same layers in a row
+  function scramble(C, set, game) { const n = C.n, mv = C.moves(set), k = 10 + 8 * n; let last = null; for (let i = 0; i < k; i++) { let t; do { t = pick(mv); } while (last && t.a === last.a && t.lo === last.lo && t.hi === last.hi); game.push(t, true); last = t; } }
+  // the turns that the Solve button plays: the solver's solution, written in the moves of the move set
+  const solution = (n, st, conv, set) => SOL.inSet(n, SOL.solve(n, st, conv), set);
+  // the state of the cube view as plain JSON, and back; readState gives null for anything that is not a valid state
+  const SETS = ['sq', 'st', 'wide'], CONVS = ['ID', 'MK'];
+  function saveState(v, game) {
+    return { n: v.n, set: v.set, conv: v.conv, axis: v.axis, layer: v.layer, side: v.side, depth: v.depth, back: v.back, letters: v.letters,
+      hist: game.hist.map(x => [x.t.a, x.t.lo, x.t.hi, x.t.q, x.scr ? 1 : 0]) };
+  }
+  function readState(d) {
+    const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    if (!d || typeof d !== 'object' || !int(d.n, 2, 6)) return null;
+    const n = d.n;
+    if (!SETS.includes(d.set) || !CONVS.includes(d.conv) || !int(d.axis, 0, 2) || !int(d.layer, 0, n - 1) || (d.side !== 1 && d.side !== -1) || !int(d.depth, 1, n - 1)) return null;
+    if (typeof d.back !== 'boolean' || typeof d.letters !== 'boolean' || !Array.isArray(d.hist) || d.hist.length > 100000) return null;
+    const hist = [];
+    for (const h of d.hist) {
+      if (!Array.isArray(h) || h.length !== 5) return null;
+      const [a, lo, hi, q, s] = h;
+      if (!int(a, 0, 2) || !int(lo, 0, n - 1) || !int(hi, lo, n - 1) || (q !== 1 && q !== -1 && q !== 2) || (s !== 0 && s !== 1)) return null;
+      hist.push({ t: { a, lo, hi, q }, scr: s === 1 });
+    }
+    return { n, set: d.set, conv: n >= 4 ? d.conv : 'ID', axis: d.axis, layer: d.layer, side: d.side, depth: d.depth, back: d.back, letters: d.letters, hist };
+  }
+  root.CUBEGAL_PLAY = { Game, pick, scramble, solution, saveState, readState };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>/* ui.js */
+/* The view of the n×n×n cube (a view from one corner and the unfolded net) and its controls. The rules of the puzzle are
+   in engine.js, the solver in solver.js, the game state in play.js. The views are listed in VIEWS; with more than one,
+   a tab strip is drawn above them. */
+(function () {
+  'use strict';
+  const E = window.CUBEGAL_ENGINE, SOL = window.CUBEGAL_SOLVER, P = window.CUBEGAL_PLAY, Game = P.Game;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // the page's sentences, and the labels that are set from the code; all taken from the source page's strings
+  const O = {
+    cubeTab: 'The n×n×n cube', cubeTitle: 'The n×n×n cube',
+    cubePaper: 'The diameter of the n×n×n Rubik’s cube: exact leading constants', cubeAuthor: 'Andrea Guerrieri', cubeYear: '2026',
+    cubeHow: 'Scramble it, then turn the layers by dragging a sticker, with the buttons or with the keys, and bring every face back to one colour.',
+    cubeKeys: 'Keys: R, L, U, D, F, B turn that face by a quarter turn, clockwise as seen from outside; with Shift, the other way. Backspace undoes the last turn.',
+    solvedID: 'Solved: every face shows one colour.',
+    solvedMK: 'Solved: every cubie is home, up to turning the whole cube.',
+    startID: 'This is the solved cube.',
+    notSolved: 'Not solved.',
+    solveLabel: 'A solution, not a shortest one. Its length is not the distance from the start.',
+    solveWorking: 'Working…',
+    solveCount: 'This solution has {N} {unit}. Played so far: {k}.',
+    solveUnitSq: 'slice quarter turns', solveUnitSt: 'slice turns', solveUnitWide: 'wide turns',
+    solveAlready: 'The cube is solved already.',
+    solveFail: 'The solver did not find a solution for this position.',
+    pocketInfo: 'From the position shown, the shortest way to a solved cube takes {d} slice quarter turns.'
+  };
+  const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const own = (key, cls) => `<p class="${cls || 'note'}">${esc(O[key])}</p>`;
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k]);
+  const num = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  function seg(box, items, cur, onPick) {
+    box.innerHTML = '';
+    for (const it of items) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = it.label; b.dataset.v = it.value;
+      if (it.aria) b.setAttribute('aria-label', it.aria);
+      b.setAttribute('aria-pressed', String(it.value === cur)); b.addEventListener('click', () => onPick(it.value)); box.appendChild(b);
+    }
+  }
+  // a solver that plays the shortest word found by a full search, one move at a time
+  function player(btn, stepFn, isSolved, gapFn) {
+    let timer = null;
+    const stop = () => { if (timer) { clearTimeout(timer); timer = null; } btn.textContent = 'Play a shortest solution'; btn.setAttribute('aria-pressed', 'false'); };
+    const tick = () => { if (!timer) return; if (isSolved()) { stop(); return; } stepFn(); timer = setTimeout(tick, gapFn()); };
+    btn.addEventListener('click', () => { if (timer) { stop(); return; } if (isSolved()) return; btn.textContent = 'Stop'; btn.setAttribute('aria-pressed', 'true'); stepFn(); timer = setTimeout(tick, gapFn()); });
+    return { stop, on: () => !!timer };
+  }
+
+  /* ---------------- the n×n×n cube ---------------- */
+  function cubeView(view, init) {
+    let n = 3, C = E.Cube(n), game = Game(C), set = 'sq', conv = 'ID', axis = 2, layer = n - 1, side = 1, depth = 1, back = false, letters = true, anim = null, pocket = null, play = null, speed = 1;
+    const AX = [['L', 'R'], ['F', 'B'], ['D', 'U']];
+    // a saved state (kept by the host across a reload): the size, the settings and the turns made, replayed from the start
+    const restored = P.readState(init);
+    if (restored) { ({ n, set, conv, axis, layer, side, depth, back, letters } = restored); C = E.Cube(n); game = Game(C); for (const x of restored.hist) game.push(x.t, x.scr); }
+    view.innerHTML = `
+      <header><h2 id="${view.id}-title">${esc(O.cubeTitle)}</h2><p class="note cite">From the paper: ${esc(O.cubeAuthor)}, <cite>${esc(O.cubePaper)}</cite>, ${esc(O.cubeYear)}.<a class="paperlink" href="" hidden> Read the paper</a></p><p class="lede">${esc(O.cubeHow)}</p></header>
+      <div class="stagebox">
+        <div class="stage cubeStage"><svg class="v3d" viewBox="-1.72 -1.72 3.44 3.44" role="img" aria-label="The cube seen from one corner"></svg><svg class="net" role="img" aria-label="The cube unfolded: all six faces"></svg>
+          <div class="counter"><div class="big">0</div><div class="small">turns</div></div></div>
+        <p class="phase" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <div class="group"><span class="label">Layers along an edge</span><div class="seg nseg"></div>
+          <span class="label">Play</span><div class="seg"><button type="button" class="primary scramble">Scramble</button><button type="button" class="undo">Undo</button><button type="button" class="reset">Reset</button></div>
+          <div class="seg"><button type="button" class="flip" aria-pressed="${back}">Show the back</button><button type="button" class="letters" aria-pressed="${letters}">Face letters</button></div>
+          <p class="note">${esc(O.cubeKeys)}</p></div>
+        <div class="group"><span class="label">Moves</span><div class="seg setseg"></div>
+          <span class="label convlabel">Positions</span><div class="seg convseg"></div></div>
+        <div class="group"><span class="label">Turn a layer with the buttons</span>
+          <div class="seg axseg" role="group" aria-label="Axis"></div><div class="seg layseg" role="group" aria-label="Layer"></div><div class="seg depseg" role="group" aria-label="Depth: how many layers turn together"></div>
+          <div class="seg"><button type="button" class="mvbtn tq" data-q="1" aria-label="Quarter turn of the chosen layer in the sense +">Quarter turn +</button><button type="button" class="mvbtn tq" data-q="-1" aria-label="Quarter turn of the chosen layer in the sense −">Quarter turn −</button><button type="button" class="mvbtn tq half" data-q="2">Half turn</button></div></div>
+        <div class="group solver wide"></div>
+      </div>`;
+    const $ = s => view.querySelector(s), svg3 = $('.v3d'), svgN = $('.net'), stage = $('.stage');
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const norm = v => { const l = Math.hypot(v[0], v[1], v[2]); return v.map(x => x / l); }, unit = a => [0, 1, 2].map(i => (i === a ? 1 : 0));
+    const cam = () => { const v = norm(back ? [-0.56, 0.72, -0.44] : [0.56, -0.72, 0.44]), r = norm(cross([0, 0, 1], v)); return { v, r, u: cross(v, r) }; };
+    const rotP = (p, a, th) => { if (!th) return p; const b = (a + 1) % 3, c = (a + 2) % 3, q = p.slice(), cs = Math.cos(th), sn = Math.sin(th); q[b] = p[b] * cs - p[c] * sn; q[c] = p[b] * sn + p[c] * cs; return q; };
+    const selRange = () => (set === 'wide' ? (side > 0 ? { a: axis, lo: n - depth, hi: n - 1 } : { a: axis, lo: 0, hi: depth - 1 }) : { a: axis, lo: layer, hi: layer });
+    const inSel = (i, s) => { const L = C.layerOf(i, s.a); return L >= s.lo && L <= s.hi; };
+    const solved = () => (conv === 'MK' ? C.solvedMK(game.st) : C.solvedID(game.st));
+    // the number on a centre sticker (labelled centres): its place among the centre stickers of its home face
+    const label = i => { if (conv !== 'MK') return ''; const hm = game.st[i] % (n * n), r = (hm / n) | 0, c = hm % n; return r > 0 && c > 0 && r < n - 1 && c < n - 1 ? String((r - 1) * (n - 2) + c) : ''; };
+    function draw3d(st, turn) {
+      const { v, r, u } = cam(), k = 1 / n, pr = p => (dot(p, r) * k).toFixed(4) + ',' + (-dot(p, u) * k).toFixed(4), sel = selRange(); let out = '';
+      const block = (a, lo, hi, th) => {
+        const cl = -n + 2 * lo, ch = -n + 2 * (hi + 1), b = (a + 1) % 3, c = (a + 2) % 3;
+        for (let f = 0; f < 6; f++) {
+          const af = f >> 1, sg = f & 1 ? -1 : 1, nv = rotP(unit(af).map(x => x * sg), a, th);
+          if (dot(nv, v) <= 1e-9) continue;
+          let quad;
+          if (af === a) { const w = sg > 0 ? ch : cl; quad = [[-n, -n], [n, -n], [n, n], [-n, n]].map(([x, y]) => { const p = [0, 0, 0]; p[a] = w; p[b] = x; p[c] = y; return p; }); }
+          else { const o = af === b ? c : b; quad = [[cl, -n], [ch, -n], [ch, n], [cl, n]].map(([x, y]) => { const p = [0, 0, 0]; p[af] = sg * n; p[a] = x; p[o] = y; return p; }); }
+          out += `<polygon class="body3" points="${quad.map(p => pr(rotP(p, a, th))).join(' ')}"/>`;
+          if (af === a && !(sg > 0 ? hi === n - 1 : lo === 0)) continue;      // a cut between two layers: no stickers
+          const ax = [0, 1, 2].filter(x => x !== af); let top = '';
+          for (let i = f * n * n; i < (f + 1) * n * n; i++) {
+            const L = C.layerOf(i, a); if (L < lo || L > hi) continue;
+            const p = C.point(i), pts = [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]].map(([x, y]) => { const q = p.slice(); q[ax[0]] += x; q[ax[1]] += y; return pr(rotP(q, a, th)); }), s = inSel(i, sel);
+            const piece = `<polygon class="stk c${C.colour(st, i)}${s ? ' sel' : ''}" data-i="${i}" points="${pts.join(' ')}"/>`;
+            if (s) top += piece; else out += piece;
+          }
+          out += top;
+        }
+      };
+      if (!turn) block(0, 0, n - 1, 0);
+      else { const parts = []; if (turn.lo > 0) parts.push([0, turn.lo - 1, 0]); parts.push([turn.lo, turn.hi, turn.th]); if (turn.hi < n - 1) parts.push([turn.hi + 1, n - 1, 0]); if (v[turn.a] < 0) parts.reverse(); for (const [lo, hi, th] of parts) block(turn.a, lo, hi, th); }
+      svg3.innerHTML = out;
+    }
+    const GAP = 0.3, ORIGIN = () => { const s = n + GAP; return { 4: [s, 0], 1: [0, s], 3: [s, s], 0: [2 * s, s], 2: [3 * s, s], 5: [s, 2 * s] }; };
+    function drawNet(st) {
+      const W = 4 * n + 3 * GAP, H = 3 * n + 2 * GAP, org = ORIGIN(), sel = selRange(); let out = '', top = '', names = '';
+      svgN.setAttribute('viewBox', `-0.15 -0.15 ${(W + 0.3).toFixed(2)} ${(H + 0.3).toFixed(2)}`);
+      for (let f = 0; f < 6; f++) {
+        const [ox, oy] = org[f];
+        out += `<rect class="netbg" x="${(ox - 0.06).toFixed(2)}" y="${(oy - 0.06).toFixed(2)}" width="${n + 0.12}" height="${n + 0.12}" rx="0.14"/>`;
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+          const i = f * n * n + r * n + c, col = C.colour(st, i), s = inSel(i, sel), lab = label(i);
+          let piece = `<rect class="stk c${col}${s ? ' sel' : ''}" data-i="${i}" x="${(ox + c + 0.05).toFixed(2)}" y="${(oy + r + 0.05).toFixed(2)}" width="0.9" height="0.9" rx="0.12"/>`;
+          if (lab) piece += `<text class="slab${col === 2 ? ' onb' : ''}" x="${(ox + c + 0.5).toFixed(2)}" y="${(oy + r + 0.52).toFixed(2)}" font-size="${lab.length > 1 ? 0.4 : 0.5}">${lab}</text>`;
+          if (s) top += piece; else out += piece;
+        }
+        if (letters) names += `<text class="facename" x="${(ox + n / 2).toFixed(2)}" y="${(oy + n / 2 + 0.03 * n).toFixed(2)}" font-size="${(0.45 + 0.22 * n).toFixed(2)}">${E.FACES[f]}</text>`;   // the name of the face, over its middle
+      }
+      svgN.innerHTML = out + top + names;
+    }
+    function renderRest() {
+      drawNet(game.st);
+      const ok = solved();
+      stage.classList.toggle('done', ok); $('.counter .big').textContent = game.count();
+      const ph = $('.phase'); ph.textContent = ok ? (game.hist.length ? (conv === 'MK' ? O.solvedMK : O.solvedID) : O.startID) : O.notSolved; ph.classList.toggle('ok', ok);
+      pocketInfo();
+    }
+    function render() { anim = null; draw3d(game.st, null); renderRest(); }
+    function doTurn(t, o) {
+      o = o || {}; if (!o.keepPlay && play) play.stop();
+      const before = game.st; game.push(t, o.scr);
+      const base = t.q === 2 ? 300 : 210, dur = o.gap ? Math.min(base / speed, o.gap * 0.85) : base;
+      if (reduced() || dur < 30) { render(); return; }
+      const total = (t.q === 2 ? 2 : t.q) * Math.PI / 2, t0 = performance.now(), my = anim = {};
+      const step = now => { if (anim !== my) return; const x = Math.min(1, (now - t0) / dur); if (x >= 1) { anim = null; draw3d(game.st, null); return; } draw3d(before, { a: t.a, lo: t.lo, hi: t.hi, th: total * x * x * (3 - 2 * x) }); requestAnimationFrame(step); };
+      draw3d(before, { a: t.a, lo: t.lo, hi: t.hi, th: 0 }); requestAnimationFrame(step); renderRest();
+    }
+    const makeTurn = (a, j, q) => (set === 'wide' ? (j >= n / 2 ? { a, lo: j, hi: n - 1, q } : { a, lo: 0, hi: j, q }) : { a, lo: j, hi: j, q });
+    // the turn that carries the sticker i the way of the drag (dx, dy); s(t) = the direction of the axis t on the screen
+    function dragTurn(i, kind, dx, dy) {
+      const f = C.faceOf(i), af = f >> 1, sg = f & 1 ? -1 : 1, axes = [0, 1, 2].filter(a => a !== af), nn = n * n; let s;
+      if (kind === '3d') { const { r, u } = cam(); s = t => [r[t], -u[t]]; }
+      else { const p0 = C.point(f * nn), p1 = C.point(f * nn + 1), p2 = C.point(f * nn + n); s = t => [(p1[t] - p0[t]) / 2, (p2[t] - p0[t]) / 2]; }
+      let best = null;
+      for (const t of axes) { const d = s(t), comp = (dx * d[0] + dy * d[1]) / (Math.hypot(d[0], d[1]) || 1); if (!best || Math.abs(comp) > Math.abs(best.comp)) best = { t, comp }; }
+      const t = best.t, a = axes.find(x => x !== t), cr = cross(unit(a), unit(af).map(x => x * sg));
+      return makeTurn(a, C.layerOf(i, a), (best.comp >= 0 ? 1 : -1) * (cr[t] >= 0 ? 1 : -1));
+    }
+    function clickSticker(i) { const L = C.layerOf(i, axis); if (set === 'wide') { side = L >= n / 2 ? 1 : -1; depth = Math.min(n - 1, side > 0 ? n - L : L + 1); } else layer = L; controls(); render(); }
+    function bind(svg, kind) {
+      let s = null;
+      svg.addEventListener('pointerdown', ev => { const i = ev.target && ev.target.dataset ? ev.target.dataset.i : undefined; if (i === undefined) return; s = { i: +i, x: ev.clientX, y: ev.clientY, id: ev.pointerId, done: false }; try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* the drag still works inside the picture */ } ev.preventDefault(); });
+      svg.addEventListener('pointermove', ev => { if (!s || s.done || ev.pointerId !== s.id) return; const dx = ev.clientX - s.x, dy = ev.clientY - s.y; if (Math.hypot(dx, dy) < 12) return; s.done = true; doTurn(dragTurn(s.i, kind, dx, dy)); });
+      const end = ev => { if (!s || ev.pointerId !== s.id) return; if (!s.done && ev.type === 'pointerup') clickSticker(s.i); s = null; };
+      svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+    }
+    bind(svg3, '3d'); bind(svgN, 'net');
+    function controls() {
+      seg($('.nseg'), [2, 3, 4, 5, 6].map(v => ({ value: v, label: String(v), aria: `${v} layers along an edge` })), n, v => setSize(v));
+      seg($('.setseg'), [{ value: 'sq', label: 'Slice quarter turns' }, { value: 'st', label: 'Slice turns' }, { value: 'wide', label: 'Wide turns' }], set, v => { set = v; depth = Math.min(depth, n - 1); controls(); render(); });
+      const cs = $('.convseg'); $('.convlabel').hidden = n < 4;
+      if (n >= 4) { cs.hidden = false; seg(cs, [{ value: 'ID', label: 'Identical centres' }, { value: 'MK', label: 'Labelled centres' }], conv, v => { conv = v; if (v === 'MK' && letters) { letters = false; $('.letters').setAttribute('aria-pressed', 'false'); } controls(); render(); }); }
+      else { cs.hidden = true; cs.innerHTML = ''; }
+      seg($('.axseg'), [0, 1, 2].map(a => ({ value: a, label: `${'xyz'[a]}: ${AX[a][0]}–${AX[a][1]}`, aria: `Axis ${'xyz'[a]}, from the face ${AX[a][0]} to the face ${AX[a][1]}` })), axis, v => { axis = v; controls(); render(); });
+      const ls = $('.layseg'), ds = $('.depseg');
+      if (set === 'wide') {
+        seg(ls, [{ value: -1, label: `from ${AX[axis][0]}`, aria: `Wide turn that starts at the face ${AX[axis][0]}` }, { value: 1, label: `from ${AX[axis][1]}`, aria: `Wide turn that starts at the face ${AX[axis][1]}` }], side, v => { side = v; controls(); render(); });
+        ds.hidden = false; seg(ds, Array.from({ length: n - 1 }, (_, k) => ({ value: k + 1, label: `depth ${k + 1}`, aria: `${k + 1} layer${k ? 's turn' : ' turns'} together` })), depth, v => { depth = v; controls(); render(); });
+      } else {
+        ds.hidden = true; ds.innerHTML = '';
+        seg(ls, Array.from({ length: n }, (_, j) => ({ value: j, label: j === 0 ? AX[axis][0] : j === n - 1 ? AX[axis][1] : String(j + 1), aria: j === 0 ? `The face ${AX[axis][0]}` : j === n - 1 ? `The face ${AX[axis][1]}` : `Layer ${j + 1} of ${n}, counted from the face ${AX[axis][0]}` })), layer, v => { layer = v; controls(); render(); });
+      }
+      $('.half').hidden = set === 'sq';
+      solverBox();
+    }
+    const gapNow = b => Math.max(4, Math.round(b / speed));
+    function speedSeg() { const b = $('.spdseg'); if (b) seg(b, [{ value: 0.5, label: 'Slow' }, { value: 1, label: 'Normal' }, { value: 4, label: 'Fast' }, { value: 16, label: 'Very fast' }], speed, v => { speed = v; speedSeg(); }); }
+    function solverBox() {
+      const box = $('.solver'); box.hidden = false;
+      if (n === 2) {
+        if (box.querySelector('.pplay')) return;            // built already: a running player keeps running
+        box.innerHTML = `<span class="label">Search</span><div class="seg"><button type="button" class="pplay" aria-pressed="false">Play a shortest solution</button><button type="button" class="pstep">One step</button></div><span class="label">Speed</span><div class="seg spdseg"></div><p class="note own pinfo" aria-live="polite">${esc(O.solveWorking)}</p>`;
+        speedSeg();
+        const stepFn = () => { if (!pocket || solved()) return; const w = pocket.solve(game.st); if (w.length) doTurn(w[0], { keepPlay: true, gap: gapNow(430) }); };
+        play = player($('.pplay'), stepFn, solved, () => gapNow(430)); $('.pstep').addEventListener('click', () => { play.stop(); stepFn(); });
+        if (!pocket) setTimeout(() => { if (n !== 2 || pocket) return; const p = E.Pocket(); p.build(); pocket = p; pocketInfo(); }, 60);
+      } else solveBox(box);
+    }
+    // the solver for 3 to 6 layers: a solution, not a shortest one, played on the cube as it stands
+    let solKey = null, sol = null;
+    const unitOf = () => O[set === 'sq' ? 'solveUnitSq' : set === 'st' ? 'solveUnitSt' : 'solveUnitWide'];
+    const layerName = (a, j) => (j === 0 ? AX[a][0] : j === n - 1 ? AX[a][1] : 'xyz'[a] + (j + 1));
+    const blockEnd = (a, j) => (j === 0 ? AX[a][0] : j === n - 1 ? AX[a][1] : String(j + 1));
+    const turnName = t => (t.lo === t.hi ? layerName(t.a, t.lo) : 'xyz'[t.a] + ':' + blockEnd(t.a, t.lo) + '–' + blockEnd(t.a, t.hi)) + (t.q === 2 ? '²' : t.q > 0 ? '+' : '−');
+    function solveBox(box) {
+      const key = n + '|' + conv + '|' + set;
+      if (solKey === key && box.querySelector('.csolve')) return;
+      if (play) play.stop();
+      solKey = key; sol = null;
+      if (!SOL || !SOL.sizes.includes(n)) { play = null; box.innerHTML = ''; box.hidden = true; return; }
+      box.innerHTML = `<span class="label">Solver</span><div class="seg"><button type="button" class="primary csolve" aria-pressed="false">Solve</button><button type="button" class="cskip" hidden>Jump to the end</button></div><span class="label">Speed</span><div class="seg spdseg"></div>${own('solveLabel', 'note own')}<div class="csol" hidden><p class="note own cinfo" aria-live="polite"></p><p class="note csoltext"></p></div>`;
+      speedSeg();
+      const btn = box.querySelector('.csolve'), skip = box.querySelector('.cskip'), wrap = box.querySelector('.csol'), info = box.querySelector('.cinfo'), text = box.querySelector('.csoltext');
+      const show = () => { if (sol) info.textContent = fill(O.solveCount, { N: num(sol.turns.length), unit: unitOf(), k: num(sol.i) }); };
+      const stop = () => { if (sol && sol.timer) { clearTimeout(sol.timer); sol.timer = null; } btn.textContent = 'Solve'; btn.setAttribute('aria-pressed', 'false'); skip.hidden = true; };
+      play = { stop, on: () => !!(sol && sol.timer) };
+      const step = () => { if (!sol || sol.i >= sol.turns.length) { stop(); return; } doTurn(sol.turns[sol.i++], { keepPlay: true, gap: gapNow(sol.base) }); show(); if (sol.i >= sol.turns.length) stop(); };
+      btn.addEventListener('click', () => {
+        if (sol && sol.timer) { stop(); return; }
+        wrap.hidden = false; text.textContent = '';
+        if (solved()) { sol = null; info.textContent = O.solveAlready; return; }
+        btn.disabled = true; info.textContent = O.solveWorking;
+        setTimeout(() => {
+          btn.disabled = false; if (solKey !== key) return;
+          let turns; try { turns = P.solution(n, game.st, conv, set); } catch (e) { sol = null; info.textContent = O.solveFail; return; }
+          sol = { turns, i: 0, timer: null }; text.textContent = turns.map(turnName).join(' '); show();
+          if (!turns.length) return;
+          btn.textContent = 'Stop'; btn.setAttribute('aria-pressed', 'true'); skip.hidden = false;
+          sol.base = Math.max(60, Math.min(430, Math.round(30000 / turns.length)));
+          const tick = () => { if (!sol || !sol.timer) return; step(); if (sol && sol.timer && sol.i < sol.turns.length) sol.timer = setTimeout(tick, gapNow(sol.base)); };
+          step(); if (sol && sol.i < sol.turns.length) sol.timer = setTimeout(tick, gapNow(sol.base));
+        }, 30);
+      });
+      skip.addEventListener('click', () => { if (!sol || !sol.timer) return; clearTimeout(sol.timer); sol.timer = null; while (sol.i < sol.turns.length) game.push(sol.turns[sol.i++]); stop(); render(); show(); });
+    }
+    function pocketInfo() { const p = $('.pinfo'); if (!p || n !== 2 || !pocket) return; p.textContent = fill(O.pocketInfo, { d: pocket.distance(game.st) }); }
+    function setSize(v) { if (play) play.stop(); n = v; C = E.Cube(n); game = Game(C); layer = n - 1; depth = 1; side = 1; if (n < 4) conv = 'ID'; controls(); render(); }
+    function scramble() { if (play) play.stop(); P.scramble(C, set, game); render(); }
+    function undo() { if (play) play.stop(); if (game.undo()) render(); }
+    $('.scramble').addEventListener('click', scramble); $('.undo').addEventListener('click', undo);
+    $('.reset').addEventListener('click', () => { if (play) play.stop(); game.reset(); render(); });
+    $('.flip').addEventListener('click', ev => { back = !back; ev.currentTarget.setAttribute('aria-pressed', String(back)); render(); });
+    $('.letters').addEventListener('click', ev => { letters = !letters; ev.currentTarget.setAttribute('aria-pressed', String(letters)); render(); });
+    for (const b of view.querySelectorAll('.tq')) b.addEventListener('click', () => { const s = selRange(); doTurn({ a: s.a, lo: s.lo, hi: s.hi, q: +b.dataset.q }); });
+    controls(); render();
+    return {
+      key(ev) { if (ev.key === 'Backspace') { undo(); return true; } const L = ev.key.toUpperCase(); if (ev.key.length === 1 && 'RLUDFB'.includes(L)) { doTurn(C.faceTurn(L, ev.shiftKey)); return true; } return false; },
+      state: () => ({ n, set, conv, turns: game.count(), hist: game.hist.length, solved: solved(), st: Array.from(game.st).join(','), animating: !!anim, search: !!pocket, distance: pocket && n === 2 ? pocket.distance(game.st) : null, solution: sol ? { len: sol.turns.length, played: sol.i, playing: !!sol.timer } : null }),
+      save: () => P.saveState({ n, set, conv, axis, layer, side, depth, back, letters }, game)
+    };
+  }
+
+  /* ---------------- views: one entry per view; a tab strip only when there is more than one ---------------- */
+  const VIEWS = [['cube', 'cubeTab', cubeView]], made = {};
+  let current = null, saved = {};
+  function show(id) {
+    if (!VIEWS.some(v => v[0] === id)) id = VIEWS[0][0];
+    current = id;
+    for (const [key, , make] of VIEWS) {
+      const sec = document.getElementById('view-' + key), on = key === id, tab = document.getElementById('tab-' + key); sec.hidden = !on;
+      if (tab) tab.setAttribute('aria-selected', String(on));
+      if (on && !made[key]) made[key] = make(sec, saved[key]);
+    }
+  }
+  function start(data) {
+    saved = data && typeof data === 'object' && data.views && typeof data.views === 'object' ? data.views : {};
+    const tabs = document.getElementById('tabs'), views = document.getElementById('views'), many = VIEWS.length > 1;
+    tabs.parentNode.hidden = !many;
+    for (const [key, tab] of VIEWS) {
+      const sec = document.createElement('section'); sec.className = 'view'; sec.id = 'view-' + key; sec.hidden = true;
+      if (many) {
+        const b = document.createElement('button'); b.type = 'button'; b.id = 'tab-' + key; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'view-' + key); b.textContent = O[tab];
+        b.addEventListener('click', () => { if (location.hash !== '#' + key) { try { history.replaceState(null, '', '#' + key); } catch (e) { location.hash = key; } } show(key); }); tabs.appendChild(b);
+        sec.setAttribute('role', 'tabpanel'); sec.setAttribute('aria-labelledby', 'tab-' + key);
+      } else sec.setAttribute('aria-labelledby', 'view-' + key + '-title');
+      views.appendChild(sec);
+    }
+    if (many) addEventListener('hashchange', () => show(location.hash.slice(1)));
+    addEventListener('keydown', ev => {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || !made[current]) return;
+      const tag = ev.target && ev.target.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (made[current].key(ev)) ev.preventDefault();
+    });
+    show((many && location.hash.slice(1)) || (data && typeof data.current === 'string' ? data.current : ''));
+    window.CUBEGAL = { state: key => (made[key] ? made[key].state() : null), show, current: () => current };
+    window.claude?.hot?.snapshot?.(() => { const out = Object.assign({}, saved); for (const k of Object.keys(made)) out[k] = made[k].save(); return { current, views: out }; });
+  }
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+})();
+
+</script>
+</body>
+</html>
