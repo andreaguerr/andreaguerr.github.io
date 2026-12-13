@@ -15,6 +15,8 @@ permalink: /math.html
 
 <h2 id="cube">Rubik’s cube and Cayley graphs</h2>
 
+<div class="directions">
+<section class="direction direction-top"><div>
 <h3>The diameter of the <em>n</em>×<em>n</em>×<em>n</em> Rubik’s cube: exact leading constants</h3>
 
 <p>Andrea Guerrieri<br>
@@ -23,6 +25,8 @@ permalink: /math.html
 <p>The diameter of the <em>n</em>×<em>n</em>×<em>n</em> Rubik’s cube grows as <em>n</em>²/log <em>n</em>, by a theorem of Demaine, Demaine, Eisenstat, Lubiw and Winslow, whose counting argument gives the lower bound with an explicit constant. The paper proves that the correct leading constant is the counting constant. With <em>D</em>(<em>n</em>) the diameter when a move is a quarter turn of one slice, the limit of <em>D</em>(<em>n</em>) ln <em>n</em> / <em>n</em>² is ¼ ln(24!/24⁶) ≈ 8.929 for identical centres and ¼ ln(24!/2) ≈ 13.523 for labelled centres. The two limits have proofs checked in the Lean proof assistant.</p>
 
 <p><a href="https://hexagonmath.org/2612.01668">Read on Hexagon</a> · <a href="/puzzles-and-proofs/">Play the cube</a> · <a href="/puzzles-and-proofs/#learn">Learn the proof in seven levels</a></p>
+</div><figure><img src="/assets/images/research/cube-cluster.png" alt="A cube with twelve layers along each edge; one cluster of centre stickers is marked in orange and one slice in blue" loading="lazy"><figcaption>The cube for <em>n</em> = 12. In orange, one cluster: 24 centre stickers, four on each face. In blue, one slice; a move turns it by 90°. Figure 1 of the paper.</figcaption></figure></section>
+</div>
 
 <p><a class="button button-primary" href="/puzzles-and-proofs/">Puzzles and proofs: play the cube <span class="arrow" aria-hidden="true"></span></a></p>
 
