@@ -26,6 +26,13 @@ permalink: /math.html
 
 <p><a class="button button-primary" href="/puzzles-and-proofs/">Puzzles and proofs: play the cube <span class="arrow" aria-hidden="true"></span></a></p>
 
-<h3>Related work: CayleyPy</h3>
-
-<p>The CayleyPy collaboration studies Cayley graphs of very large groups, and puzzles of this kind, with machine-learning methods, in an open-source library: <a href="https://github.com/cayleypy/cayleypy">code</a> · <a href="https://cayleypy.github.io/cayleypy-docs/">documentation</a>.</p>
+<section class="project-panel cayley-panel" aria-labelledby="cayley-title">
+<div class="project-copy">
+<p class="eyebrow">An open collaboration</p>
+<h2 id="cayley-title">Visit also CayleyPy!</h2>
+<p class="project-lead">Graphs with more vertices than a googol, explored with AI.</p>
+<p>If you like these puzzles, go and see CayleyPy: an open-source Python library, built by a large open collaboration, that uses machine learning to find short paths and to measure the growth and the diameter of enormous Cayley graphs. Rubik’s cubes are one family among many, and the project has already produced hundreds of new conjectures.</p>
+<a class="button button-light" href="https://github.com/cayleypy/cayleypy">Explore CayleyPy <span class="arrow" aria-hidden="true"></span></a>
+<p class="cayley-more"><a href="https://cayleypy.github.io/cayleypy-docs/">Documentation</a> · <a href="https://arxiv.org/abs/2509.19162">Their paper on growth and new conjectures</a></p>
+</div>
+</section>

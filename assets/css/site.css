@@ -347,3 +347,14 @@ main:focus { outline: none; }
 .math-panel .smx-visual { max-width: 250px; }
 .math-more { margin-top: 14px !important; font-size: 13px !important; }
 @media (max-width: 760px) { .math-panel h2 { font-size: 34px; } }
+
+/* Maths page: the invitation to visit CayleyPy */
+.prose .cayley-panel { display: block; margin: 54px 0 0; padding: 40px 44px 38px; }
+.prose .cayley-panel h2 { margin: 6px 0 0; padding-top: 0; font-size: 38px; color: var(--paper); }
+.prose .cayley-panel .project-lead { margin: 10px 0 0; }
+.prose .cayley-panel .project-copy > p:not(.eyebrow):not(.project-lead) { max-width: 600px; margin-bottom: 0; }
+.prose .cayley-panel .eyebrow { margin: 0; }
+.prose .cayley-panel .button { margin: 26px 0 0; }
+.prose .cayley-panel .cayley-more { margin-top: 16px !important; font-size: 13px; }
+.prose .cayley-panel .cayley-more a { color: #d5e1dc; }
+@media (max-width: 760px) { .prose .cayley-panel { padding: 30px 24px 26px; } .prose .cayley-panel h2 { font-size: 31px; } }
