@@ -370,3 +370,5 @@ main:focus { outline: none; }
 .direction figcaption { margin-top: 9px; color: var(--muted); font-size: 12px; line-height: 1.55; }
 @media (max-width: 1039px) { .directions { width: auto; } .direction { grid-template-columns: 1fr; gap: 20px; } .direction figure { max-width: 420px; } }
 .direction-top { align-items: start; }
+.direction-top p { margin-bottom: 16px; }
+.direction-top p:last-child { margin-bottom: 0; }
