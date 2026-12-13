@@ -339,3 +339,11 @@ main:focus { outline: none; }
 .tasi-place { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #9ab2aa; margin-top: 6px; }
 @media (max-width: 760px) { .tasi-visual { display: none; } }
 
+
+/* Homepage: the smaller block for the maths work, above the QFT Zoo */
+.math-panel { padding-block: 36px; }
+.math-panel h2 { font-size: 40px; }
+.math-panel .smx-lead { font-size: 20px; }
+.math-panel .smx-visual { max-width: 250px; }
+.math-more { margin-top: 14px !important; font-size: 13px !important; }
+@media (max-width: 760px) { .math-panel h2 { font-size: 34px; } }

@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Research
+title: 'Physics research'
 eyebrow: 'Scattering amplitudes & the bootstrap'
 intro: 'I use general principles and numerical optimisation to study strong interactions, quantum gravity and the space of consistent quantum theories.'
 nav: research
