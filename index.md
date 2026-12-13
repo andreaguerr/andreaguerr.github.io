@@ -32,6 +32,7 @@ description: "Andrea Guerrieri, Lecturer and Royal Society University Research F
         <a href="https://inspirehep.net/authors/1275267">INSPIRE <span class="arrow" aria-hidden="true"></span></a>
         <a href="https://scholar.google.com/citations?user=f8-gtH0AAAAJ">Google Scholar <span class="arrow" aria-hidden="true"></span></a>
         <a href="https://x.com/GuerrieriPhys">@GuerrieriPhys <span class="arrow" aria-hidden="true"></span></a>
+        <a href="https://www.linkedin.com/in/andrea-guerrieri-03a1678a">LinkedIn <span class="arrow" aria-hidden="true"></span></a>
       </div>
     </div>
   </section>

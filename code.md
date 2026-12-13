@@ -1,0 +1,40 @@
+---
+layout: page
+title: 'Code and skills'
+eyebrow: 'Software & AI agents'
+intro: 'The solvers behind my papers, and the instructions I give to AI agents for proving and for writing.'
+nav: code
+permalink: /code.html
+---
+
+<h2 id="code">Code</h2>
+
+<h3><code>scone</code>: a cone solver for the S-matrix bootstrap</h3>
+
+<p>A solver written for the cone programs of the S-matrix bootstrap. On the problems of its paper it is 10 to 26 times faster than SDPB, the standard solver of the field.</p>
+
+<p><strong>Paper submitted to arXiv, December 2026.</strong> The code repository is not public yet.</p>
+
+<h3>Primal S-matrix bootstrap in four dimensions</h3>
+
+<p>The primal S-matrix bootstrap for gapped amplitudes in four dimensions.</p>
+
+<p><a href="https://github.com/andreaguerr/Smatrix_4d_primal_gapped_singlet">Code on GitHub</a></p>
+
+<h2 id="skills">Skills for AI agents</h2>
+
+<p>A skill is a set of written instructions that an AI agent (here Claude) loads when a task calls for it. These are the ones I wrote for my own research.</p>
+
+<h3>The lab of agents</h3>
+
+<p>How to run long mathematical research across many sessions. One lead session per problem starts agents and never records its own work as established. Every proof goes to a fresh referee and to a separate auditor, neither of which wrote it. A curator session is the only one that writes the ledger of results, and labels keep what is proved apart from conjectures, data and heuristics.</p>
+
+<p><a href="/talks/ai-boosted-mathematics-and-physics/">Slides: lessons from a lab of agents</a> · <a href="/math.html">What it produced: Math research</a></p>
+
+<h3>Writing skills</h3>
+
+<p><strong>Beautiful papers.</strong> How to write a physics text that is read with pleasure: study notes, the rewriting of an unreadable proof, a research paper, lecture notes. Its rules were learned from grades given paragraph by paragraph by me and my co-readers, and each rule carries its evidence.</p>
+
+<p><strong>Andreaizer.</strong> Reads a draft the way I read it, line by line, and fixes what I would stop at before I have to say it.</p>
+
+<p><strong>Coming soon:</strong> the skills themselves, to download.</p>
