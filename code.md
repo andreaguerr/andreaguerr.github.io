@@ -25,6 +25,12 @@ permalink: /code.html
 
 <h2 id="collaborations">Collaborations with AI agents</h2>
 
+<h3>The S-matrix, formalised in Lean</h3>
+
+<p>Do the assumptions of the S-matrix bootstrap follow from the axioms of quantum field theory? A lab of AI agents (Claude), under my direction, writes the derivation step by step in the Lean proof assistant, which checks every line: from the Wightman axioms to analyticity, crossing and Regge theory. So far more than 23,000 theorems in about 1,500 files, with no unproved steps left in them. A live map shows what is proved and what is still open.</p>
+
+<p><a href="https://smatrixbootstrap.com/map/">The live map</a> · <a href="https://smatrixbootstrap.com">smatrixbootstrap.com</a></p>
+
 <h3>Fortuity: fortuitous BPS states of <em>N</em> = 4 super Yang–Mills</h3>
 
 <p>With N. Benjamin, V. A. Rodriguez, D. Simmons-Duffin, Y. Wang and Z. Zheng. Which 1/16-BPS states are multi-gravitons and which are black-hole candidates, for fourteen gauge groups. The computations were done by AI agents (Claude) for the collaboration, which set the questions and reviewed the results. They are released as code, data and a summary rather than as a paper.</p>
