@@ -23,6 +23,14 @@ permalink: /code.html
 
 <p><a href="https://github.com/andreaguerr/Smatrix_4d_primal_gapped_singlet">Code on GitHub</a></p>
 
+<h2 id="collaborations">Collaborations with AI agents</h2>
+
+<h3>Fortuity: fortuitous BPS states of <em>N</em> = 4 super Yang–Mills</h3>
+
+<p>With N. Benjamin, V. A. Rodriguez, D. Simmons-Duffin, Y. Wang and Z. Zheng. Which 1/16-BPS states are multi-gravitons and which are black-hole candidates, for fourteen gauge groups. The computations were done by AI agents (Claude) for the collaboration, which set the questions and reviewed the results. They are released as code, data and a summary rather than as a paper.</p>
+
+<p><a href="https://github.com/davidsd/fortuity-ai">Repository</a> · <a href="https://github.com/davidsd/fortuity-ai/blob/main/summary/fortuity-summary.pdf">Summary</a> · <a href="https://github.com/davidsd/fortuity-ai/blob/main/STATEMENT.md">The collaboration's statement</a></p>
+
 <h2 id="skills">Skills for AI agents</h2>
 
 <p>A skill is a set of written instructions that an AI agent (here Claude) loads when a task calls for it. These are the ones I wrote for my own research.</p>
