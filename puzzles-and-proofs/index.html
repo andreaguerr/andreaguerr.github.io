@@ -292,6 +292,87 @@ button[hidden]{display:none}
 .llemma[open]{display:grid;gap:.5rem}
 .lcohead{max-width:46rem}
 </style>
+<!-- Rubik's Square: an added block begins -->
+<style>
+/* The Rubik's Square: the switch between the two puzzles and the square's views. Every rule below is for the square or the
+   switch; the page's colours, type and buttons above are reused as they are. */
+html[data-puzzle="square"] main>nav.nav,html[data-puzzle="square"] #views{display:none!important}
+.pzsw{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;min-width:0}
+.pzsw button{font-family:var(--display);font-weight:600;font-size:1rem;padding:.35rem 1rem}
+#sq-root{display:grid;gap:1.4rem;min-width:0}
+#sq-root>*{min-width:0}
+#sq-root .m{white-space:nowrap}
+#sq-root .lesson>*,#sq-root .sq-extra>*{min-width:0}
+#sq-root .ltab table{min-width:0}
+#sq-root .ltab th{white-space:normal;max-width:11rem}
+#sq-root .sq-extra{display:grid;gap:.6rem}
+#sq-root .sq-extra>p,#sq-root .sq-open{max-width:46rem}
+#sq-root .sq-open{display:grid;gap:.6rem}
+.sq-stage{display:grid;justify-items:center;padding:.9rem .8rem .7rem}
+#sq-root .sq-stage{row-gap:.3rem}
+#sq-root .sq-stage>.counter{position:static;grid-row:1;justify-self:end;text-align:right}
+#sq-root .sq-stage>.sq-play{grid-row:2}
+.sq-board{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sq-back{fill:var(--ink)}
+.sq-tile,.sq-side{stroke:var(--ink);stroke-width:.03}
+.sq-t0{fill:#D62728}.sq-t1{fill:var(--f-b)}
+.sq-sW{fill:var(--f-f)}.sq-sE{fill:var(--f-d)}.sq-sS{fill:var(--f-u)}.sq-sN{fill:#CC79A7}
+.sq-h{cursor:pointer}
+.sq-h rect{fill:var(--panel);stroke:var(--line);stroke-width:.04}
+.sq-h text{fill:var(--fg);font-family:var(--mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.sq-h:hover rect{stroke:var(--accent)}
+.sq-h:focus{outline:none}
+.sq-h:focus-visible rect{stroke:var(--accent);stroke-width:.1}
+.sq-sel{fill:none;stroke:var(--accent);stroke-width:.12}
+.sq-band{fill:none;stroke:#fff;stroke-width:.07;stroke-dasharray:.3 .18}
+.sq-mirror{stroke:#fff;stroke-width:.05;stroke-dasharray:.25 .15}
+.sq-ring{fill:none;stroke:#fff;stroke-width:.09}
+.sq-ring.sq-hot{stroke:#E0287A;stroke-width:.14}
+.sq-mark{fill:#10151b;stroke:#fff;stroke-width:.05}
+.sq-markt{fill:#fff;font-family:var(--math);font-style:italic;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.sq-cname{fill:#fff;font-family:var(--math);font-style:italic;font-weight:600;stroke:#10151b;stroke-width:.07;paint-order:stroke;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.sq-num{fill:var(--muted);font-family:var(--mono);text-anchor:middle;dominant-baseline:central}
+.sq-minit{fill:#fff;font-family:var(--math);font-style:italic;text-anchor:middle;dominant-baseline:central}
+.sq-legend{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.sq-legend li{display:flex;align-items:center;gap:.5rem;font-size:.9rem;min-width:0}
+.sq-legend svg{flex:0 0 auto;width:1.1rem;height:1.1rem;background:var(--ink);border-radius:4px}
+.sq-lfig{max-width:30rem;justify-self:center;width:100%}
+.sq-lboard,.sq-wfig{display:block;width:100%;height:auto}
+.wk-fig .sq-wfig{max-width:18rem}
+.sq-pick{display:grid;gap:.35rem}
+.sq-pick[hidden]{display:none}
+#sq-root .lhand{display:grid;gap:.4rem}
+.sq-round{align-items:center}
+.sq-round .label{min-width:4.5rem}
+.sq-six{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+.sq-sixf{margin:0;display:grid;gap:.2rem;justify-items:center;width:6.2rem}
+.sq-sixf svg{width:3.2rem;height:3.2rem;border-radius:6px;outline:2px solid transparent;outline-offset:2px}
+.sq-sixf.sq-now svg{outline-color:var(--accent)}
+.sq-sixf figcaption{text-align:center;font-size:.8rem}
+.sq-sixf.sq-seen figcaption{color:var(--accent);font-weight:600}
+.sq-res{font-weight:600;color:var(--accent)}
+.sq-openh{margin-top:.4rem}
+.sq-refs{margin:0;padding-left:1.6rem;display:grid;gap:.35rem;font-size:.9rem;max-width:46rem}
+.sq-steps{margin:0;padding-left:1.6rem;display:grid;gap:.2rem;max-width:46rem}
+.sq-prod,.sq-stepsend{max-width:46rem}
+#sq-root .lsw.sq-lt0{background:#D62728}#sq-root .lsw.sq-lt1{background:var(--f-b)}#sq-root .lsw.sq-lsides{background:linear-gradient(90deg,var(--f-f) 0 25%,var(--f-d) 0 50%,var(--f-u) 0 75%,#CC79A7 0)}
+#sq-root blockquote.lq.sq-wide{max-width:none}
+#sq-root .llemma>p{max-width:46rem;margin:0}
+#sq-root .sq-play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,15rem);gap:.6rem 1.4rem;align-items:start;justify-items:center;width:100%;padding-top:0}
+@media (max-width:760px){#sq-root .sq-play{grid-template-columns:minmax(0,1fr);padding-top:0}}
+#sq-root .sq-goal{display:grid;gap:.5rem;align-content:start;max-width:15rem;margin-top:.4rem}
+@media (max-width:760px){#sq-root .sq-goal{margin-top:0}}
+#sq-root .sq-goalpics{display:flex;gap:.8rem;flex-wrap:wrap}
+#sq-root .sq-goalpics figure{margin:0;display:grid;gap:.2rem;justify-items:center;width:6.6rem}
+#sq-root .sq-goalpics figcaption{text-align:center;font-size:.8rem}
+#sq-root .sq-mini{display:block;width:5.6rem;height:auto}
+#sq-root .sq-hint{margin:0 0 .2rem;color:var(--fg)}
+#sq-root .sq-soltext{font-family:var(--math);overflow-wrap:anywhere}
+#sq-root .sq-solfold{font-size:.88rem;color:var(--muted);margin:.1rem 0 .6rem}
+#sq-root .sq-solfold>summary{cursor:pointer}
+#sq-root .sq-solfold>p{margin:.35rem 0 0;overflow-wrap:break-word}
+</style>
+<!-- Rubik's Square: the added block ends -->
 </head>
 <body>
 <main>
@@ -299,8 +380,14 @@ button[hidden]{display:none}
   <p class="note" style="margin:0 0 .5rem"><a href="/" style="color:inherit">← Andrea Guerrieri</a></p>
   <h1 id="h1">Puzzles and proofs</h1>
 </header>
+<!-- Rubik's Square: an added block begins -->
+<nav class="pzsw" aria-label="Puzzle"><div class="seg"><button type="button" data-p="cube" aria-pressed="true">Cube</button><button type="button" data-p="square" aria-pressed="false">Square</button></div></nav>
+<!-- Rubik's Square: the added block ends -->
 <nav class="nav" aria-label="Puzzles" hidden><div class="fams" role="tablist" id="tabs"></div></nav>
 <div id="views"></div>
+<!-- Rubik's Square: an added block begins -->
+<div id="sq-root" hidden></div>
+<!-- Rubik's Square: the added block ends -->
 </main>
 <script>/* engine.js */
 /* The engine of the n×n×n cube, and a full search of the 2×2×2 cube. No DOM here: the same code is tested in node.
@@ -1417,5 +1504,821 @@ window.CUBEGAL_LEARN_DATA = {"title":"Learn the proof","cite":"\u003cp class=\"n
 })();
 
 </script>
+<!-- Rubik's Square: an added block begins -->
+<!-- The citation of the Square's paper is set by SQUARE_HEXAGON_ID in the last script below; while it is null the citation lines stay hidden. -->
+<script>/* sq_engine.js */
+/* The engine of the n×n×1 Rubik's Square (the model of the paper's Section 2.1). No DOM here: the same code is tested in node.
+   Cells (x, y), 0 <= x, y <= n-1: x is the column, counted from the left, y the row, counted from the bottom; cell (x, y) has
+   the index y*n + x. A position records, for every cell, the start cell of the tile that sits there and whether that tile shows
+   its bottom face (it has been turned over an odd number of times). */
+(function (root) {
+  'use strict';
+  function Square(n) {
+    const nn = n * n, N = Math.floor(n / 2) - 1, m = n % 2 ? (n - 1) / 2 : -1;
+    const self = { n, nn, N, m };
+    const cell = (x, y) => y * n + x, X = c => c % n, Y = c => (c / n) | 0;
+    self.cell = cell; self.X = X; self.Y = Y;
+    // a flip: { k: 'R', i: y } is the row flip R_y, { k: 'C', i: x } the column flip C_x.
+    // R_y sends the tile at (x, y) to (n-1-x, y) and turns it over; C_x sends the tile at (x, y) to (x, n-1-y) and turns it over.
+    const cache = new Map();
+    self.target = mv => {                       // T[c]: the cell to which the flip sends the tile at c
+      const key = mv.k + mv.i; if (cache.has(key)) return cache.get(key);
+      const T = new Int16Array(nn);
+      for (let c = 0; c < nn; c++) { const x = X(c), y = Y(c); T[c] = mv.k === 'R' ? (y === mv.i ? cell(n - 1 - x, y) : c) : (x === mv.i ? cell(x, n - 1 - y) : c); }
+      cache.set(key, T); return T;
+    };
+    self.inLine = (mv, c) => (mv.k === 'R' ? Y(c) === mv.i : X(c) === mv.i);
+    self.moves = () => { const out = []; for (let i = 0; i < n; i++) out.push({ k: 'R', i }); for (let i = 0; i < n; i++) out.push({ k: 'C', i }); return out; };
+    self.start = () => { const home = new Int16Array(nn), over = new Uint8Array(nn); for (let c = 0; c < nn; c++) home[c] = c; return { home, over }; };
+    self.apply = (st, mv) => {
+      const T = self.target(mv), home = new Int16Array(nn), over = new Uint8Array(nn);
+      for (let c = 0; c < nn; c++) { const t = T[c]; home[t] = st.home[c]; over[t] = st.over[c] ^ (self.inLine(mv, c) ? 1 : 0); }
+      return { home, over };
+    };
+    self.play = (st, word) => { for (const mv of word) st = self.apply(st, mv); return st; };
+    // the start position turned by 180° in the plane: the tile from (x, y) sits at (n-1-x, n-1-y), top up
+    self.rotated = () => { const home = new Int16Array(nn), over = new Uint8Array(nn); for (let c = 0; c < nn; c++) home[c] = cell(n - 1 - X(c), n - 1 - Y(c)); return { home, over }; };
+    // the side sticker that the tile in a border cell shows on the side of the square along axis ax ('x': the sides of columns
+    // 0 and n-1; 'y': the sides of rows 0 and n-1). W, E: the stickers of the sides of column 0 and column n-1; S, N: of row 0 and row n-1.
+    const sideOf = (st, c, ax) => { const h = st.home[c]; if (ax === 'x') return X(h) === 0 ? 'W' : X(h) === n - 1 ? 'E' : '?'; return Y(h) === 0 ? 'S' : Y(h) === n - 1 ? 'N' : '?'; };
+    self.sideOf = sideOf;
+    // the colouring of all visible faces: per cell the top ('r' red; 'b' blue, the tile is turned over), then the side stickers
+    // of the border cells: column 0, column n-1 (row by row), row 0, row n-1 (column by column)
+    self.colouring = st => {
+      let s = '';
+      for (let c = 0; c < nn; c++) s += st.over[c] ? 'b' : 'r';
+      s += '|';
+      for (let y = 0; y < n; y++) s += sideOf(st, cell(0, y), 'x') + sideOf(st, cell(n - 1, y), 'x');
+      s += '|';
+      for (let x = 0; x < n; x++) s += sideOf(st, cell(x, 0), 'y') + sideOf(st, cell(x, n - 1), 'y');
+      return s;
+    };
+    const COL_START = self.colouring(self.start()), COL_ROT = self.colouring(self.rotated());
+    // the solved set: the start position and its rotation by 180° in the plane (the paper's source, l. 190); positions are colourings
+    self.solvedKind = st => { const c = self.colouring(st); return c === COL_START ? 'start' : c === COL_ROT ? 'rotated' : null; };
+    self.solved = st => self.solvedKind(st) !== null;
+    self.same = (a, b) => { for (let c = 0; c < nn; c++) if (a.home[c] !== b.home[c] || a.over[c] !== b.over[c]) return false; return true; };
+    // the cluster (x, y), 0 <= x, y <= N: the cells a = (x, y), b = (n-1-x, y), c = (x, n-1-y), d = (n-1-x, n-1-y) (the paper's source, l. 210-212)
+    self.clusterCells = (x, y) => [cell(x, y), cell(n - 1 - x, y), cell(x, n - 1 - y), cell(n - 1 - x, n - 1 - y)];
+    self.clusterKind = (x, y) => (x === m && y === m ? 'centre' : x === m || y === m ? 'cross' : x === 0 && y === 0 ? 'corner' : x === 0 || y === 0 ? 'edge' : 'inner');
+    // the cells of the cluster that holds the cell c: four cells, two for a cross cluster, one for the centre
+    self.clusterOfCell = c => { const x = X(c), y = Y(c), x0 = Math.min(x, n - 1 - x), y0 = Math.min(y, n - 1 - y); return Array.from(new Set(self.clusterCells(x0, y0))).sort((p, q) => p - q); };
+    // the cluster permutation: for each of the four cells p (named 'a'..'d'), the cell p·σ where the tile that started at p sits now
+    self.clusterPerm = (st, x, y) => {
+      const cs = self.clusterCells(x, y), L = 'abcd', out = {};
+      for (let k = 0; k < 4; k++) { const j = cs.indexOf(st.home[cs[k]]); if (j < 0) return null; out[L[j]] = L[k]; }
+      return out;
+    };
+    // the state of an inner cluster: the 2-subset of its cells that hold the tiles which started at a and d (the paper's source, l. 230-231)
+    self.clusterState = (st, x, y) => { const s = self.clusterPerm(st, x, y); return s ? [s.a, s.d].sort().join('') : null; };
+    // the cells of the cluster whose top is blue, as letters
+    self.blueCells = (st, x, y) => { const cs = self.clusterCells(x, y); return 'abcd'.split('').filter((p, k) => st.over[cs[k]]).join(''); };
+    return self;
+  }
+  // a permutation of the four cells a, b, c, d (p -> p·σ) in the paper's notation: 'e', '(a b)', '(a b)(c d)', '(a b c)', ...
+  function permName(s) {
+    if (!s) return '?';
+    const seen = {}, out = [];
+    for (const p of 'abcd') { if (seen[p] || s[p] === p) continue; const cyc = []; let q = p; do { seen[q] = 1; cyc.push(q); q = s[q]; } while (q !== p); out.push('(' + cyc.join(' ') + ')'); }
+    return out.length ? out.join('') : 'e';
+  }
+  // the game: the position, the flips made (scramble flips are marked and not counted), a scramble of 10 + 8n random flips
+  function Game(Sq) {
+    const g = { st: Sq.start(), hist: [] };
+    g.push = (mv, scr) => { g.st = Sq.apply(g.st, mv); g.hist.push({ mv, scr: !!scr }); };
+    g.undo = () => { const h = g.hist.pop(); if (h) g.st = Sq.apply(g.st, h.mv); return h; };     // every flip is its own inverse
+    g.reset = () => { g.st = Sq.start(); g.hist = []; };
+    g.count = () => g.hist.reduce((a, h) => a + (h.scr ? 0 : 1), 0);
+    return g;
+  }
+  // a scramble: 10 + 8n random flips, never the same flip twice in a row; drawn again while it would end solved (possible for small n)
+  function scramble(Sq, game, rnd) {
+    rnd = rnd || Math.random;
+    const mv = Sq.moves(), k = 10 + 8 * Sq.n;
+    let word = [];
+    for (let tries = 0; tries < 100; tries++) {
+      word = []; let last = null;
+      for (let i = 0; i < k; i++) { let t; do { t = mv[(rnd() * mv.length) | 0]; } while (last && t.k === last.k && t.i === last.i); word.push(t); last = t; }
+      if (!Sq.solved(Sq.play(game.st, word))) break;
+    }
+    for (const t of word) game.push(t, true);
+  }
+  const API = { Square, Game, scramble, permName, NMIN: 2, NMAX: 10 };
+  root.SQ_ENGINE = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* sq_solver.js */
+/* The solver of the Rubik's Square. No DOM here: the same code is tested in node.
+   n = 2 and 3: a shortest word to the solved set, by a search over all positions, layer by layer.
+   n >= 4: the method of the paper's Section 2.3 and Lemma 2.6, which reaches the start position:
+     1. the special clusters (the corner cluster; for odd n also the centre and the two cross clusters on the border), with the six
+        flips R_0, R_m, R_(n-1), C_0, C_m, C_(n-1) (for even n the corner alone, with C_0, R_0, C_(n-1)), by a search in their orbit;
+     2. the edge clusters (x, 0) and (0, y): the gadget word of Table 2 with τ = R_0 (or C_0), then one of the three edge words of
+        Table 3;
+     3. for odd n, the cross clusters (m, y) and (x, m): R_y C_m R_y C_m (or C_x R_m C_x R_m) when both tops are blue;
+     4. the inner clusters: strips of one column (Remark 2.7 with ℓ = 1); in each strip, for each state that occurs, the word
+        W = C_Γ0 R_Y C_Γ1 R_Y C_Γ2 of Lemma 2.6, in which each row of Y is flipped twice.
+   It never plays the carry-over word of the paper's upper bound (Definition 2.12). */
+(function (root) {
+  'use strict';
+  const E = root.SQ_ENGINE;
+  const mvR = i => ({ k: 'R', i }), mvC = i => ({ k: 'C', i });
+  const str = mv => mv.k + mv.i;
+  const parse = s => { const mm = /^([RC])(\d+)$/.exec(String(s)); if (!mm) throw new Error('not a flip: ' + s); return { k: mm[1], i: +mm[2] }; };
+
+  /* ---- n = 2, 3: a search layer by layer; a position is its arrangement (here every arrangement has its own colouring) ---- */
+  const searches = new Map();
+  function search(Sq) {
+    if (searches.has(Sq.n)) return searches.get(Sq.n);
+    const key = st => st.home.join(',') + '/' + st.over.join('');
+    const all = new Map([[key(Sq.start()), Sq.start()]]), q0 = [Sq.start()];
+    for (let h = 0; h < q0.length; h++) for (const mv of Sq.moves()) { const t = Sq.apply(q0[h], mv), k = key(t); if (!all.has(k)) { all.set(k, t); q0.push(t); } }
+    const dist = new Map(), queue = [];
+    for (const [k, st] of all) if (Sq.solved(st)) { dist.set(k, 0); queue.push(st); }        // every solved arrangement is a source
+    for (let h = 0; h < queue.length; h++) { const st = queue[h], d = dist.get(key(st)); for (const mv of Sq.moves()) { const t = Sq.apply(st, mv), k = key(t); if (!dist.has(k)) { dist.set(k, d + 1); queue.push(t); } } }
+    const S = { key, dist, size: all.size }; searches.set(Sq.n, S); return S;
+  }
+  function solveBySearch(Sq, st) {
+    const S = search(Sq), word = []; let d = S.dist.get(S.key(st));
+    if (d === undefined) throw new Error('not a reachable position');
+    while (d > 0) { let found = false; for (const mv of Sq.moves()) { const t = Sq.apply(st, mv), dt = S.dist.get(S.key(t)); if (dt === d - 1) { word.push(mv); st = t; d = dt; found = true; break; } } if (!found) throw new Error('search table is not consistent'); }
+    return { word, phases: { search: word.length } };
+  }
+
+  /* ---- n >= 4, step 1: the special clusters, by a search in the orbit of their joint state under the special flips ---- */
+  const specials = new Map();
+  function special(Sq) {
+    if (specials.has(Sq.n)) return specials.get(Sq.n);
+    const n = Sq.n, m = Sq.m, c = Sq.cell, odd = m >= 0;
+    const cells = [c(0, 0), c(n - 1, 0), c(0, n - 1), c(n - 1, n - 1)];
+    if (odd) cells.push(c(m, m), c(m, 0), c(m, n - 1), c(0, m), c(n - 1, m));
+    // even n: the path c–a–b–d of adjacent transpositions C_0 = (a c), R_0 = (a b), C_(n-1) = (b d) (main text of Section 2.3)
+    const gens = odd ? [mvR(0), mvR(m), mvR(n - 1), mvC(0), mvC(m), mvC(n - 1)] : [mvC(0), mvR(0), mvC(n - 1)];
+    const key = st => cells.map(x => st.home[x] + ':' + st.over[x]).join(',');
+    const lift = st => { const s = Sq.start(); for (const x of cells) { s.home[x] = st.home[x]; s.over[x] = st.over[x]; } return s; };
+    const parent = new Map([[key(Sq.start()), null]]), queue = [Sq.start()];
+    for (let h = 0; h < queue.length; h++) for (const g of gens) { const t = Sq.apply(queue[h], g), k = key(t); if (!parent.has(k)) { parent.set(k, { from: key(queue[h]), g, st: queue[h] }); queue.push(t); } }
+    const S = { cells, gens, key, lift, parent, size: parent.size }; specials.set(n, S); return S;
+  }
+  function specialWord(Sq, st) {
+    const S = special(Sq), word = []; let k = S.key(st);
+    if (!S.parent.has(k)) throw new Error('the special clusters are outside their orbit');
+    // the search tree was grown from the start; going up the tree plays the flips in reverse order, each its own inverse
+    for (let p = S.parent.get(k); p; p = S.parent.get(k)) { word.push(p.g); k = p.from; }
+    return word;
+  }
+
+  /* ---- step 2: an edge cluster (x, 0), 1 <= x <= N: the gadget of Table 2 with τ = R_0, then an edge word of Table 3 ---- */
+  // Table 2 (l. 1346-1352): state -> (c0, c1, c2) in V = {e, V1, V2, V12}; V1 = C_x, V2 = C_(n-1-x)
+  const GADGET = { ad: ['', '', ''], bd: ['', '1', '1'], cd: ['1', '1', ''], ab: ['2', '2', ''], bc: ['', '12', '12'], ac: ['12', '1', '2'] };
+  const vFlips = (c, x, xb) => (c.includes('1') ? [mvC(x)] : []).concat(c.includes('2') ? [mvC(xb)] : []);
+  function edgeWord(Sq, st, x) {
+    const n = Sq.n, xb = n - 1 - x, T = Sq.clusterState(st, x, 0), g = GADGET[T];
+    if (!g) throw new Error('edge cluster state ' + T);
+    const w1 = vFlips(g[0], x, xb).concat([mvR(0)], vFlips(g[1], x, xb), [mvR(0)], vFlips(g[2], x, xb));
+    const s1 = Sq.play(st, w1), name = E.permName(Sq.clusterPerm(s1, x, 0));
+    // Table 3 (l. 1363-1365): R_0 C_x̄ R_0 = (a d), R_0 C_x R_0 = (b c), R_0 C_x C_x̄ R_0 = (a d)(b c)
+    const EDGE = { e: [], '(a d)': [mvR(0), mvC(xb), mvR(0)], '(b c)': [mvR(0), mvC(x), mvR(0)], '(a d)(b c)': [mvR(0), mvC(x), mvC(xb), mvR(0)] };
+    if (!(name in EDGE)) throw new Error('edge cluster after the gadget: ' + name);
+    return w1.concat(EDGE[name]);
+  }
+  // the clusters (0, y) «in the same way with C_0 in place of R_0»: the same steps on the square turned about its diagonal
+  function transpose(Sq, st) {
+    const n = Sq.n, home = new Int16Array(Sq.nn), over = new Uint8Array(Sq.nn), tc = c => Sq.cell(Sq.Y(c), Sq.X(c));
+    for (let c = 0; c < Sq.nn; c++) { home[tc(c)] = tc(st.home[c]); over[tc(c)] = st.over[c]; }
+    return { home, over };
+  }
+  const swapRC = w => w.map(mv => ({ k: mv.k === 'R' ? 'C' : 'R', i: mv.i }));
+
+  /* ---- the whole method for n >= 4 ---- */
+  function solveByMethod(Sq, st0) {
+    const n = Sq.n, N = Sq.N, m = Sq.m, word = [], phases = {};
+    let st = st0;
+    const play = (w, phase) => { for (const mv of w) { st = Sq.apply(st, mv); word.push(mv); } phases[phase] = (phases[phase] || 0) + w.length; };
+    play(specialWord(Sq, st), 'special');
+    for (let x = 1; x <= N; x++) play(edgeWord(Sq, st, x), 'edge');
+    for (let y = 1; y <= N; y++) play(swapRC(edgeWord(Sq, transpose(Sq, st), y)), 'edge');
+    if (m >= 0) {
+      for (let y = 1; y <= N; y++) { const p = st.over[Sq.cell(m, y)], q = st.over[Sq.cell(m, n - 1 - y)]; if (p !== q) throw new Error('cross cluster (m, ' + y + '): tops differ'); if (p) play([mvR(y), mvC(m), mvR(y), mvC(m)], 'cross'); }
+      for (let x = 1; x <= N; x++) { const p = st.over[Sq.cell(x, m)], q = st.over[Sq.cell(n - 1 - x, m)]; if (p !== q) throw new Error('cross cluster (' + x + ', m): tops differ'); if (p) play([mvC(x), mvR(m), mvC(x), mvR(m)], 'cross'); }
+    }
+    // the inner clusters: one strip per column x; the states are read at the start of the strip (Lemma 2.6, l. 281)
+    for (let x = 1; x <= N; x++) {
+      const xb = n - 1 - x, byState = new Map();
+      for (let y = 1; y <= N; y++) { const T = Sq.clusterState(st, x, y); if (T !== 'ad') { if (!byState.has(T)) byState.set(T, []); byState.get(T).push(y); } }
+      for (const [T, Y] of byState) {
+        const g = GADGET[T], rows = Y.map(mvR);
+        play(vFlips(g[0], x, xb).concat(rows, vFlips(g[1], x, xb), rows, vFlips(g[2], x, xb)), 'inner');
+      }
+    }
+    phases.cleanup = (phases.special || 0) + (phases.edge || 0) + (phases.cross || 0);
+    return { word, phases };
+  }
+
+  function solveState(Sq, st) {
+    if (Sq.solved(st)) return { word: [], phases: {} };
+    return Sq.n <= 3 ? solveBySearch(Sq, st) : solveByMethod(Sq, st);
+  }
+  // the bounds the tests compare with: Lemma 2.8, 28N + 3071 flips for the cleanup; Remark 2.7 with ℓ = 1, N (2N + 4 min(N, 5)) for the sweep
+  const bounds = n => { const N = Math.floor(n / 2) - 1; return { cleanup: 28 * N + 3071, sweep: N * (2 * N + 4 * Math.min(N, 5)) }; };
+
+  /* ---- the interface for checkers: positions as plain arrays, words as strings «R<y>» and «C<x>», indices from 0 ---- */
+  const checkN = n => { if (!Number.isInteger(n) || n < 2 || n > 16) throw new Error('n must be an integer from 2 to 16'); return n; };
+  const toState = p => {
+    if (!p || typeof p !== 'object') throw new Error('not a position');
+    const n = checkN(p.n), nn = n * n;
+    if (!Array.isArray(p.home) && !(p.home instanceof Int16Array) || p.home.length !== nn || p.over.length !== nn) throw new Error('a position has n² cells');
+    return { Sq: E.Square(n), st: { home: Int16Array.from(p.home), over: Uint8Array.from(p.over) } };
+  };
+  const fromState = (n, st) => ({ n, home: Array.from(st.home), over: Array.from(st.over) });
+  const API = {
+    positionFromWord(n, word) { const Sq = E.Square(checkN(n)); let st = Sq.start(); for (const s of word || []) { const mv = parse(s); if (mv.i >= n) throw new Error('no line ' + s); st = Sq.apply(st, mv); } return fromState(n, st); },
+    solve(position) { const { Sq, st } = toState(position); return solveState(Sq, st).word.map(str); },
+    isSolved(position) { const { Sq, st } = toState(position); return Sq.solved(st); },
+    method: n => (checkN(n) <= 3 ? 'search' : 'paper'),
+    // for the page and the tests
+    solveState, phasesOf: (Sq, st) => solveState(Sq, st).phases, bounds, str, parse
+  };
+  root.SquareSolver = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* sq_draw.js */
+/* Drawings of the Rubik's Square: the square seen from above, row 0 at the bottom and column 0 at the left, the side stickers of
+   the border tiles as bars outside the border, and the marks of the lessons. Plain markup, no DOM: tested in node. */
+(function (root) {
+  'use strict';
+  const f = v => String(Math.round(v * 1000) / 1000);
+  const FACE = ['sq-t0', 'sq-t1'];                    // the face that is up: the red top, or the blue bottom (the tile is turned over)
+  const SIDE = { W: 'sq-sW', E: 'sq-sE', S: 'sq-sS', N: 'sq-sN' };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const view = (n, kind) => (kind === 'game' ? `-1.45 -0.5 ${f(n + 1.95)} ${f(n + 1.95)}` : `-1.05 -0.55 ${f(n + 1.6)} ${f(n + 1.6)}`);
+  // the square: tiles, side stickers and the optional marks. o.anim = { k, i, s }: the line being flipped, drawn with the scale s
+  // (from 1 to -1) across the middle of the square; while s < 0 its tiles show their other face.
+  function board(Sq, st, o) {
+    o = o || {};
+    const n = Sq.n, A = o.anim || null, gy = y => n - 1 - y;
+    let still = '', moving = '', top = '';
+    for (let c = 0; c < Sq.nn; c++) {
+      const x = Sq.X(c), y = Sq.Y(c), X0 = x, Y0 = gy(y), mv = !!(A && Sq.inLine(A, c));
+      const face = st.over[c] ^ (mv && A.s < 0 ? 1 : 0);
+      let p = `<rect class="sq-tile ${FACE[face]}" x="${f(X0 + 0.05)}" y="${f(Y0 + 0.05)}" width="0.9" height="0.9" rx="0.1"/>`;
+      if (x === 0) p += `<rect class="sq-side ${SIDE[Sq.sideOf(st, c, 'x')]}" x="-0.36" y="${f(Y0 + 0.07)}" width="0.3" height="0.86" rx="0.06"/>`;
+      if (x === n - 1) p += `<rect class="sq-side ${SIDE[Sq.sideOf(st, c, 'x')]}" x="${f(n + 0.06)}" y="${f(Y0 + 0.07)}" width="0.3" height="0.86" rx="0.06"/>`;
+      if (y === 0) p += `<rect class="sq-side ${SIDE[Sq.sideOf(st, c, 'y')]}" x="${f(X0 + 0.07)}" y="${f(n + 0.06)}" width="0.86" height="0.3" rx="0.06"/>`;
+      if (y === n - 1) p += `<rect class="sq-side ${SIDE[Sq.sideOf(st, c, 'y')]}" x="${f(X0 + 0.07)}" y="-0.36" width="0.86" height="0.3" rx="0.06"/>`;
+      if (mv) moving += p; else still += p;
+      // a letter on a tile (the lessons): it moves with the tile; hidden on the line while it is being flipped
+      const mk = o.tileLabel && o.tileLabel[st.home[c]];
+      if (mk && !mv) top += `<circle class="sq-mark" cx="${f(X0 + 0.56)}" cy="${f(Y0 + 0.57)}" r="0.27"/><text class="sq-markt" x="${f(X0 + 0.56)}" y="${f(Y0 + 0.59)}" font-size="0.36">${esc(mk)}</text>`;
+    }
+    let out = `<rect class="sq-back" x="-0.42" y="-0.42" width="${f(n + 0.84)}" height="${f(n + 0.84)}" rx="0.24"/>` + still;
+    if (A) out += `<g transform="${A.k === 'R' ? `translate(${f(n / 2)} 0) scale(${f(A.s)} 1) translate(${f(-n / 2)} 0)` : `translate(0 ${f(n / 2)}) scale(1 ${f(A.s)}) translate(0 ${f(-n / 2)})`}">${moving}</g>`;
+    // lines marked as in Figure 1 of the paper: dashed bands around rows or columns
+    for (const b of o.bands || []) out += b.k === 'R' ? `<rect class="sq-band" x="-0.02" y="${f(gy(b.i) + 0.02)}" width="${f(n + 0.04)}" height="0.96" rx="0.08"/>` : `<rect class="sq-band" x="${f(b.i + 0.02)}" y="-0.02" width="0.96" height="${f(n + 0.04)}" rx="0.08"/>`;
+    // the two mirror lines through the middle of the square
+    if (o.mirror) out += `<line class="sq-mirror" x1="${f(n / 2)}" y1="-0.5" x2="${f(n / 2)}" y2="${f(n + 0.5)}"/><line class="sq-mirror" x1="-0.5" y1="${f(n / 2)}" x2="${f(n + 0.5)}" y2="${f(n / 2)}"/>`;
+    // outlined cells, and the names of cells in their corners
+    for (const c of o.rings || []) if (!(o.hot || []).includes(c)) out += `<rect class="sq-ring${o.ringHot ? ' sq-hot' : ''}" x="${f(Sq.X(c) + 0.03)}" y="${f(gy(Sq.Y(c)) + 0.03)}" width="0.94" height="0.94" rx="0.1"/>`;
+    // the cells whose tiles the last flip moved (the letter-by-letter level)
+    for (const c of o.hot || []) out += `<rect class="sq-ring sq-hot" x="${f(Sq.X(c) + 0.03)}" y="${f(gy(Sq.Y(c)) + 0.03)}" width="0.94" height="0.94" rx="0.1"/>`;
+    out += top;
+    for (const k of Object.keys(o.cellName || {})) { const c = +k; out += `<text class="sq-cname" x="${f(Sq.X(c) + 0.22)}" y="${f(gy(Sq.Y(c)) + 0.27)}" font-size="0.4">${esc(o.cellName[k])}</text>`; }
+    // the line chosen with the keys (the game)
+    if (o.sel) out += o.sel.k === 'R' ? `<rect class="sq-sel" x="-0.1" y="${f(gy(o.sel.i) - 0.04)}" width="${f(n + 0.2)}" height="1.08" rx="0.12"/>` : `<rect class="sq-sel" x="${f(o.sel.i - 0.04)}" y="-0.1" width="1.08" height="${f(n + 0.2)}" rx="0.12"/>`;
+    // row and column numbers (the lessons)
+    if (o.numbers) { for (let y = 0; y < n; y++) out += `<text class="sq-num" x="-0.72" y="${f(gy(y) + 0.52)}" font-size="0.36">${y}</text>`; for (let x = 0; x < n; x++) out += `<text class="sq-num" x="${f(x + 0.5)}" y="${f(n + 0.74)}" font-size="0.36">${x}</text>`; }
+    return out;
+  }
+  // the handles of the game: one per row, on the left, and one per column, below; each a button for the screen readers
+  function handles(n) {
+    let out = '';
+    const one = (k, i, x, y, w, h) => `<g class="sq-h" data-k="${k}" data-i="${i}" role="button" tabindex="0" aria-label="${k === 'R' ? 'Flip row ' : 'Flip column '}${i}"><rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="0.14"/><text x="${f(x + w / 2)}" y="${f(y + h / 2 + 0.02)}" font-size="0.42">${i}</text></g>`;
+    for (let y = 0; y < n; y++) out += one('R', y, -1.36, n - 1 - y + 0.1, 0.86, 0.8);
+    for (let x = 0; x < n; x++) out += one('C', x, x + 0.1, n + 0.5, 0.8, 0.86);
+    return out;
+  }
+  // a cluster in one of its six states, as a small square of four cells: c d above, a b below (as in Figure 1); blue tops shaded
+  function mini(state, blue) {
+    const pos = { a: [0, 1], b: [1, 1], c: [0, 0], d: [1, 0] };
+    let out = `<rect class="sq-back" x="-0.12" y="-0.12" width="2.24" height="2.24" rx="0.16"/>`;
+    for (const p of 'abcd') { const [x, y] = pos[p]; out += `<rect class="sq-tile ${FACE[blue.includes(p) ? 1 : 0]}" x="${f(x + 0.05)}" y="${f(y + 0.05)}" width="0.9" height="0.9" rx="0.1"/><text class="sq-minit" x="${f(x + 0.5)}" y="${f(y + 0.53)}" font-size="0.42">${p}</text>`; }
+    return out;
+  }
+  root.SQ_DRAW = { board, handles, mini, view, FACE, SIDE };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* sq_data.js */
+/* The texts of the Rubik's Square, written from the paper; each sentence a plain restatement of the paper or a quote of it. */
+window.SQ_TEXT = {"game":{"tab":"The Rubik’s Square","title":"The \u003ci>n\u003c/i>×\u003ci>n\u003c/i>×1 Rubik’s Square","lede":"A move flips one row or one column: the order of its tiles is reversed and each tile shows its other side. At the start every top is red and every bottom blue, and each of the four sides of the square shows one colour. Scramble it, then flip rows and columns until it is solved again: see the goal.","wordsLink":"What the words mean","aria":"The square seen from above, with the stickers of its four sides drawn around it; rows are numbered from 0 at the bottom, columns from 0 at the left","handleRow":"Flip row {i}","handleCol":"Flip column {i}","flips":"flips","flipOne":"flip","start":"This is the start position: every top is red, and each side shows one colour.","solvedStart":"Solved: this is the start position.","solvedRot":"Solved: this is the start position turned by 180° in the plane.","notSolved":"Not solved.","sizeLabel":"Rows and columns","sizeAria":"{n} rows and {n} columns","playLabel":"Play","scramble":"Scramble","undo":"Undo","reset":"Reset","how":"Click a number beside a row or below a column to flip that row or column. Rows are numbered from 0 at the bottom and columns from 0 at the left.","keys":"Keys: the arrow keys choose a row (up, down) or a column (left, right), Enter or Space flips it, and Backspace undoes the last flip.","solvedHow":"The line under the square says when it is solved.","hint":"Press Scramble. Then click the numbers beside the rows and below the columns until the square looks like one of the two pictures, or press Solve to watch it done.","goalLabel":"Goal:","goalLine":"bring the square back to one of these two pictures. The paper counts both as solved.","goalStart":"The start position","goalRot":"The start position turned by 180° in the plane","goalAria":"A solved square, seen from above, with its side stickers","solverLabel":"Solver","solve":"Solve","stop":"Stop","jump":"Jump to the end","speedLabel":"Speed","speeds":["Slow","Normal","Fast","Very fast"],"solveNote":"Solve plays, one flip at a time, a way back from the position shown. With 2 or 3 rows and columns it is a shortest way. From 4 rows and columns on, it puts right the border, and for an odd number also the middle row and column, by the paper’s cleanup, which the paper says follows Demaine et al. [2]. Then it puts right the rest by the paper’s sweep with two flips per row, which the paper describes as in [2] (Section 2.3). This is in general not a shortest way, and not the carry-over method of the paper’s proof.","solveFoldLabel":"How Solve chooses its flips","solveFold":"With 2 or 3 rows and columns, Solve searches all positions and plays a shortest way back. From 4 on, the cleanup of Lemma 2.8 runs in three phases, and each phase leaves the clusters of the earlier phases unchanged: the special clusters, the edge clusters and, for an odd number, the cross clusters. The special clusters are the corner cluster and, for an odd number, the centre and the clusters \u003cspan class=\"m\">(\u003ci>m\u003c/i>, 0)\u003c/span> and \u003cspan class=\"m\">(0, \u003ci>m\u003c/i>)\u003c/span>, where \u003cspan class=\"m\">\u003ci>m\u003c/i> = (\u003ci>n\u003c/i> − 1)/2\u003c/span> is the middle row and column. Their state depends only on the six flips \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>0\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>m\u003c/i>\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>n\u003c/i>−1\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>0\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>m\u003c/i>\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>n\u003c/i>−1\u003c/sub>\u003c/span>, so it stays among the states that these flips reach, and Solve puts them right by a short search there; for an even number only the corner is special, and the search uses \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>0\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>0\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>n\u003c/i>−1\u003c/sub>\u003c/span>, the three flips of the paper’s argument. Each edge cluster \u003cspan class=\"m\">(\u003ci>x\u003c/i>, 0)\u003c/span> is put right by the gadget word of Lemma 2.5, whose two row flips are \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>0\u003c/sub>\u003c/span> for every state of the cluster, and then at most 4 more flips; the clusters \u003cspan class=\"m\">(0, \u003ci>y\u003c/i>)\u003c/span> the same way, with \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>0\u003c/sub>\u003c/span> in place of \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>0\u003c/sub>\u003c/span>. For an odd number, each cross cluster \u003cspan class=\"m\">(\u003ci>m\u003c/i>, \u003ci>y\u003c/i>)\u003c/span> that is not yet right is put right by the word \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> \u003ci>C\u003c/i>\u003csub>\u003ci>m\u003c/i>\u003c/sub> \u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> \u003ci>C\u003c/i>\u003csub>\u003ci>m\u003c/i>\u003c/sub>\u003c/span>, and the clusters \u003cspan class=\"m\">(\u003ci>x\u003c/i>, \u003ci>m\u003c/i>)\u003c/span> the same way with rows and columns exchanged. Then the inner clusters, one column at a time together with its mirror column (strips of one column in Remark 2.7): the rows whose clusters in that column are in the same unsolved state are swept together by the word of Lemma 2.6, which plays some column flips, these rows, more column flips, the same rows again, and a last set of column flips. In each sweep a row is flipped twice or not at all. Solve never uses the carry-over word of the paper’s proof, in which each row is flipped exactly once per strip. [2] is the paper of E. D. Demaine, M. L. Demaine, S. Eisenstat, A. Lubiw and A. Winslow, \u003cem>Algorithms for solving Rubik’s cubes\u003c/em> (2011), listed with the references of the lessons.","solveCount":"This solution has {N} flips. Played so far: {k}.","solveCountOne":"This solution has 1 flip. Played so far: {k}.","solveAlready":"The square is solved already.","solveKey":"In this list R₂ flips row 2 and C₃ flips column 3, rows counted from 0 at the bottom and columns from 0 at the left.","coloursLabel":"Colours","legend":[["sq-t0","top: red"],["sq-t1","bottom: blue, shown when a tile is turned over"],["sq-sW","side of column 0: green"],["sq-sE","side of column \u003ci>n\u003c/i> − 1: yellow"],["sq-sS","side of row 0: white"],["sq-sN","side of row \u003ci>n\u003c/i> − 1: purple"]],"legendNote":"Each tile is red on top and blue underneath; the bars around the square are the stickers on the outer sides of the border tiles, one colour for each side."},"cite":{"lead":"From the paper: Andrea Guerrieri, \u003ccite>The diameter of the n×n×1 Rubik’s Square: the exact leading constant\u003c/cite>","year":"2026","number":"hexagon:{ID}","link":"Read the paper","paper":"The paper: Andrea Guerrieri, \u003ccite>The diameter of the \u003ci>n\u003c/i>×\u003ci>n\u003c/i>×1 Rubik’s Square: the exact leading constant\u003c/cite>","paperDate":"December 2026"},"learn":{"tab":"Learn the proof","title":"Learn the proof","lede":"Seven levels follow the proof, from the moves of the puzzle to the rounds and blocks of columns, and to what the paper proves; level 5 plays the word in which each row is flipped once per strip of columns. Levels 1, 2 and 4 to 6 each have a goal on a square you can flip, and «Show me» plays the moves that the level describes or marks the cells it speaks of; level 3 counts, and level 7 sums up. The box below explains the words.","W":"\u003csection class=\"lp lwords\" id=\"square-words\" aria-labelledby=\"sqlpW\">\u003ch3 id=\"sqlpW\">What the words mean\u003c/h3>\u003cp class=\"note own lwlead\">Plain words written for this page. Where the paper’s own definition is short, it is quoted under the entry.\u003c/p>\u003cdl class=\"lwl\">\u003cdiv class=\"lwe lwe-wide\">\u003cdt>Cell, tile\u003c/dt>\u003cdd>\u003cfigure class=\"wk-fig\">\u003csvg class=\"sq-wfig\" viewBox=\"-1.05 -0.55 7.6 7.6\" role=\"img\" aria-label=\"A square of six rows and six columns seen from above, numbered from 0, with its two middle lines dashed and the four cells of one cluster outlined and named a, b, c, d\">\u003c/svg>\u003cfigcaption class=\"note own\">The square for \u003cspan class=\"m\">\u003ci>n\u003c/i> = 6\u003c/span>, rows and columns numbered from 0. The cells \u003cspan class=\"m\">\u003ci>a\u003c/i> = (2, 1)\u003c/span>, \u003cspan class=\"m\">\u003ci>b\u003c/i> = (3, 1)\u003c/span>, \u003cspan class=\"m\">\u003ci>c\u003c/i> = (2, 4)\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i> = (3, 4)\u003c/span> form one cluster: \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>, \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span> are the images of \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> in the vertical middle line, the horizontal one, and both.\u003c/figcaption>\u003c/figure>\u003cp>A cell is a place on the square, written (\u003ci>x\u003c/i>, \u003ci>y\u003c/i>): \u003cspan class=\"m\">\u003ci>x\u003c/i>\u003c/span> is its column and \u003cspan class=\"m\">\u003ci>y\u003c/i>\u003c/span> its row, each counted from 0 to \u003cspan class=\"m\">\u003ci>n\u003c/i> − 1\u003c/span>. Rows are numbered from 0 at the bottom.\u003c/p>\u003cp>A tile sits in each cell; the paper also calls it a cubie. It has a top and a bottom face: at the start every top is red and every bottom blue. The tiles of the border also carry a sticker on each outer side, one colour for each side of the square, so the start position shows six colours: the top, the bottom and the four sides.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>The square has \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>\u003c/span> cubies in cells \u003cspan class=\"m\">(\u003ci>x\u003c/i>,\u003ci>y\u003c/i>)\u003c/span>, \u003cspan class=\"m\">0 ≤ \u003ci>x\u003c/i>,\u003ci>y\u003c/i> ≤ \u003ci>n\u003c/i>−1\u003c/span>, where \u003cspan class=\"m\">\u003ci>x\u003c/i>\u003c/span> is the column and \u003cspan class=\"m\">\u003ci>y\u003c/i>\u003c/span> the row; every cubie has a top and a bottom face, and in the start position all tops are red and all bottoms blue.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Flip of a row or of a column\u003c/dt>\u003cdd>\u003cp>The flip of row \u003cspan class=\"m\">\u003ci>y\u003c/i>\u003c/span> is written \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span>, and the flip of column \u003cspan class=\"m\">\u003ci>x\u003c/i>\u003c/span> is written \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span>. A flip reverses the order of the tiles of its row or column and turns each of them over; there are \u003cspan class=\"m\">2\u003ci>n\u003c/i>\u003c/span> flips, and each flip undoes itself.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>Write \u003cspan class=\"m\">\u003ci>x̄\u003c/i>:=\u003ci>n\u003c/i>−1−\u003ci>x\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>ȳ\u003c/i>:=\u003ci>n\u003c/i>−1−\u003ci>y\u003c/i>\u003c/span>. The \u003cspan class=\"m\">2\u003ci>n\u003c/i>\u003c/span> moves are the half turns of one row or one column: the row flip \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> sends the cubie at \u003cspan class=\"m\">(\u003ci>x\u003c/i>,\u003ci>y\u003c/i>)\u003c/span> to \u003cspan class=\"m\">(\u003ci>x̄\u003c/i>,\u003ci>y\u003c/i>)\u003c/span> and turns it over, and the column flip \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> sends the cubie at \u003cspan class=\"m\">(\u003ci>x\u003c/i>,\u003ci>y\u003c/i>)\u003c/span> to \u003cspan class=\"m\">(\u003ci>x\u003c/i>,\u003ci>ȳ\u003c/i>)\u003c/span> and turns it over.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Word\u003c/dt>\u003cdd>\u003cp>A word is a list of flips, played from left to right; its flips are also called its letters.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>A word is \u003cem>legal at \u003ci>n\u003c/i>\u003c/em> if each of its letters is one of these \u003cspan class=\"m\">2\u003ci>n\u003c/i>\u003c/span> flips.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Position, solved, distance, diameter\u003c/dt>\u003cdd>\u003cp>A position is what the square shows: the colours of all its visible faces. The square is solved when it shows the start position or the start position turned by 180° in the plane. The distance of a position is the least number of flips that bring it to a solved position. The diameter \u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>)\u003c/span> is the largest distance of all: that many flips always suffice, and some position needs every one of them.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>The solved set is Demaine et al.’s solved state (top red, bottom blue), which consists of the start position and its rotation by 180° in the plane.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Cluster\u003c/dt>\u003cdd>\u003cp>A cluster is a group of four cells: one cell and its mirror images in the two middle lines of the square. A row flip exchanges the two cells of the cluster in that row, a column flip the two cells in that column, and no flip takes a tile out of its cluster.\u003c/p>\u003cp>For the cell \u003cspan class=\"m\">\u003ci>a\u003c/i> = (\u003ci>x\u003c/i>, \u003ci>y\u003c/i>)\u003c/span> the other three are \u003cspan class=\"m\">\u003ci>b\u003c/i> = (\u003ci>x̄\u003c/i>, \u003ci>y\u003c/i>)\u003c/span>, \u003cspan class=\"m\">\u003ci>c\u003c/i> = (\u003ci>x\u003c/i>, \u003ci>ȳ\u003c/i>)\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i> = (\u003ci>x̄\u003c/i>, \u003ci>ȳ\u003c/i>)\u003c/span>, where \u003cspan class=\"m\">\u003ci>x̄\u003c/i> = \u003ci>n\u003c/i> − 1 − \u003ci>x\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>ȳ\u003c/i> = \u003ci>n\u003c/i> − 1 − \u003ci>y\u003c/i>\u003c/span>. Of the clusters of four cells, those with a cell on the border are the edge clusters and the corner cluster of the four corner cells; the others are inner, and their tiles carry no side stickers. When \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> is odd, the middle row and the middle column hold the cross clusters, of two cells each, and the centre cell is on its own.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>Four cells, the images of one cell under the two mirror symmetries of the square, form a cluster, and the moves only permute the four tiles of a cluster among its cells.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>The six states of a cluster\u003c/dt>\u003cdd>\u003cp>The tiles of an inner cluster all look alike, so all one can see of it is which of its four tops are blue. Six patterns can occur: no blue top, which is the solved state; \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>; \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span>; \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span>; \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span>; or all four. The paper names a state by the two cells that hold the tiles which started in \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span>: the solved state is \u003cspan class=\"m\">\u003ci>ad\u003c/i>\u003c/span>, and the six states are the six pairs of cells.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>The reachable states are the six \u003cspan class=\"m\">2\u003c/span>-subsets of \u003cspan class=\"m\">{\u003ci>a\u003c/i>,\u003ci>b\u003c/i>,\u003ci>c\u003c/i>,\u003ci>d\u003c/i>}\u003c/span>.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Transposition\u003c/dt>\u003cdd>\u003cp>A transposition exchanges the tiles of two cells and leaves the others in place; the paper writes \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span> for the exchange of the tiles in \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>. On a cluster, the row flip \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> acts as \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, the flip of the mirror row as \u003cspan class=\"m\">(\u003ci>c\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, the column flip \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> as \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span> and the flip of the mirror column as \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>d\u003c/i>)\u003c/span>.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>The row flip \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> exchanges \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>, which we write \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, and the column flip \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> exchanges \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span>.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Open column flip, seen through\u003c/dt>\u003cdd>\u003cp>A column flip is open while it has been played an odd number of times. Say a row flip is played while a column flip of the cluster is open, and the column flips are later played again, so that each has been played an even number of times. Then the row flip acts on the cluster as the row flip seen through that column flip; the paper says that it is conjugated by it. So \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub> \u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> \u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> acts on the cluster as \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span> instead of \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>.\u003c/p>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Cluster permutation, conjugation\u003c/dt>\u003cdd>\u003cp>The cluster permutation \u003cspan class=\"m\">σ\u003csub>\u003ci>x\u003c/i>,\u003ci>y\u003c/i>\u003c/sub>(\u003ci>w\u003c/i>)\u003c/span> of a word \u003cspan class=\"m\">\u003ci>w\u003c/i>\u003c/span> tells, for each of the four cells \u003cspan class=\"m\">\u003ci>p\u003c/i>\u003c/span>, the cell \u003cspan class=\"m\">\u003ci>p\u003c/i>·σ\u003c/span> where the tile that started in \u003cspan class=\"m\">\u003ci>p\u003c/i>\u003c/span> sits after the word; it is the product, from left to right, of the transpositions of the word’s letters. \u003cspan class=\"m\">Γ\u003c/span> stands for one of the four products of the two column flips of a cluster, \u003cspan class=\"m\">\u003ci>e\u003c/i>, (\u003ci>a\u003c/i> \u003ci>c\u003c/i>), (\u003ci>b\u003c/i> \u003ci>d\u003c/i>), (\u003ci>a\u003c/i> \u003ci>c\u003c/i>)(\u003ci>b\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, which form the set \u003cspan class=\"m\">\u003ci>V\u003c/i>\u003c/span>; the row flip seen through \u003cspan class=\"m\">Γ\u003c/span> is \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003csup>Γ\u003c/sup> = Γ (\u003ci>a\u003c/i> \u003ci>b\u003c/i>) Γ\u003c/span>, the paper’s conjugation. The conjugation table lists \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003csup>Γ\u003c/sup>\u003c/span> for the four \u003cspan class=\"m\">Γ\u003c/span>: \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>c\u003c/i> \u003ci>d\u003c/i>)\u003c/span> for \u003cspan class=\"m\">Γ = \u003ci>e\u003c/i>\u003c/span>, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)(\u003ci>b\u003c/i> \u003ci>d\u003c/i>)\u003c/span>; level 5 shows all four on the square.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>So the cluster permutation of any word, by which we mean the permutation of the four cells that it induces, is the product, from left to right, of the transpositions of its letters \u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003cp>For \u003cspan class=\"m\">Γ∈\u003ci>V\u003c/i>\u003c/span> and a permutation \u003cspan class=\"m\">\u003ci>l\u003c/i>\u003c/span> write \u003cspan class=\"m\">\u003ci>l\u003c/i>\u003csup>Γ\u003c/sup>:=Γ \u003ci>l\u003c/i> Γ\u003c/span>; for a transposition, \u003cspan class=\"m\">(\u003ci>p\u003c/i> \u003ci>q\u003c/i>)\u003csup>Γ\u003c/sup>=(\u003ci>p\u003c/i>·Γ \u003ci>q\u003c/i>·Γ)\u003c/span>.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Strip, round, letter\u003c/dt>\u003cdd>\u003cp>A strip is a set of columns, taken with their mirror images; one sequence of moves treats the clusters of a strip. A round is one pass over all strips, in which every cluster receives one transposition out of a fixed set of options. The transpositions that a cluster receives in the rounds are its letters. «Letter» thus has two meanings in the paper: a flip of a word, and a transposition that a cluster receives in a round.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>We call \u003cem>round\u003c/em> one pass over all strips, in which every cluster receives one transposition out of \u003cspan class=\"m\">\u003ci>q\u003c/i>\u003c/span> \u003cem>options\u003c/em>.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Block, joint state, joint letter\u003c/dt>\u003cdd>\u003cp>A block is a set of \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> consecutive columns; in each row, the \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> clusters of a block receive their letters together. Their joint state lists their \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> states, one of \u003cspan class=\"m\">6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span> joint states; in a round they receive a joint letter, one letter for each of them, chosen together; over the \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span> + 1\u003c/span> rounds of the block design the numbers of choices multiply to \u003cspan class=\"m\">\u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">4\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">3\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> · 6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span>, the paper’s count of joint letters.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>The columns \u003cspan class=\"m\">1,…,\u003ci>N\u003c/i>\u003c/span> are cut into blocks of \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> consecutive columns, and in each row the \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> clusters of a block, which have \u003cspan class=\"m\">6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span> joint states, receive their letters together.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Carry-over and exactness\u003c/dt>\u003cdd>\u003cp>The proof of the upper bound has two ideas; the paper states them in two sentences. Rounds are exact when their sequences of options match the states they solve one to one, so that none is wasted; the paper calls this a bijection.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>\u003cem>Carry-over\u003c/em>: each row is flipped once per strip of columns, and the known effect of that flip on the rest of the row is kept instead of undone.\u003c/p>\u003cp>\u003cem>Exactness\u003c/em>: the columns are treated in blocks, and the choices offered to a block are as many as the states they solve, up to a factor \u003cspan class=\"m\">\u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">4\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">3\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span>\u003c/span> that costs nothing in the limit of large blocks.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Lower bound, upper bound\u003c/dt>\u003cdd>\u003cp>A lower bound shows that some position needs at least so many flips; an upper bound shows that every position can be solved in at most so many. The lower bound here comes from counting: there are more positions than short words, so some position needs a long one.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>A counting argument gives a lower bound.\u003c/p>\u003c/blockquote>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Leading constant\u003c/dt>\u003cdd>\u003cp>As \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> grows, the diameter divided by \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span> tends to a fixed number; \u003cspan class=\"m\">\u003cspan class=\"up\">ln\u003c/span>\u003c/span> is the natural logarithm. That number is the leading constant: for the Rubik’s Square the paper proves that it is \u003cspan class=\"m\">¼ \u003cspan class=\"up\">ln\u003c/span> 6 ≈ 0.4479\u003c/span>, the number that the counting gives.\u003c/p>\u003c/dd>\u003c/div>\u003cdiv class=\"lwe\">\u003cdt>Notation\u003c/dt>\u003cdd>\u003cp>\u003cspan class=\"m\">\u003ci>e\u003c/i>\u003c/span> is the identity: the permutation that leaves every cell where it is. Two other e’s appear in level 7: \u003cspan class=\"m\">\u003ci>e\u003c/i>(\u003ci>n\u003c/i>)\u003c/span> is the relative correction defined there, and in \u003cspan class=\"m\">2\u003ci>e\u003c/i>\u003csup>25\u003c/sup> + 3\u003c/span> the letter \u003cspan class=\"m\">\u003ci>e\u003c/i>\u003c/span> is the base of the natural logarithm, about 2.718. \u003cspan class=\"m\">⌊\u003ci>n\u003c/i>/2⌋\u003c/span> is \u003cspan class=\"m\">\u003ci>n\u003c/i>/2\u003c/span> rounded down, so \u003cspan class=\"m\">\u003ci>N\u003c/i> = ⌊\u003ci>n\u003c/i>/2⌋ − 1\u003c/span> is 4 both for \u003cspan class=\"m\">\u003ci>n\u003c/i> = 10\u003c/span> and for \u003cspan class=\"m\">\u003ci>n\u003c/i> = 11\u003c/span>. \u003cspan class=\"m\">\u003ci>o\u003c/i>(1)\u003c/span> stands for a quantity that tends to 0 as \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> grows. \u003cspan class=\"m\">lim\u003c/span> is the value that a quantity tends to as \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> grows; \u003cspan class=\"m\">lim sup\u003c/span>, the upper limit, is the smallest number \u003cspan class=\"m\">\u003ci>L\u003c/i>\u003c/span> such that, for any margin however small, the quantity stays below \u003cspan class=\"m\">\u003ci>L\u003c/i>\u003c/span> plus that margin for all large \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span>.\u003c/p>\u003c/dd>\u003c/div>\u003c/dl>\u003c/section>","count":{"nLabel":"Rows and columns","Nline":"\u003cspan class=\"m\">\u003ci>N\u003c/i> = ⌊\u003ci>n\u003c/i>/2⌋ − 1\u003c/span> \u003cspan class=\"m\">= {N}\u003c/span>","rows":{"pos":"Combinations of states of the inner clusters","words":"Words of at most \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> flips, at most","least":"Least \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> with \u003cspan class=\"m\">(2\u003ci>n\u003c/i>)\u003csup>\u003ci>k\u003c/i>+1\u003c/sup> ≥ 6\u003csup>\u003ci>N\u003c/i>\u003csup>2\u003c/sup>\u003c/sup>\u003c/span>","rhs":"Right-hand side of (2.3)"},"forms":{"pos":"\u003cspan class=\"m\">6\u003csup>\u003ci>N\u003c/i>\u003csup>2\u003c/sup>\u003c/sup>\u003c/span>","words":"\u003cspan class=\"m\">(2\u003ci>n\u003c/i>)\u003csup>\u003ci>k\u003c/i>+1\u003c/sup>\u003c/span>","rhs":"\u003cspan class=\"m\">\u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">\u003ci>N\u003c/i>\u003csup>2\u003c/sup> \u003cspan class=\"up\">ln\u003c/span> 6\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003cspan class=\"up\">ln\u003c/span>(2\u003ci>n\u003c/i>)\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> − 1\u003c/span>"},"wordsNote":"The page compares with \u003cspan class=\"m\">(2\u003ci>n\u003c/i>)\u003csup>\u003ci>k\u003c/i>+1\u003c/sup>\u003c/span>, the bound on the number of words that the paper’s proof uses.","countResult":"For n = {n}, some position needs at least {k} flips.","digitsWord":"digits","allDigits":"All digits"},"levels":[{"id":"moves","kind":"board","n":10,"cluster":[3,2],"marks":{"labels":true,"names":true,"rings":true},"title":"The puzzle and its moves","refs":"Figure 1, Section 2.1","goal":"bring the tile \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> to the cell \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> in one flip.","check":{"tile":"a","cell":"b"},"target":1,"word":[["R",2]],"hand":[{"m":["R",0],"name":"R₀","title":"row flip R₀"},{"m":["R",1],"name":"R₁","title":"row flip R₁"},{"m":["R",2],"name":"R₂","title":"row flip R₂"},{"m":["R",3],"name":"R₃","title":"row flip R₃"},{"m":["R",4],"name":"R₄","title":"row flip R₄"},{"m":["R",5],"name":"R₅","title":"row flip R₅"},{"m":["R",6],"name":"R₆","title":"row flip R₆"},{"m":["R",7],"name":"R₇","title":"row flip R₇"},{"m":["R",8],"name":"R₈","title":"row flip R₈"},{"m":["R",9],"name":"R₉","title":"row flip R₉"},{"m":["C",0],"name":"C₀","title":"column flip C₀"},{"m":["C",1],"name":"C₁","title":"column flip C₁"},{"m":["C",2],"name":"C₂","title":"column flip C₂"},{"m":["C",3],"name":"C₃","title":"column flip C₃"},{"m":["C",4],"name":"C₄","title":"column flip C₄"},{"m":["C",5],"name":"C₅","title":"column flip C₅"},{"m":["C",6],"name":"C₆","title":"column flip C₆"},{"m":["C",7],"name":"C₇","title":"column flip C₇"},{"m":["C",8],"name":"C₈","title":"column flip C₈"},{"m":["C",9],"name":"C₉","title":"column flip C₉"}],"paras":["The square has \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> rows and \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> columns of tiles, red on top and blue underneath. A move flips one row or one column: the order of its tiles is reversed and each tile shows its other side. The flip of row \u003cspan class=\"m\">\u003ci>y\u003c/i>\u003c/span> is called \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> and the flip of column \u003cspan class=\"m\">\u003ci>x\u003c/i>\u003c/span> is called \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span>. So the puzzle has \u003cspan class=\"m\">2\u003ci>n\u003c/i>\u003c/span> moves, and each move undoes itself.","This square has \u003cspan class=\"m\">\u003ci>n\u003c/i> = 10\u003c/span> rows and columns, as in Figure 1 of the paper; rows are numbered from 0 at the bottom and columns from 0 at the left. The four tiles marked \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span>, \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>, \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span> start in the four marked cells of the figure, whose names are written in their corners. The row flip \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span> exchanges the tiles in \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and turns them over, and it reverses the order of all the other tiles of row 2 in the same way. The buttons flip the ten rows and the ten columns."],"quote":"\u003cblockquote class=\"lq\">\u003cp>The Rubik’s Square for \u003cspan class=\"m\">\u003ci>n\u003c/i>=10\u003c/span>. A move reverses one row or one column and turns its tiles over.\u003c/p>\u003c/blockquote>"},{"id":"clusters","kind":"board","n":10,"cluster":[3,2],"marks":{"names":true,"rings":true},"title":"Clusters and their six states","refs":"Section 2.2, Lemma 2.4","goal":"bring the outlined cluster into each of its six states, with the four flips that move it.","check":{"six":true},"hand":[{"m":["R",2],"name":"R₂","title":"R₂: on the cluster, (a b)"},{"m":["R",7],"name":"R₇","title":"R₇: on the cluster, (c d)"},{"m":["C",3],"name":"C₃","title":"C₃: on the cluster, (a c)"},{"m":["C",6],"name":"C₆","title":"C₆: on the cluster, (b d)"}],"word":[],"show":"highlight","six":[{"s":"ad","blue":"","cap":"{a, d}: no blue (solved)"},{"s":"bd","blue":"ab","cap":"{b, d}: blue a, b"},{"s":"ac","blue":"cd","cap":"{a, c}: blue c, d"},{"s":"cd","blue":"ac","cap":"{c, d}: blue a, c"},{"s":"ab","blue":"bd","cap":"{a, b}: blue b, d"},{"s":"bc","blue":"abcd","cap":"{b, c}: blue a, b, c, d"}],"sixLabel":"The six states; a tick marks the states reached","sixDone":"All six states reached.","sixSome":"States reached: {k} of 6.","paras":["Four cells, one cell and its mirror images in the two middle lines of the square, form a cluster. A row flip exchanges the two cells of the cluster in that row, a column flip the two cells in that column, and no flip takes a tile out of its cluster. So only four flips move the tiles of the outlined cluster: \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>7\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span>.","The tiles of this cluster have no side stickers and all look alike, so all one can see of it is which of its four tops are blue. The paper lists six states; the boxes under the square show them, with the blue tops of each, and tick the states you have reached.","The roughly \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/4\u003c/span> clusters can be set independently, so there are about \u003cspan class=\"m\">6\u003csup>\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/4\u003c/sup>\u003c/span> positions: level 3 counts the combinations of states of the inner clusters. «Show me» marks the cluster: its four cells, the two middle lines that carry \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> to \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> to \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span>, and the rows and columns of its four flips."],"quote":"\u003cdiv class=\"thm\">\u003cp class=\"thh\">\u003cb>Lemma 2.4\u003c/b> (Six states)\u003c/p>\u003cdiv class=\"thb\">\u003cp>Let \u003cspan class=\"m\">\u003ci>n\u003c/i>≥4\u003c/span> and let \u003cspan class=\"m\">(\u003ci>x\u003c/i>,\u003ci>y\u003c/i>)\u003c/span> be an inner cluster.\u003c/p>\u003cul class=\"tl\">\u003cli>\u003cspan class=\"il\">(i)\u003c/span>\u003cdiv class=\"ib\">\u003cp>The reachable states are the six \u003cspan class=\"m\">2\u003c/span>-subsets of \u003cspan class=\"m\">{\u003ci>a\u003c/i>,\u003ci>b\u003c/i>,\u003ci>c\u003c/i>,\u003ci>d\u003c/i>}\u003c/span>. With the cells whose top is blue in brackets they are: \u003cspan class=\"m\">{\u003ci>a\u003c/i>,\u003ci>d\u003c/i>}\u003c/span> (none; solved), \u003cspan class=\"m\">{\u003ci>b\u003c/i>,\u003ci>d\u003c/i>}\u003c/span> (\u003cspan class=\"m\">\u003ci>a\u003c/i>,\u003ci>b\u003c/i>\u003c/span>), \u003cspan class=\"m\">{\u003ci>a\u003c/i>,\u003ci>c\u003c/i>}\u003c/span> (\u003cspan class=\"m\">\u003ci>c\u003c/i>,\u003ci>d\u003c/i>\u003c/span>), \u003cspan class=\"m\">{\u003ci>c\u003c/i>,\u003ci>d\u003c/i>}\u003c/span> (\u003cspan class=\"m\">\u003ci>a\u003c/i>,\u003ci>c\u003c/i>\u003c/span>), \u003cspan class=\"m\">{\u003ci>a\u003c/i>,\u003ci>b\u003c/i>}\u003c/span> (\u003cspan class=\"m\">\u003ci>b\u003c/i>,\u003ci>d\u003c/i>\u003c/span>), \u003cspan class=\"m\">{\u003ci>b\u003c/i>,\u003ci>c\u003c/i>}\u003c/span> (\u003cspan class=\"m\">\u003ci>a\u003c/i>,\u003ci>b\u003c/i>,\u003ci>c\u003c/i>,\u003ci>d\u003c/i>\u003c/span>).\u003c/p>\u003c/div>\u003c/li>\u003c/ul>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003c/div>\u003c/div>"},{"id":"count","kind":"count","title":"Why so many moves are needed","refs":"(1.1), Theorem 2.19","goal":"find, for a square of your size, how many flips some position needs at least.","paras":["The \u003cspan class=\"m\">\u003ci>N\u003c/i>\u003csup>2\u003c/sup>\u003c/span> inner clusters, with \u003cspan class=\"m\">\u003ci>N\u003c/i> = ⌊\u003ci>n\u003c/i>/2⌋ − 1\u003c/span>, can be put in all \u003cspan class=\"m\">6\u003csup>\u003ci>N\u003c/i>\u003csup>2\u003c/sup>\u003c/sup>\u003c/span> combinations of their states. In a solved position every inner cluster is in its solved state, so the word alone decides the states it leads to: the combinations within \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> flips of a solved position are at most as many as the words of at most \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> flips, and these are at most \u003cspan class=\"m\">(2\u003ci>n\u003c/i>)\u003csup>\u003ci>k\u003c/i>+1\u003c/sup>\u003c/span>. So \u003cspan class=\"m\">6\u003csup>\u003ci>N\u003c/i>\u003csup>2\u003c/sup>\u003c/sup> ≤ (2\u003ci>n\u003c/i>)\u003csup>\u003ci>D\u003c/i>+1\u003c/sup>\u003c/span>, where \u003cspan class=\"m\">\u003ci>D\u003c/i> = \u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>)\u003c/span> is the diameter.","Move the slider: the page finds the least \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> with \u003cspan class=\"m\">(2\u003ci>n\u003c/i>)\u003csup>\u003ci>k\u003c/i>+1\u003c/sup> ≥ 6\u003csup>\u003ci>N\u003c/i>\u003csup>2\u003c/sup>\u003c/sup>\u003c/span>; for smaller \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> the words are too few, so some position needs at least that many flips. «Show me» sets the slider to \u003cspan class=\"m\">\u003ci>n\u003c/i> = 10\u003c/span>, the square of the other levels."],"quote":"\u003cblockquote class=\"lq\">\u003cp>A cluster has \u003cspan class=\"m\">6\u003c/span> reachable states, and the roughly \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/4\u003c/span> clusters can be arranged independently, so there are about \u003cspan class=\"m\">6\u003csup>\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/4\u003c/sup>\u003c/span> positions. The words of \u003cspan class=\"m\">\u003ci>k\u003c/i>\u003c/span> moves name at most \u003cspan class=\"m\">(2\u003ci>n\u003c/i>)\u003csup>\u003ci>k\u003c/i>\u003c/sup>\u003c/span> of them. Hence\u003c/p>\u003c/blockquote>\u003cdiv class=\"md\">\u003cdiv class=\"mr\">\u003cspan class=\"mc\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) ≥ (¼ \u003cspan class=\"up\">ln\u003c/span> 6 − \u003ci>o\u003c/i>(1)) \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> , ¼ \u003cspan class=\"up\">ln\u003c/span> 6 ≈ 0.4479 .\u003c/span>\u003cspan class=\"mt\">(1.1)\u003c/span>\u003c/div>\u003c/div>\u003cblockquote class=\"lq\">\u003cp>This is the counting bound of Demaine, Demaine, Eisenstat, Lubiw and Winslow [2]. In terms of information: a cluster carries \u003cspan class=\"m\">\u003cspan class=\"up\">log\u003c/span>\u003csub>2\u003c/sub>6\u003c/span> bits and a move at most \u003cspan class=\"m\">\u003cspan class=\"up\">log\u003c/span>\u003csub>2\u003c/sub>(2\u003ci>n\u003c/i>)\u003c/span> bits.\u003c/p>\u003c/blockquote>\u003cdiv class=\"thm\">\u003cp class=\"thh\">\u003cb>Theorem 2.19\u003c/b> (Rubik’s Square, one column at a time)\u003c/p>\u003cdiv class=\"thb\">\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span> Moreover, for every \u003cspan class=\"m\">\u003ci>n\u003c/i> ≥ 2\u003c/span>,\u003c/p>\u003cdiv class=\"md\">\u003cdiv class=\"mr\">\u003cspan class=\"mc\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) ≥ \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">\u003ci>N\u003c/i>\u003csup>2\u003c/sup> \u003cspan class=\"up\">ln\u003c/span> 6\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003cspan class=\"up\">ln\u003c/span>(2\u003ci>n\u003c/i>)\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> − 1 ,\u003c/span>\u003cspan class=\"mt\">(2.3)\u003c/span>\u003c/div>\u003c/div>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003c/div>\u003c/div>\u003cblockquote class=\"lq\">\u003cp>The lower bound (2.3) is that of [2].\u003c/p>\u003c/blockquote>"},{"id":"conj","kind":"board","n":10,"cluster":[3,2],"marks":{"labels":true,"names":true,"rings":true},"bands":[["R",2],["C",3]],"steps":true,"title":"One row flip seen through a column flip","refs":"Section 1, Section 2.4, Corollary 2.10","goal":"exchange the tiles \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span> and leave \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span> where they are, flipping row 2 only once.","check":{"perm":"(b c)","rowOnce":2},"target":3,"word":[["C",3],["R",2],["C",3]],"hand":[{"m":["C",3],"name":"C₃","title":"column flip C₃"},{"m":["C",6],"name":"C₆","title":"column flip C₆"},{"m":["R",2],"name":"R₂","title":"row flip R₂"},{"m":["R",7],"name":"R₇","title":"row flip R₇"}],"stepsLabel":"Letter by letter, on the four cells of the cluster:","stepLine":"{letter}: the tiles in {p} and {q} changed places, {t}","stepNone":"{letter}: no tile of the cluster moved","prodLine":"Together: {product} = {result}","stepsEnd":"So the four cells underwent \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)(\u003ci>a\u003c/i> \u003ci>c\u003c/i>) = (\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, as the paper says: the tiles in \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span> changed places, and those in \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>d\u003c/i>\u003c/span> are where they started.","corYes":"Corollary 2.10 applies to this word: \u003cspan class=\"m\">Γ\u003c/span> = {gamma}, so \u003cspan class=\"m\">σ\u003csub>3,2\u003c/sub>(\u003ci>w\u003c/i>) = (\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003csup>Γ\u003c/sup>\u003c/span> = {pred}; on the square: {result}.","corNo":"Corollary 2.10 applies once R₂ occurs exactly once, R₇ not at all, and C₃ and C₆ each an even number of times.","conj":{"e":"(a b)","ac":"(b c)","bd":"(a d)","acbd":"(c d)"},"paras":["The row flip \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> exchanges the tiles in \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>, written \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, and the column flip \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> exchanges those in \u003cspan class=\"m\">\u003ci>a\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span>, written \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span>. The word \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub> \u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> \u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span>, read from left to right, acts on the four cells as \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)(\u003ci>a\u003c/i> \u003ci>c\u003c/i>) = (\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>: it exchanges \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span>. Here the row flip is seen through the column flip played before it, and the two column flips cancel.","Here \u003cspan class=\"m\">\u003ci>x\u003c/i> = 3\u003c/span> and \u003cspan class=\"m\">\u003ci>y\u003c/i> = 2\u003c/span>, as in Figure 1. «Show me» plays \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> one letter at a time; after each letter the list under the square names the two cells of the cluster whose tiles changed places, and the square outlines them. A cluster in another column of the same row sees only the row flip, that is \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>: look at the other tiles of row 2. So one row flip acts as different transpositions in different columns, depending on which column flips are open when it is played.","Corollary 2.10 of the paper says what a word does to the cluster when it flips row \u003cspan class=\"m\">\u003ci>y\u003c/i>\u003c/span> once, its mirror row not at all, and each column flip of the cluster an even number of times; for \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub> \u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> \u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> it gives \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, which is what the square shows."],"foldLabel":"How the corollary covers C₃ R₂ C₃, symbol by symbol","fold":"At \u003cspan class=\"m\">\u003ci>n\u003c/i> = 10\u003c/span> the paper’s \u003cspan class=\"m\">\u003ci>N\u003c/i> = ⌊\u003ci>n\u003c/i>/2⌋ − 1\u003c/span> is 4, so \u003cspan class=\"m\">(\u003ci>x\u003c/i>, \u003ci>y\u003c/i>) = (3, 2)\u003c/span> is a cluster with \u003cspan class=\"m\">0 ≤ \u003ci>x\u003c/i>, \u003ci>y\u003c/i> ≤ \u003ci>N\u003c/i>\u003c/span>, and \u003cspan class=\"m\">\u003ci>x̄\u003c/i> = 6\u003c/span>, \u003cspan class=\"m\">\u003ci>ȳ\u003c/i> = 7\u003c/span>. Write the word as \u003cspan class=\"m\">\u003ci>w\u003c/i> = \u003ci>B\u003c/i>\u003csub>1\u003c/sub> \u003ci>c\u003c/i>\u003csup>(1)\u003c/sup> \u003ci>B\u003c/i>\u003csub>2\u003c/sub> \u003ci>c\u003c/i>\u003csup>(2)\u003c/sup>\u003c/span> with \u003cspan class=\"m\">\u003ci>B\u003c/i>\u003csub>1\u003c/sub>\u003c/span> empty, \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003csup>(1)\u003c/sup> = \u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>B\u003c/i>\u003csub>2\u003c/sub> = \u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003csup>(2)\u003c/sup> = \u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span>. Then \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>ȳ\u003c/i>\u003c/sub> = \u003ci>R\u003c/i>\u003csub>7\u003c/sub>\u003c/span> does not occur, \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> = \u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span> occurs once, in the block \u003cspan class=\"m\">\u003ci>B\u003c/i>\u003csub>2\u003c/sub>\u003c/span>, so \u003cspan class=\"m\">\u003ci>i\u003c/i>\u003csub>0\u003c/sub> = 2\u003c/span>, and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub> = \u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> occurs twice and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x̄\u003c/i>\u003c/sub> = \u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span> not at all, both even numbers. The column flips before \u003cspan class=\"m\">\u003ci>B\u003c/i>\u003csub>2\u003c/sub>\u003c/span> are \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003csup>(1)\u003c/sup> = \u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span>, which acts on the cluster as \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span>; so \u003cspan class=\"m\">Γ = (\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span>. The corollary gives \u003cspan class=\"m\">σ\u003csub>3,2\u003c/sub>(\u003ci>w\u003c/i>) = (\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003csup>Γ\u003c/sup> = Γ (\u003ci>a\u003c/i> \u003ci>b\u003c/i>) Γ = (\u003ci>a\u003c/i>·Γ \u003ci>b\u003c/i>·Γ) = (\u003ci>c\u003c/i> \u003ci>b\u003c/i>) = (\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, the entry of the conjugation table for \u003cspan class=\"m\">Γ = (\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span>: what the square shows.","corollary":"\u003cdiv class=\"thm\">\u003cp class=\"thh\">\u003cb>Corollary 2.10\u003c/b> (One row flip inside a closed column word)\u003c/p>\u003cdiv class=\"thb\">\u003cp>Let \u003cspan class=\"m\">\u003ci>n\u003c/i>≥4\u003c/span> and let \u003cspan class=\"m\">(\u003ci>x\u003c/i>,\u003ci>y\u003c/i>)\u003c/span> be a cluster with \u003cspan class=\"m\">0≤\u003ci>x\u003c/i>,\u003ci>y\u003c/i>≤\u003ci>N\u003c/i>\u003c/span>. Let \u003cspan class=\"m\">\u003ci>w\u003c/i>=\u003ci>B\u003c/i>\u003csub>1\u003c/sub>\u003ci>c\u003c/i>\u003csup>(1)\u003c/sup>\u003ci>B\u003c/i>\u003csub>2\u003c/sub>\u003ci>c\u003c/i>\u003csup>(2)\u003c/sup>⋯\u003ci>B\u003c/i>\u003csub>\u003ci>k\u003c/i>\u003c/sub>\u003ci>c\u003c/i>\u003csup>(\u003ci>k\u003c/i>)\u003c/sup>\u003c/span> be a word in which each \u003cspan class=\"m\">\u003ci>B\u003c/i>\u003csub>\u003ci>i\u003c/i>\u003c/sub>\u003c/span> is a product of row flips and each \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003csup>(\u003ci>i\u003c/i>)\u003c/sup>\u003c/span> is a product of column flips, any of them possibly empty. Suppose that \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>ȳ\u003c/i>\u003c/sub>\u003c/span> does not occur in \u003cspan class=\"m\">\u003ci>w\u003c/i>\u003c/span>, that \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> occurs in exactly one block \u003cspan class=\"m\">\u003ci>B\u003c/i>\u003csub>\u003ci>i\u003c/i>\u003csub>0\u003c/sub>\u003c/sub>\u003c/span>, exactly once, and that each of \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span>, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x̄\u003c/i>\u003c/sub>\u003c/span> occurs an even number of times in \u003cspan class=\"m\">\u003ci>w\u003c/i>\u003c/span>. Let \u003cspan class=\"m\">Γ∈\u003ci>V\u003c/i>\u003c/span> be the product of the letters \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)\u003c/span> for each \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> and \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>d\u003c/i>)\u003c/span> for each \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x̄\u003c/i>\u003c/sub>\u003c/span> occurring in \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003csup>(1)\u003c/sup>,…,\u003ci>c\u003c/i>\u003csup>(\u003ci>i\u003c/i>\u003csub>0\u003c/sub>−1)\u003c/sup>\u003c/span>. Then the cluster permutation is \u003cspan class=\"m\">σ\u003csub>\u003ci>x\u003c/i>,\u003ci>y\u003c/i>\u003c/sub>(\u003ci>w\u003c/i>)=(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003csup>Γ\u003c/sup>\u003c/span>.\u003c/p>\u003c/div>\u003c/div>","quote":"\u003cblockquote class=\"lq\">\u003cp>The word \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub> \u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub> \u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span>, read from left to right, acts on the four cells as \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)(\u003ci>a\u003c/i> \u003ci>c\u003c/i>)=(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, that is, it exchanges \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span> and \u003cspan class=\"m\">\u003ci>c\u003c/i>\u003c/span>: the row flip has been conjugated by the column flip that came before it, and the two column flips cancel.\u003c/p>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003cp>A cluster in another column of the same row sees only \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span>, that is \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>.\u003c/p>\u003c/blockquote>"},{"id":"strip","kind":"board","n":10,"strip":{"x":3,"rows":[1,2,3,4],"outside":1},"marks":{"labelsStrip":true},"bands":[["C",3],["C",6]],"title":"A strip: each row flipped once","refs":"Definition 2.12, Lemma 2.13","goal":"reach the position of the round word of Definition 2.12 for the one-column strip of column 3 and its mirror column 6, when row 1 wants no column flip open, row 2 \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span>, row 3 \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span>, row 4 \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span>; each of the rows 1 to 4 is flipped once.","wordLabel":"The word of Definition 2.12:","check":{"position":true},"target":8,"word":[["R",1],["C",3],["R",2],["C",6],["R",3],["C",3],["R",4],["C",6]],"hand":[{"m":["R",1],"name":"R₁","title":"row flip R₁"},{"m":["R",2],"name":"R₂","title":"row flip R₂"},{"m":["R",3],"name":"R₃","title":"row flip R₃"},{"m":["R",4],"name":"R₄","title":"row flip R₄"},{"m":["C",3],"name":"C₃","title":"column flip C₃"},{"m":["C",6],"name":"C₆","title":"column flip C₆"}],"table5":[{"y":1,"open":"none","a":"(a b)","b":"(a b)"},{"y":2,"open":"C₃","a":"(b c)","b":"(a b)"},{"y":3,"open":"C₃ and C₆","a":"(c d)","b":"(a b)"},{"y":4,"open":"C₆","a":"(a d)","b":"(a b)"}],"tableHead":["Row \u003cspan class=\"m\">\u003ci>y\u003c/i>\u003c/span>","Open column flips when \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>\u003ci>y\u003c/i>\u003c/sub>\u003c/span> is played","Cluster (3, \u003ci>y\u003c/i>): Lemma 2.13 (a)","On the square, after the last flip","Cluster (1, \u003ci>y\u003c/i>), outside the strip: Lemma 2.13 (b)","On the square, after the last flip"],"tableNote":"By Lemma 2.13 (0) this word has \u003cspan class=\"m\">\u003ci>N\u003c/i> + 4\u003csup>|\u003ci>X\u003c/i>|\u003c/sup> = 4 + 4 = 8\u003c/span> flips: \u003cspan class=\"m\">\u003ci>N\u003c/i> = ⌊\u003ci>n\u003c/i>/2⌋ − 1 = 4\u003c/span> row flips, one for each of the rows 1 to 4, and \u003cspan class=\"m\">4\u003csup>|\u003ci>X\u003c/i>|\u003c/sup> = 4\u003c/span> column flips, where \u003cspan class=\"m\">|\u003ci>X\u003c/i>| = 1\u003c/span> is the number of columns of the strip \u003cspan class=\"m\">\u003ci>X\u003c/i>\u003c/span>; \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span> are each flipped twice. Definition 2.12 has two modes: in mode \u003cspan class=\"m\">ς = 1\u003c/span>, the one played here, both flips \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x\u003c/i>\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x̄\u003c/i>\u003c/sub>\u003c/span> of each column of the strip take part, and the lemma counts \u003cspan class=\"m\">4\u003csup>|\u003ci>X\u003c/i>|\u003c/sup>\u003c/span> column flips; in mode \u003cspan class=\"m\">ς = 2\u003c/span> only \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>\u003ci>x̄\u003c/i>\u003c/sub>\u003c/span> takes part, and it counts \u003cspan class=\"m\">2\u003csup>|\u003ci>X\u003c/i>|\u003c/sup>\u003c/span>. The letters on the tiles of the strip show where each tile went.","paras":["A strip of columns can be treated by a parallel sweep, as in [2]: the rows that need the same pattern are flipped together, the columns of the strip are flipped, and the same rows are flipped back, so that the rest of these rows is left as it was. A row then pays two flips per strip. The flip back carries no information: it only undoes the flip before it.","With carry-over each row is flipped exactly once per strip. Meanwhile the column flips of the strip and of its mirror image run through every pattern that a row may need, and end with every column flipped an even number of times; each row is flipped at the moment when the pattern is the one its clusters need. Here the strip is column 3 with its mirror column 6, and the column flips walk through the four patterns: none open, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> open, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> and \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span> open, \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span> open, and back to none. Figure 1 shades a wider strip, columns 2 to 4, with its mirror image, columns 5 to 7; here the strip has one column. In this example row 1 wants the pattern with none open, row 2 the next, and so on; each row is flipped once, in its pattern.","So the cluster of each row in the strip receives one of the four transpositions \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>c\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, according to which column flips are open when its row is flipped. A cluster of the same row outside the strip receives the bare row flip \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>: a known transposition. It is not undone: it is carried over, and the strips that come later take it into account when they choose their own transpositions. The table compares, row by row, the paper’s lemma with what the flips did on this square."],"quote":"\u003cblockquote class=\"lq\">\u003cp>The transposition \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span> that a round leaves on every inner cluster outside its strip is a \u003cem>known\u003c/em> factor, not a trivial one. This is the carry-over.\u003c/p>\u003c/blockquote>"},{"id":"rounds","kind":"board","n":10,"cluster":[3,2],"marks":{"rings":true,"names":true},"bands":[["R",2]],"title":"Two rounds, and blocks of columns","refs":"Lemma 2.14, Section 3, Theorem 3.17","goal":"solve the outlined cluster with one letter of round 1, one of the four transpositions, and then one letter of round 2, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span> or \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span>.","check":{"twoRounds":true},"start6":{"ad":[],"bd":[["R",2]],"ac":[["R",7]],"cd":[["C",3]],"ab":[["C",6]],"bc":[["R",2],["R",7]]},"startDefault":"cd","paper6":{"ad":["(a b)","(a b)"],"bd":["(a b)","(a d)"],"ac":["(c d)","(a d)"],"cd":["(b c)","(a b)"],"ab":["(a d)","(a b)"],"bc":["(c d)","(a b)"]},"letters":[{"letter":"(a b)","round":1,"flips":[["R",2]],"name":"(a b)","title":"(a b): R₂"},{"letter":"(b c)","round":1,"flips":[["C",3],["R",2],["C",3]],"name":"(b c)","title":"(b c): C₃ R₂ C₃"},{"letter":"(c d)","round":1,"flips":[["C",3],["C",6],["R",2],["C",3],["C",6]],"name":"(c d)","title":"(c d): C₃ C₆ R₂ C₃ C₆"},{"letter":"(a d)","round":1,"flips":[["C",6],["R",2],["C",6]],"name":"(a d)","title":"(a d): C₆ R₂ C₆"},{"letter":"(a b)","round":2,"flips":[["R",2]],"name":"(a b)","title":"(a b): R₂"},{"letter":"(a d)","round":2,"flips":[["C",6],["R",2],["C",6]],"name":"(a d)","title":"(a d): C₆ R₂ C₆"}],"startLabel":"Start state of the cluster","round1":"Round 1","round2":"Round 2","stateCap":{"ad":"ad (solved)","bd":"bd","ac":"ac","cd":"cd","ab":"ab","bc":"bc"},"lettersWord":"The paper’s letters:","yourLetters":"Your letters:","won":"Solved in two letters, one of each round.","notYet":"Not solved: «Start again» and try other letters.","paras":["In a round every cluster receives one transposition out of a fixed set of options; in the strip of level 5 the options are the four transpositions \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>c\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span>. One transposition out of four cannot solve six states, so every cluster is treated in two rounds: it receives one transposition out of four, then one out of two, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span> or \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span>; these two are its letters.","Pick a start state. The paper’s tables give the letter of round 1, the earliest in the order \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>c\u003c/i> \u003ci>d\u003c/i>)\u003c/span>, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span> that brings the state to \u003cspan class=\"m\">\u003ci>ad\u003c/i>\u003c/span> or \u003cspan class=\"m\">\u003ci>bd\u003c/i>\u003c/span>, and then the one letter of round 2 that brings it to \u003cspan class=\"m\">\u003ci>ad\u003c/i>\u003c/span>. Here no other strip comes between the two letters; in the proof the cluster also receives the known \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span> of the other strips, and the tables take it into account. Each letter is played as in level 5: \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>b\u003c/i>)\u003c/span> is \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span> alone, \u003cspan class=\"m\">(\u003ci>b\u003c/i> \u003ci>c\u003c/i>)\u003c/span> is \u003cspan class=\"m\">\u003ci>R\u003c/i>\u003csub>2\u003c/sub>\u003c/span> with \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>3\u003c/sub>\u003c/span> open, \u003cspan class=\"m\">(\u003ci>a\u003c/i> \u003ci>d\u003c/i>)\u003c/span> with \u003cspan class=\"m\">\u003ci>C\u003c/i>\u003csub>6\u003c/sub>\u003c/span> open, and \u003cspan class=\"m\">(\u003ci>c\u003c/i> \u003ci>d\u003c/i>)\u003c/span> with both open.","That is \u003cspan class=\"m\">4 · 2 = 8\u003c/span> pairs of letters for 6 states. By the paper’s rule quoted below, rounds with \u003cspan class=\"m\">\u003ci>q\u003c/i>\u003csub>1\u003c/sub> = 4\u003c/span> and \u003cspan class=\"m\">\u003ci>q\u003c/i>\u003csub>2\u003c/sub> = 2\u003c/span> options cost about \u003cspan class=\"m\">¼ (\u003cspan class=\"up\">ln\u003c/span> 4 + \u003cspan class=\"up\">ln\u003c/span> 2) · \u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i> = ¼ \u003cspan class=\"up\">ln\u003c/span> 8 · \u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span> flips, with \u003cspan class=\"m\">¼ \u003cspan class=\"up\">ln\u003c/span> 8 ≈ 0.5199\u003c/span>; the counting constant \u003cspan class=\"m\">¼ \u003cspan class=\"up\">ln\u003c/span> 6\u003c/span> would need the numbers of options to multiply to 6, the number of states. So the paper chooses the letters of a block of \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> columns jointly: a list of \u003cspan class=\"m\">(4/3) · 6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span> joint letters, spread over \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span> + 1\u003c/span> rounds, serves the \u003cspan class=\"m\">6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span> joint states of a block and gives the constant \u003cspan class=\"m\">¼ \u003cspan class=\"up\">ln\u003c/span> 6 + (1/(4\u003cspan class=\"sf\">b\u003c/span>)) \u003cspan class=\"up\">ln\u003c/span>(4/3)\u003c/span>. The block size is written \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span>, in a plain upright letter, to keep it apart from the cell \u003cspan class=\"m\">\u003ci>b\u003c/i>\u003c/span>."],"blocksHead":["Block size \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span>","Joint letters \u003cspan class=\"m\">(4/3) · 6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span>","Constant \u003cspan class=\"m\">¼ \u003cspan class=\"up\">ln\u003c/span> 6 + (1/(4\u003cspan class=\"sf\">b\u003c/span>)) \u003cspan class=\"up\">ln\u003c/span>(4/3)\u003c/span>"],"blocks":[["1","8","0.519860"],["2","48","0.483900"],["3","288","0.471913"],["4","1728","0.465920"]],"blocksLast":["large blocks","","¼ ln 6 = 0.447940"],"quote":"\u003cblockquote class=\"lq\">\u003cp>So a strip can be \u003cspan class=\"m\">ℓ≈\u003cspan class=\"up\">log\u003c/span>\u003csub>\u003ci>q\u003c/i>\u003c/sub>\u003ci>N\u003c/i>\u003c/span> columns wide, a round costs about \u003cspan class=\"m\">\u003ci>N\u003c/i>\u003csup>2\u003c/sup>/ℓ\u003c/span> flips, and a sequence of rounds with \u003cspan class=\"m\">\u003ci>q\u003c/i>\u003csub>1\u003c/sub>,\u003ci>q\u003c/i>\u003csub>2\u003c/sub>,…\u003c/span> options costs about \u003cspan class=\"m\">¼∑\u003csub>\u003ci>r\u003c/i>\u003c/sub>\u003cspan class=\"up\">ln\u003c/span> \u003ci>q\u003c/i>\u003csub>\u003ci>r\u003c/i>\u003c/sub>·\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span>.\u003c/p>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003cp>One column at a time cannot do better: within the class of such designs 8 is the minimum (Section 6).\u003c/p>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003cp>This is not a bijection at any fixed \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span>: a factor \u003cspan class=\"m\">\u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">4\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">3\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span>\u003c/span> per block is wasted. But the waste per column tends to zero, and letting \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> grow slowly with \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> gives the limit.\u003c/p>\u003c/blockquote>"},{"id":"results","kind":"results","title":"What the paper proves, and what is open","refs":"Theorem 3.18, Section 7","goal":"read the limit, the table and the three open questions.","paras":["As \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span> grows, the diameter divided by \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span> tends to \u003cspan class=\"m\">¼ \u003cspan class=\"up\">ln\u003c/span> 6 ≈ 0.4479\u003c/span>, the number that the counting of level 3 gives. The lower side is the counting bound of [2]; the upper side rests on the two ideas of levels 4 to 6. Each upper bound that the paper states as a theorem is a finite inequality with explicit constants.","The convergence is slow: at a finite size the paper’s finite inequalities are the statements to quote, not the constant. The table is the paper’s own list of what it proves."],"thm":"\u003cdiv class=\"thm\">\u003cp class=\"thh\">\u003cb>Theorem 3.18\u003c/b> (The limit for the Rubik’s Square)\u003c/p>\u003cdiv class=\"thb\">\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span> and therefore\u003c/p>\u003cdiv class=\"md\">\u003cdiv class=\"mr\">\u003cspan class=\"mc\">lim\u003csub>\u003ci>n\u003c/i>→∞\u003c/sub> \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) \u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003ci>n\u003c/i>\u003csup>2\u003c/sup>\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> = \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">\u003cspan class=\"up\">ln\u003c/span> 6\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">4\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> ≈ 0.447940 .\u003c/span>\u003c/div>\u003c/div>\u003c/div>\u003c/div>","table":"\u003cblockquote class=\"lq sq-wide\">\u003cp>The following table lists what we prove. In it \u003cspan class=\"m\">\u003ci>N\u003c/i>=⌊\u003ci>n\u003c/i>/2⌋−1\u003c/span> as above, and \u003cspan class=\"m\">\u003ci>e\u003c/i>(\u003ci>n\u003c/i>)\u003c/span> is the relative correction to the leading term, defined by \u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>)=¼ \u003cspan class=\"up\">ln\u003c/span>6·(\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>)(1+\u003ci>e\u003c/i>(\u003ci>n\u003c/i>))\u003c/span>.\u003c/p>\u003cdiv class=\"ltab\">\u003ctable>\u003cthead>\u003ctr>\u003cth>what we prove\u003c/th>\u003cth>statement\u003c/th>\u003cth>theorem\u003c/th>\u003cth>valid for\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003ctd>one column at a time\u003c/td>\u003ctd>\u003cspan class=\"m\">lim sup \u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) \u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>/\u003ci>n\u003c/i>\u003csup>2\u003c/sup> ≤ ¼ \u003cspan class=\"up\">ln\u003c/span> 8 ≈ 0.5199\u003c/span>\u003c/td>\u003ctd>2.19\u003c/td>\u003ctd>finite form (2.1), \u003cspan class=\"m\">\u003ci>n\u003c/i> ≥ 4\u003c/span>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>blocks of \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>\u003c/span> columns\u003c/td>\u003ctd>\u003cspan class=\"m\">lim sup \u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) \u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>/\u003ci>n\u003c/i>\u003csup>2\u003c/sup> ≤ ¼ \u003cspan class=\"up\">ln\u003c/span> 6 + \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">1\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">4\u003cspan class=\"sf\">b\u003c/span>\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> \u003cspan class=\"up\">ln\u003c/span> \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">4\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">3\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span>\u003c/span>\u003c/td>\u003ctd>3.15, 3.17\u003c/td>\u003ctd>finite form (3.1), \u003cspan class=\"m\">\u003ci>n\u003c/i> ≥ 4\u003c/span>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>the limit\u003c/td>\u003ctd>\u003cspan class=\"m\">lim \u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) \u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>/\u003ci>n\u003c/i>\u003csup>2\u003c/sup> = ¼ \u003cspan class=\"up\">ln\u003c/span> 6\u003c/span>\u003c/td>\u003ctd>3.18\u003c/td>\u003ctd>finite form (3.3), \u003cspan class=\"m\">\u003cspan class=\"up\">ln\u003c/span> \u003ci>N\u003c/i> ≥ 25\u003c/span>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>the rate\u003c/td>\u003ctd>\u003cspan class=\"m\">−\u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">0.366513\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> − \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">7\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003ci>n\u003c/i>\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> ≤ \u003ci>e\u003c/i>(\u003ci>n\u003c/i>) ≤ \u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">2 \u003cspan class=\"up\">ln ln\u003c/span> \u003ci>n\u003c/i> + 8.81\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span>\u003c/span>\u003c/td>\u003ctd>4.4, 4.1\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003cspan class=\"up\">ln\u003c/span> \u003ci>N\u003c/i> ≥ 25\u003c/span>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>finite sizes\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) ≤ 2.32×\u003c/span> the counting bound (2.3)\u003c/td>\u003ctd>5.1\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003ci>n\u003c/i> ≥ 2502\u003c/span>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) ≤ 2×\u003c/span> the counting bound (2.3)\u003c/td>\u003ctd>5.1\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003ci>n\u003c/i> ≥ 15002\u003c/span>\u003c/td>\u003c/tr>\u003ctr>\u003ctd>\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>) ≤ 1.5×\u003c/span> the counting bound (2.3)\u003c/td>\u003ctd>5.1\u003c/td>\u003ctd>\u003cspan class=\"m\">\u003ci>n\u003c/i> ≥ 2·4\u003csup>21\u003c/sup>+2\u003c/span>\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp>The condition \u003cspan class=\"m\">\u003cspan class=\"up\">ln\u003c/span> \u003ci>N\u003c/i>≥25\u003c/span> holds for \u003cspan class=\"m\">\u003ci>n\u003c/i>≥2\u003ci>e\u003c/i>\u003csup>25\u003c/sup>+3≈1.44×10\u003csup>11\u003c/sup>\u003c/span>.\u003c/p>\u003c/blockquote>","openHead":"What is open","open":"The paper names three questions that remain open for the Square.\u003cblockquote class=\"lq\">\u003cp>The first is whether there is an exact design at a fixed block size, already at \u003cspan class=\"m\">\u003cspan class=\"sf\">b\u003c/span>=2\u003c/span>. The block design is not exact at any fixed block size, since it uses \u003cspan class=\"m\">\u003cspan class=\"fr\">\u003cspan class=\"vh\">(\u003c/span>\u003cspan class=\"fn\">4\u003c/span>\u003cspan class=\"vh\">)/(\u003c/span>\u003cspan class=\"fd\">3\u003c/span>\u003cspan class=\"vh\">)\u003c/span>\u003c/span> 6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span> joint letters for \u003cspan class=\"m\">6\u003csup>\u003cspan class=\"sf\">b\u003c/span>\u003c/sup>\u003c/span> joint states; an exact one would not change the limit, but it should improve the rate, for the reason given after Proposition 4.2.\u003c/p>\u003cp>The second is the true order of the relative correction \u003cspan class=\"m\">\u003ci>e\u003c/i>(\u003ci>n\u003c/i>)\u003c/span>, defined by \u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>)=¼ \u003cspan class=\"up\">ln\u003c/span>6·(\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>)(1+\u003ci>e\u003c/i>(\u003ci>n\u003c/i>))\u003c/span>. \u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span> The two sides have opposite signs and different orders, and they leave everything in between possible, including an order smaller than \u003cspan class=\"m\">1/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span>; we do not know the sign of \u003cspan class=\"m\">\u003ci>D\u003c/i>\u003csub>SQ\u003c/sub>(\u003ci>n\u003c/i>)−¼ \u003cspan class=\"up\">ln\u003c/span>6·\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">ln\u003c/span> \u003ci>n\u003c/i>\u003c/span> for large \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span>.\u003c/p>\u003cp>The third is the behaviour of the diameter at small \u003cspan class=\"m\">\u003ci>n\u003c/i>\u003c/span>, and its lower-order terms; Theorem 5.1 is a statement at finite sizes, valid from \u003cspan class=\"m\">\u003ci>n\u003c/i>=2502\u003c/span> on.\u003c/p>\u003c/blockquote>","quote":"\u003cblockquote class=\"lq\">\u003cp>These are statements about the leading constant, and the convergence is slow \u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003c/blockquote>"}],"labels":{"levels":"Levels","hand":"Flips","show":"Show me","undo":"Undo","restart":"Start again","prev":"Previous","next":"Next","levelOf":"Level {k} of {N}","goal":"Goal:","target":"Target:","movesN":"{k} flips","moveOne":"{k} flip","paperWord":"The paper’s word:","yourMoves":"Your flips:","won":"Goal reached in {k}; the target is {t}.","wonTarget":"Goal reached in {k}: the target is met.","inPaper":"In the paper","aria":"The square of the level, seen from above; rows are numbered from 0 at the bottom, columns from 0 at the left","sixAria":"A cluster of four cells, a and b below, c and d above, with its blue tops","legendTop":"red: top","legendBottom":"blue: bottom, shown when a tile is turned over","legendSides":"bars: the side stickers of the border tiles"},"credit":"\u003csection class=\"lp lcredits\" aria-labelledby=\"sqlpCr\">\u003ch3 id=\"sqlpCr\">Credits\u003c/h3>\u003cdiv class=\"lcredit\">\u003cp>\u003cb>Demaine, Eisenstat and Rudoy.\u003c/b> In the paper the \u003ci>n\u003c/i>×\u003ci>n\u003c/i>×1 Rubik’s cube is «known as the Rubik’s Square [1]».\u003c/p>\u003cp>\u003cb>Demaine, Demaine, Eisenstat, Lubiw and Winslow.\u003c/b> The counting lower bound of level 3 is theirs [2]. The model of the puzzle, with one colour on each of the six faces of the \u003ci>n\u003c/i>×\u003ci>n\u003c/i>×1 box, is that of their work. The parallel sweep, in which a row is flipped twice per strip, follows their work, as do the clusters and the cleanup of the cells that are not swept.\u003c/p>\u003cp>\u003cb>Mrzyglocki, Rokicki, Perroni-Scharf and Demaine.\u003c/b> The paper says this of their preprint and of the repository that goes with it.\u003c/p>\u003cblockquote class=\"lq\">\u003cp>Explicit upper constants are stated in the preprint of Mrzyglocki, Rokicki, Perroni-Scharf and Demaine [3], for the \u003ci>n\u003c/i>×\u003ci>n\u003c/i>×1 puzzle whose moves are half turns of single rows and columns, as here.\u003c/p>\u003cp>Its first version, of 7 November 2026, states an algorithm that solves every position in at most \u003cspan class=\"m\">1.5 \u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">lg\u003c/span> \u003ci>n\u003c/i>+\u003ci>o\u003c/i>(\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">lg\u003c/span> \u003ci>n\u003c/i>)\u003c/span> moves, where \u003cspan class=\"m\">\u003cspan class=\"up\">lg\u003c/span>=\u003cspan class=\"up\">log\u003c/span>\u003csub>2\u003c/sub>\u003c/span>, and its second version, of 10 December 2026, one with \u003cspan class=\"m\">0.75 \u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">lg\u003c/span> \u003ci>n\u003c/i>+\u003ci>o\u003c/i>(\u003ci>n\u003c/i>\u003csup>2\u003c/sup>/\u003cspan class=\"up\">lg\u003c/span> \u003ci>n\u003c/i>)\u003c/span> moves. In the same units the counting constant is \u003cspan class=\"m\">¼ \u003cspan class=\"up\">lg\u003c/span>6≈0.6462\u003c/span>, so the constant of the second version is within a factor \u003cspan class=\"m\">1.161\u003c/span> of it.\u003c/p>\u003cp>A repository of formal proofs that accompanies the second version [4] states smaller constants still; when we read it, on 13 December 2026, the smallest was \u003cspan class=\"m\">1125/1736≈0.648\u003c/span>, within a factor \u003cspan class=\"m\">1.0028\u003c/span> of the counting constant.\u003c/p>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003cp>The comparison with the preprint concerns the leading constant only: the preprint gives a practical solver, which we do not.\u003c/p>\u003cp>\u003cspan class=\"omit\" title=\"left out\">[…]\u003c/span>\u003c/p>\u003cp>The second version of the preprint [3] has the same idea with rows and columns exchanged (its Section 3.5): each column is flipped once per stage, and what this does to the other strips is known and is taken into account.\u003c/p>\u003c/blockquote>\u003cp class=\"label lqlab\">References of the quotes, as the paper lists them\u003c/p>\u003col class=\"sq-refs\">\u003cli>E. D. Demaine, S. Eisenstat and M. Rudoy, \u003cem>Solving the Rubik’s Cube optimally is NP-complete\u003c/em>, STACS 2018, doi:10.4230/LIPIcs.STACS.2018.24; arXiv:1706.06708.\u003c/li>\u003cli>E. D. Demaine, M. L. Demaine, S. Eisenstat, A. Lubiw and A. Winslow, \u003cem>Algorithms for solving Rubik’s cubes\u003c/em>, in \u003cem>Algorithms – ESA 2011\u003c/em>, Lecture Notes in Computer Science (2011), pp. 689–700; arXiv:1106.5736.\u003c/li>\u003cli>J. Mrzyglocki, T. Rokicki, M. Perroni-Scharf and E. D. Demaine, \u003cem>Solving large Rubik’s Cubes within a factor of \u003cspan class=\"m\">1.15+\u003ci>o\u003c/i>(1)\u003c/span> of optimal\u003c/em>, arXiv:2611.11018v2 [cs.DS], 10 December 2026, 57 pages. The first version, arXiv:2611.11018v1 of 7 November 2026, 41 pages, has \u003cspan class=\"m\">2.37\u003c/span> in its title.\u003c/li>\u003cli>J. Mrzyglocki, T. Rokicki, M. Perroni-Scharf and E. D. Demaine, \u003cem>Rubik’s Cube algorithms formalized in Lean\u003c/em>, repository https://github.com/edemaine/lean-rubik, read on 13 December 2026.\u003c/li>\u003c/ol>\u003c/div>\u003c/section>","figure":{"n":6,"cluster":[2,1]}}};
+</script>
+<script>/* sq_learn.js */
+/* The view «Learn the proof» of the Rubik's Square, in the form of the cube's: the box «What the words mean», then seven levels
+   that follow the paper, each with a goal on a square that the visitor can flip (the engine of the page), a target, a few plain
+   sentences, «Show me», which plays the paper's moves or marks the cells it speaks of, and one short statement of the paper.
+   The texts are in SQ_TEXT, each written with the lines of the paper's source that it rests on. */
+(function (root) {
+  'use strict';
+  const E = root.SQ_ENGINE, DR = root.SQ_DRAW, TX = root.SQ_TEXT;
+  const reduced = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const mvOf = m => ({ k: m[0], i: m[1] });
+  const nameOf = m => m[0] + String(m[1]).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (x, k) => (k in o ? String(o[k]) : x));
+
+  /* ---- the counts of level 3, exact, with BigInt: 6^(N^2) combinations of inner states, at most (2n)^(k+1) words of at most
+     k flips (the paper's source, l. 533), and the least k with (2n)^(k+1) >= 6^(N^2) ---- */
+  const big = v => BigInt(v), Nof = n => Math.floor(n / 2) - 1;
+  const patterns = n => 6n ** big(Nof(n) * Nof(n));
+  const wordsBound = (n, k) => big(2 * n) ** big(k + 1);
+  const rhs = n => (Nof(n) * Nof(n) * Math.log(6)) / Math.log(2 * n) - 1;
+  function leastK(n) { const P = patterns(n); let k = Math.max(0, Math.floor(rhs(n)) - 2); while (k > 0 && wordsBound(n, k - 1) >= P) k--; while (wordsBound(n, k) < P) k++; return k; }
+  function grouped(x) { const s = x.toString(), r = s.length % 3, out = []; if (r) out.push(s.slice(0, r)); for (let j = r; j < s.length; j += 3) out.push(s.slice(j, j + 3)); return out.join(','); }
+  function sci(x) {
+    const s = x.toString(); if (s.length <= 3) return { mant: s, exp: 0, digits: s.length };
+    let exp = s.length - 1, m = Math.round(Number(s.slice(0, 4)) / 10); if (m >= 1000) { m = 100; exp += 1; }
+    const ms = String(m); return { mant: ms[0] + '.' + ms.slice(1), exp, digits: s.length };
+  }
+  const COUNT = { Nof, patterns, wordsBound, rhs, leastK, grouped, sci, NMIN: 6, NMAX: 100 };
+
+  // the marks of a level on its square: letters on tiles, names of cells, outlined cells
+  function marksOf(Sq, lv) {
+    const o = { numbers: true, bands: (lv.bands || []).map(b => mvOf(b)) }, L = 'abcd';
+    if (lv.cluster) {
+      const cs = Sq.clusterCells(lv.cluster[0], lv.cluster[1]);
+      if (lv.marks.labels) { o.tileLabel = {}; cs.forEach((c, j) => { o.tileLabel[c] = L[j]; }); }
+      if (lv.marks.names) { o.cellName = {}; cs.forEach((c, j) => { o.cellName[c] = L[j]; }); }
+      if (lv.marks.rings) o.rings = cs.slice();
+    }
+    if (lv.marks.labelsStrip) { o.tileLabel = {}; for (const y of lv.strip.rows) Sq.clusterCells(lv.strip.x, y).forEach((c, j) => { o.tileLabel[c] = L[j]; }); }
+    return o;
+  }
+  // the marks of «Show me» on level 2: the cluster, the two middle lines, the rows and columns of its four flips
+  function highlightOf(Sq, lv) {
+    const [x, y] = lv.cluster, n = Sq.n;
+    return { rings: Sq.clusterCells(x, y), ringHot: true, mirror: true, bands: [{ k: 'R', i: y }, { k: 'R', i: n - 1 - y }, { k: 'C', i: x }, { k: 'C', i: n - 1 - x }] };
+  }
+
+  function learnView(view) {
+    const D = TX.learn, LB = D.labels, LV = D.levels, A = D.count, C = TX.cite;
+    const S = { step: 0, n: 10, start6: null };
+    view.innerHTML = `
+      <header><h2 id="${view.id}-title">${D.title}</h2><p class="note cite sq-cite" hidden></p><p class="note cite sq-paper" hidden></p><p class="lede">${D.lede}</p></header>
+      ${D.W}
+      <section class="lp llevels" aria-labelledby="sqlpL"><h3 id="sqlpL">${LB.levels}</h3>
+        <nav class="seg lnavl" aria-label="${LB.levels}"></nav>
+        <div class="lesson">
+          <div class="lhead"><span class="label lstepno" aria-live="polite"></span><h4 class="lsteptitle"></h4><p class="note lrefs"></p></div>
+          <p class="lgoal"></p>
+          <div class="lexplain"></div>
+          <div class="panel lcount" hidden>
+            <div class="group"><label class="label" for="sq-lp-n">${A.nLabel}</label>
+              <div class="lslide"><input type="range" id="sq-lp-n" min="${COUNT.NMIN}" max="${COUNT.NMAX}" step="1" value="${S.n}"><output for="sq-lp-n" class="lnout"></output></div>
+              <p class="note own lN"></p></div>
+            <div class="group wide lread"></div>
+          </div>
+          <div class="sq-pick" hidden></div>
+          <div class="stage lstage" hidden></div>
+          <div class="lplay" hidden>
+            <div class="lhand" role="group" aria-label="${LB.hand}"></div>
+            <div class="seg"><button type="button" class="primary lshow">${LB.show}</button><button type="button" class="lundo">${LB.undo}</button><button type="button" class="lrst">${LB.restart}</button></div>
+            <p class="note own ltape"></p><p class="note own lword"></p></div>
+          <div class="seg lcshow" hidden><button type="button" class="primary lshowc">${LB.show}</button></div>
+          <div class="sq-extra"></div>
+          <p class="lresult" aria-live="polite"></p>
+          <div class="lquote"></div>
+          <div class="seg lnav"><button type="button" class="lprev">${LB.prev}</button><button type="button" class="lnext primary">${LB.next}</button></div>
+        </div>
+      </section>
+      ${D.credit}`;
+    const $ = s => view.querySelector(s);
+    // the drawing of the box «What the words mean»: one cluster on the square of six
+    { const Sq6 = E.Square(D.figure.n), cs = Sq6.clusterCells(D.figure.cluster[0], D.figure.cluster[1]), nm = {};
+      cs.forEach((c, j) => { nm[c] = 'abcd'[j]; });
+      const svg = $('.sq-wfig'); if (svg) svg.innerHTML = DR.board(Sq6, Sq6.start(), { numbers: true, mirror: true, rings: cs, cellName: nm }); }
+
+    /* ---- level 3: the counter ---- */
+    const slider = $('#sq-lp-n');
+    let lastA = null;
+    function renderA() {
+      const n = S.n, N = Nof(n), P = patterns(n), k = leastK(n), B1 = wordsBound(n, k), B0 = wordsBound(n, k - 1), r = rhs(n);
+      lastA = { n, N, k, P, B1, r };
+      slider.value = String(n); $('.lnout').textContent = 'n = ' + n;
+      $('.lN').innerHTML = A.Nline.replace('{N}', String(N));
+      const show = x => { const s = sci(x); return s.exp ? `≈ ${s.mant} × 10<sup>${s.exp}</sup>` : s.mant; };
+      $('.lread').innerHTML = `
+        <div class="lrow"><div class="lrl"><span class="lname">${A.rows.pos}</span><span class="lform">${A.forms.pos}</span></div>
+          <div class="lrv"><span class="lbig">${show(P)}</span> <span class="note">${sci(P).digits} ${A.digitsWord}</span>
+          <details class="ldig"><summary>${A.allDigits}</summary><div class="ldigits"></div></details></div></div>
+        <div class="lrow"><div class="lrl"><span class="lname">${A.rows.words}</span><span class="lform">${A.forms.words}</span></div>
+          <div class="lrv"><span class="note own">k = ${k - 1}:</span> <span class="lbig">${show(B0)}</span> <span class="lcmp">&lt;</span> ${A.forms.pos}<br>
+          <span class="note own">k = ${k}:</span> <span class="lbig">${show(B1)}</span> <span class="lcmp">≥</span> ${A.forms.pos}<p class="note lwnote">${A.wordsNote}</p></div></div>
+        <div class="lrow lleast"><div class="lrl"><span class="lname">${A.rows.least}</span></div><div class="lrv"><span class="lhuge">${k}</span></div></div>
+        <div class="lrow"><div class="lrl"><span class="lname">${A.rows.rhs}</span><span class="lform">${A.forms.rhs}</span></div><div class="lrv"><span class="lbig">${r.toFixed(4).replace('-', '−')}</span></div></div>`;
+      const d = $('.ldig'); d.addEventListener('toggle', () => { if (d.open && lastA) d.querySelector('.ldigits').textContent = grouped(lastA.P); });
+      update();
+    }
+    const fromSlider = () => { S.n = Math.max(COUNT.NMIN, Math.min(COUNT.NMAX, Math.round(+slider.value))); renderA(); };
+    slider.addEventListener('input', fromSlider); slider.addEventListener('change', fromSlider);
+
+    /* ---- the levels on a square ---- */
+    let lv = null, Sq = null, start = null, cur = null, hist = [], letters = [], goalSt = null, visited = null, hl = false, steps = [], hot = [];
+    let timer = null, anim = null, showing = false, queue = [], svg = null;
+    function stopShow() { if (timer) { clearTimeout(timer); timer = null; } queue = []; showing = false; }
+    const opts = () => { const o = marksOf(Sq, lv); if (hl) { const h = highlightOf(Sq, lv); o.rings = h.rings; o.ringHot = true; o.mirror = true; o.bands = o.bands.concat(h.bands); } if (lv.steps && hot.length) o.hot = hot.slice(); return o; };
+    // the letter-by-letter level: the cells of the cluster whose tiles a flip moved, as letters, and as cells for the drawing
+    function stepOf(before, after, m) {
+      const cs = Sq.clusterCells(lv.cluster[0], lv.cluster[1]), moved = cs.filter(c => before.home[c] !== after.home[c]);
+      return { m, cells: moved.map(c => 'abcd'[cs.indexOf(c)]), at: moved };
+    }
+    function replaySteps() { steps = []; hot = []; let st = start; for (const m of hist) { const nx = Sq.apply(st, mvOf(m)); steps.push(stepOf(st, nx, m)); st = nx; } if (steps.length) hot = steps[steps.length - 1].at; }
+    function draw(st, a) { if (svg) svg.innerHTML = DR.board(Sq, st, Object.assign(opts(), a ? { anim: a } : {})); }
+    function animate(before, m, dur) {
+      if (reduced() || !dur) { anim = null; draw(cur); return; }
+      const t0 = performance.now(), my = anim = {};
+      const step = now => { if (anim !== my) return; const x = Math.min(1, (now - t0) / dur); if (x >= 1) { anim = null; draw(cur); return; } const e = x * x * (3 - 2 * x); draw(before, { k: m[0], i: m[1], s: Math.cos(Math.PI * e) }); requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    function doMove(m, dur) {
+      const before = cur; cur = Sq.apply(cur, mvOf(m)); hist.push(m);
+      if (visited) visited.add(Sq.clusterState(cur, lv.cluster[0], lv.cluster[1]));
+      if (lv.steps) { const s = stepOf(before, cur, m); steps.push(s); hot = s.at; }
+      update(); animate(before, m, dur);
+    }
+    // a list of flips played one after the other, as «Show me» and the letters of level 6 do
+    function playSeq(moves, gap, then) {
+      queue = moves.slice(); showing = true; update();
+      const tick = () => { if (!showing) return; if (!queue.length) { showing = false; timer = null; if (then) then(); update(); return; } doMove(queue.shift(), Math.round(gap * 0.8)); timer = setTimeout(tick, gap); };
+      timer = setTimeout(tick, 120);
+    }
+    function startOf() { let st = Sq.start(); const w = lv.start6 ? lv.start6[S.start6] : lv.start || []; for (const m of w) st = Sq.apply(st, mvOf(m)); return st; }
+    function restartLevel() {
+      stopShow(); anim = null; hist = []; letters = []; hl = false; steps = []; hot = [];
+      if (Sq) { start = startOf(); cur = start; goalSt = lv.word ? Sq.play(start, lv.word.map(mvOf)) : null;
+        visited = lv.check && lv.check.six ? new Set([Sq.clusterState(cur, lv.cluster[0], lv.cluster[1])]) : null; draw(cur); }
+      handButtons(); update();
+    }
+    function playLetter(b) { if (showing) return; letters.push({ letter: b.letter, round: b.round, count: b.flips.length }); playSeq(b.flips, 360); }
+    function showMe() {
+      if (lv.kind === 'count') { S.n = 10; renderA(); return; }
+      if (lv.show === 'highlight') { stopShow(); hl = true; draw(cur); update(); return; }
+      restartLevel();
+      if (lv.check && lv.check.twoRounds) {
+        const want = lv.paper6[S.start6], btns = lv.letters;
+        const b1 = btns.find(b => b.round === 1 && b.letter === want[0]), b2 = btns.find(b => b.round === 2 && b.letter === want[1]);
+        letters.push({ letter: b1.letter, round: 1, count: b1.flips.length });
+        playSeq(b1.flips, 420, () => { letters.push({ letter: b2.letter, round: 2, count: b2.flips.length }); playSeq(b2.flips, 420); });
+        return;
+      }
+      if (lv.id === 'conj') hl = false;
+      playSeq(lv.word, lv.word.length > 4 ? 420 : 560);
+    }
+    $('.lshow').addEventListener('click', showMe);
+    $('.lshowc').addEventListener('click', showMe);
+    $('.lundo').addEventListener('click', () => {
+      if (showing || !hist.length) return;
+      if (letters.length) { const l = letters.pop(); hist.splice(hist.length - l.count, l.count); } else hist.pop();
+      cur = start; for (const m of hist) cur = Sq.apply(cur, mvOf(m)); anim = null;
+      if (visited) { visited = new Set([Sq.clusterState(start, lv.cluster[0], lv.cluster[1])]); let st = start; for (const m of hist) { st = Sq.apply(st, mvOf(m)); visited.add(Sq.clusterState(st, lv.cluster[0], lv.cluster[1])); } }
+      if (lv.steps) replaySteps();
+      draw(cur); update();
+    });
+    $('.lrst').addEventListener('click', restartLevel);
+
+    // the buttons of the level: single flips, or (level 6) the letters of the two rounds
+    function handButtons() {
+      const hand = $('.lhand'); hand.innerHTML = '';
+      if (!lv || lv.kind !== 'board') return;
+      if (lv.letters) {
+        for (const r of [1, 2]) {
+          const row = document.createElement('div'); row.className = 'seg sq-round';
+          row.innerHTML = `<span class="label">${r === 1 ? lv.round1 : lv.round2}</span>`;
+          lv.letters.filter(b => b.round === r).forEach(b => { const e = document.createElement('button'); e.type = 'button'; e.className = 'mvbtn sq-letter'; e.dataset.round = String(r); e.textContent = b.name; e.title = b.title; e.addEventListener('click', () => playLetter(b)); row.appendChild(e); });
+          hand.appendChild(row);
+        }
+        return;
+      }
+      const row = document.createElement('div'); row.className = 'seg';
+      lv.hand.forEach(h => { const e = document.createElement('button'); e.type = 'button'; e.className = 'mvbtn'; e.textContent = h.name; e.title = h.title; e.addEventListener('click', () => { if (!showing) doMove(h.m, 300); }); row.appendChild(e); });
+      hand.appendChild(row);
+    }
+    function goalReached() {
+      const c = lv.check; if (!c || !Sq) return false;
+      if (c.tile) { const cs = Sq.clusterCells(lv.cluster[0], lv.cluster[1]), L = 'abcd'; return hist.length > 0 && cur.home[cs[L.indexOf(c.cell)]] === cs[L.indexOf(c.tile)]; }
+      if (c.six) return !!visited && visited.size === 6;
+      if (c.perm) return hist.length > 0 && E.permName(Sq.clusterPerm(cur, lv.cluster[0], lv.cluster[1])) === c.perm && hist.filter(m => m[0] === 'R' && m[1] === c.rowOnce).length === 1;
+      if (c.position) return hist.length > 0 && Sq.same(cur, goalSt);
+      if (c.twoRounds) return !showing && letters.length === 2 && letters[0].round === 1 && letters[1].round === 2 && Sq.clusterState(cur, lv.cluster[0], lv.cluster[1]) === 'ad';
+      return false;
+    }
+    const nMoves = k => (k === 1 ? LB.moveOne : LB.movesN).replace('{k}', k);
+    const it = s => `<i>${s}</i>`, mth = s => `<span class="m">${s}</span>`, trOf = cells => `(${it(cells[0])} ${it(cells[1])})`;
+    // Corollary 2.10 (the paper's source, l. 327) for the word played on the cluster (x, y): R_ȳ absent, R_y exactly once, C_x and C_x̄ each an
+    // even number of times; then Γ is (a c) for each C_x and (b d) for each C_x̄ before R_y (V has exponent 2: parities count)
+    function corollaryOf() {
+      const [x, y] = lv.cluster, n = Sq.n, xb = n - 1 - x, yb = n - 1 - y, cnt = (k, i) => hist.filter(m => m[0] === k && m[1] === i).length;
+      if (!hist.length || cnt('R', yb) !== 0 || cnt('R', y) !== 1 || cnt('C', x) % 2 || cnt('C', xb) % 2) return null;
+      const at = hist.findIndex(m => m[0] === 'R' && m[1] === y), before = hist.slice(0, at);
+      const p = before.filter(m => m[0] === 'C' && m[1] === x).length % 2, q = before.filter(m => m[0] === 'C' && m[1] === xb).length % 2;
+      const gamma = p && q ? 'acbd' : p ? 'ac' : q ? 'bd' : 'e';
+      return { gamma, gammaHtml: { e: it('e'), ac: `(${it('a')} ${it('c')})`, bd: `(${it('b')} ${it('d')})`, acbd: `(${it('a')} ${it('c')})(${it('b')} ${it('d')})` }[gamma] };
+    }
+    const permHtml = p => (p === 'e' ? it('e') : p.replace(/[a-d]/g, x => it(x)));
+    function extras() {
+      const box = $('.sq-extra');
+      if (lv.steps) {
+        if (!steps.length) { box.innerHTML = ''; return; }
+        const lines = steps.map(s => `<li>${s.cells.length === 2 ? fill(lv.stepLine, { letter: mth(nameOf(s.m)), p: mth(it(s.cells[0])), q: mth(it(s.cells[1])), t: mth(trOf(s.cells)) }) : fill(lv.stepNone, { letter: mth(nameOf(s.m)) })}</li>`).join('');
+        const prod = steps.filter(s => s.cells.length === 2).map(s => trOf(s.cells)).join(''), res = permHtml(E.permName(Sq.clusterPerm(cur, lv.cluster[0], lv.cluster[1])));
+        const paper = hist.length === lv.word.length && hist.every((m, j) => m[0] === lv.word[j][0] && m[1] === lv.word[j][1]);
+        const cor = corollaryOf(), corLine = cor ? fill(lv.corYes, { gamma: mth(cor.gammaHtml), pred: mth(permHtml(lv.conj[cor.gamma].replace(/<[^>]+>/g, ''))), result: mth(res) }) : lv.corNo;
+        box.innerHTML = `<p class="label">${lv.stepsLabel}</p><ol class="sq-steps">${lines}</ol><p class="note own sq-prod">${fill(lv.prodLine, { product: mth(prod || it('e')), result: mth(res) })}</p>${paper && !showing ? `<p class="note own sq-stepsend">${lv.stepsEnd}</p>` : ''}<p class="note own sq-cor">${corLine}</p>`;
+        return;
+      }
+      if (lv.six) {
+        const cur6 = Sq.clusterState(cur, lv.cluster[0], lv.cluster[1]);
+        box.innerHTML = `<p class="label">${lv.sixLabel}</p><div class="sq-six">${lv.six.map(z => `<figure class="sq-sixf${z.s === cur6 ? ' sq-now' : ''}${visited && visited.has(z.s) ? ' sq-seen' : ''}"><svg viewBox="-0.15 -0.15 2.3 2.3" role="img" aria-label="${LB.sixAria}">${DR.mini(z.s, z.blue)}</svg><figcaption class="note own">${visited && visited.has(z.s) ? '✓ ' : ''}${z.cap}</figcaption></figure>`).join('')}</div>`;
+      } else if (lv.table5) {
+        const ok = goalReached(), res = y => (ok ? E.permName(Sq.clusterPerm(cur, lv.strip.x, y)) : ''), out = y => (ok ? E.permName(Sq.clusterPerm(cur, lv.strip.outside, y)) : '');
+        box.innerHTML = `<div class="ltab"><table><thead><tr>${lv.tableHead.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${lv.table5.map(r => `<tr><td>${r.y}</td><td>${r.open}</td><td>${r.a}</td><td class="sq-res">${res(r.y)}</td><td>${r.b}</td><td class="sq-res">${out(r.y)}</td></tr>`).join('')}</tbody></table></div><p class="note own">${lv.tableNote}</p>`;
+      } else if (lv.blocks) {
+        box.innerHTML = `<div class="ltab"><table><thead><tr>${lv.blocksHead.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${lv.blocks.concat([lv.blocksLast]).map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      } else box.innerHTML = '';
+    }
+    function update() {
+      const won = LB.won, onBoard = lv.kind === 'board';
+      $('.lgoal').innerHTML = `<b>${LB.goal}</b> ${lv.goal}` + (lv.target ? ` <span class="ltarget"><b>${LB.target}</b> ${nMoves(lv.target)}. <b>${lv.wordLabel || LB.paperWord}</b> ${nMoves(lv.word.length)}.</span>` : '');
+      if (lv.kind === 'count') { $('.lresult').textContent = lastA ? fill(A.countResult, { n: lastA.n, k: lastA.k }) : ''; return; }
+      if (!onBoard) { $('.lresult').textContent = ''; return; }
+      const made = hist.length, ok = goalReached();
+      if (lv.letters) {
+        $('.ltape').innerHTML = `<b>${lv.yourLetters}</b> ` + (letters.length ? letters.map(l => l.letter).join(', ') : '—') + ` <span class="note">(${made} ${made === 1 ? LB.moveOne.replace('{k} ', '') : LB.movesN.replace('{k} ', '')}: ${made ? hist.map(nameOf).join(' ') : '—'})</span>`;
+        const want = lv.paper6[S.start6];
+        $('.lword').innerHTML = `<b>${lv.lettersWord}</b> ${want.join(', ')} <span class="note">(${want.map(w => lv.letters.find(b => b.letter === w).flips.map(nameOf).join(' ')).join(' · ')})</span>`;
+        for (const b of view.querySelectorAll('.sq-letter')) b.disabled = showing || (b.dataset.round === '1' ? letters.length !== 0 : letters.length !== 1);
+        $('.lundo').disabled = showing;
+        $('.lresult').textContent = ok ? lv.won : (!showing && letters.length === 2 ? lv.notYet : '');
+      } else {
+        $('.ltape').innerHTML = `<b>${LB.yourMoves}</b> ` + (made ? hist.map(nameOf).join(' ') : '—') + ` <span class="note">(${made})</span>`;
+        if (lv.word && lv.word.length) {
+          let pre = 0; while (pre < hist.length && pre < lv.word.length && hist[pre][0] === lv.word[pre][0] && hist[pre][1] === lv.word[pre][1]) pre++;
+          $('.lword').innerHTML = `<b>${lv.wordLabel || LB.paperWord}</b> ` + lv.word.map((m, j) => `<span class="lw${j < pre ? ' on' : ''}">${nameOf(m)}</span>`).join(' ');
+          $('.lword').hidden = false;
+        } else { $('.lword').innerHTML = ''; $('.lword').hidden = true; }
+        for (const b of view.querySelectorAll('.lhand button, .lundo')) b.disabled = showing;
+        if (lv.check && lv.check.six) $('.lresult').textContent = visited.size === 6 ? lv.sixDone : fill(lv.sixSome, { k: visited.size });
+        else $('.lresult').textContent = ok ? (made <= lv.target ? LB.wonTarget : won).replace('{k}', nMoves(made)).replace('{t}', nMoves(lv.target)) : '';
+      }
+      extras();
+    }
+    function picker() {
+      const box = $('.sq-pick');
+      if (!lv.start6) { box.hidden = true; box.innerHTML = ''; return; }
+      box.hidden = false;
+      box.innerHTML = `<span class="label">${lv.startLabel}</span><div class="seg">${Object.keys(lv.start6).map(s => `<button type="button" data-s="${s}" aria-pressed="${s === S.start6}">${lv.stateCap[s]}</button>`).join('')}</div>`;
+      for (const b of box.querySelectorAll('button')) b.addEventListener('click', () => { S.start6 = b.dataset.s; picker(); restartLevel(); });
+    }
+    function renderLevel() {
+      stopShow(); anim = null; Sq = null; svg = null; hist = []; letters = []; hl = false; visited = null;
+      lv = LV[S.step];
+      if (lv.start6 && !S.start6) S.start6 = lv.startDefault;
+      $('.lstepno').textContent = LB.levelOf.replace('{k}', S.step + 1).replace('{N}', LV.length);
+      $('.lsteptitle').textContent = lv.title.replace(/<[^>]+>/g, '');
+      $('.lrefs').textContent = lv.refs;
+      $('.lexplain').innerHTML = lv.paras.map(p => `<p>${p}</p>`).join('');
+      // the paper's words, in the paper's order: a quote, then the corollary and its fold-out (level 4); level 7 puts them below its text
+      const fold = lv.fold ? `<details class="llemma"><summary>${lv.foldLabel}</summary><p>${lv.fold}</p></details>` : '';
+      $('.lquote').innerHTML = lv.kind !== 'results' && (lv.quote || lv.corollary) ? `<p class="label lqlab">${LB.inPaper}</p>${lv.quote || ''}${lv.corollary || ''}${fold}` : '';
+      view.querySelectorAll('.lnavl button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === S.step)));
+      const onBoard = lv.kind === 'board', stage = $('.lstage');
+      $('.lcount').hidden = lv.kind !== 'count'; $('.lcshow').hidden = lv.kind !== 'count';
+      stage.hidden = !onBoard; $('.lplay').hidden = !onBoard;
+      picker();
+      if (onBoard) {
+        Sq = E.Square(lv.n);
+        stage.innerHTML = `<figure class="lfig sq-lfig"><svg class="sq-lboard" viewBox="${DR.view(lv.n, 'learn')}" role="img" aria-label="${LB.aria}"></svg></figure>`
+          + `<div class="llegend"><span class="lchip"><span class="lsw sq-lt0"></span><span class="lct">${LB.legendTop}</span></span><span class="lchip"><span class="lsw sq-lt1"></span><span class="lct">${LB.legendBottom}</span></span><span class="lchip"><span class="lsw sq-lsides"></span><span class="lct">${LB.legendSides}</span></span></div>`;
+        svg = stage.querySelector('svg');
+        restartLevel();
+      } else { stage.innerHTML = ''; $('.lhand').innerHTML = ''; $('.sq-extra').innerHTML = lv.kind === 'results' ? `<p class="label lqlab">${LB.inPaper}</p>${lv.thm || ''}${lv.table || ''}${lv.quote || ''}` + (lv.open ? `<h4 class="sq-openh">${lv.openHead}</h4><div class="sq-open">${lv.open}</div>` : '') : ''; }
+      if (lv.kind === 'count') renderA();
+      $('.lprev').disabled = S.step === 0; $('.lnext').disabled = S.step === LV.length - 1;
+      update();
+    }
+    const go = d => { const s = Math.max(0, Math.min(LV.length - 1, S.step + d)); if (s !== S.step) { S.step = s; renderLevel(); } };
+    $('.lprev').addEventListener('click', () => go(-1)); $('.lnext').addEventListener('click', () => go(1));
+    LV.forEach((l, j) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span>${j + 1}. ${l.title}</span><small>${l.refs}</small>`; b.addEventListener('click', () => { S.step = j; renderLevel(); }); $('.lnavl').appendChild(b); });
+    renderLevel();
+    return {
+      key(ev) { if (ev.key === 'ArrowRight') { go(1); return true; } if (ev.key === 'ArrowLeft') { go(-1); return true; } return false; },
+      stop() { stopShow(); anim = null; if (Sq && cur) draw(cur); update(); },
+      go(j) { S.step = Math.max(0, Math.min(LV.length - 1, j)); renderLevel(); },
+      showMe, restart: restartLevel,
+      pickStart(s) { if (lv.start6 && lv.start6[s]) { S.start6 = s; picker(); restartLevel(); } },
+      state: () => ({ step: S.step, steps: LV.length, id: lv.id, kind: lv.kind, n: lv.kind === 'count' ? S.n : lv.n, k: lastA && lastA.k, rhs: lastA && lastA.r,
+        played: hist.length, hist: hist.map(nameOf), letters: letters.map(l => l.letter + '@' + l.round), start6: S.start6, goal: lv.kind === 'board' ? goalReached() : null,
+        showing, animating: !!anim, highlighted: hl, rings: Sq && lv.cluster ? (hl ? highlightOf(Sq, lv).rings : (marksOf(Sq, lv).rings || [])) : [],
+        visited: visited ? Array.from(visited).sort() : null, state: Sq && lv.cluster ? Sq.clusterState(cur, lv.cluster[0], lv.cluster[1]) : null,
+        perm: Sq && lv.cluster ? E.permName(Sq.clusterPerm(cur, lv.cluster[0], lv.cluster[1])) : null, result: $('.lresult').textContent,
+        table: lv.table5 ? [...view.querySelectorAll('.sq-extra tbody tr')].map(tr => [...tr.children].map(td => td.textContent)) : null,
+        steps: lv.steps ? steps.map(s => nameOf(s.m) + ':' + s.cells.join('')) : null, hot: lv.steps ? hot.slice() : null,
+        corollary: lv.steps && Sq ? corollaryOf() : null,
+        stepsText: lv.steps ? $('.sq-extra').textContent : null })
+    };
+  }
+  root.SQ_LEARN = { view: learnView, COUNT, marksOf, highlightOf };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* sq_ui.js */
+/* The Rubik's Square on the page: the switch «Cube | Square» under the heading, the square's own two tabs (the game and
+   «Learn the proof»), the game itself, and its keys. The cube's views, styles and scripts above are untouched: while the square
+   is shown, the attribute data-puzzle="square" on the page hides the cube's tab strip and views, and the cube's keys stay off.
+   The cube opens by default; the addresses #square and #square-learn open the square. */
+(function () {
+  'use strict';
+  /* ===== The citation of the Square's paper =====
+     SQUARE_HEXAGON_ID = null keeps the citation lines of the square hidden: no number and no link is shown.
+     When the paper has its number, write it here, for example '2612.01234'. The lines then read
+     «From the paper: Andrea Guerrieri, The diameter of the n×n×1 Rubik’s Square: the exact leading constant, 2026, hexagon:<number>.
+     Read the paper», and the link goes to https://hexagonmath.org/abs/<number><version>, as the cube's line does. */
+  const SQUARE_HEXAGON_ID = null;
+  const SQUARE_HEXAGON_VERSION = 'v1';
+
+  const E = window.SQ_ENGINE, DR = window.SQ_DRAW, TX = window.SQ_TEXT, LEARN = window.SQ_LEARN;
+  const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (x, k) => (k in o ? String(o[k]) : x));
+  const G = TX.game;
+
+  // the citation lines: hidden while there is no number
+  function citeLines(root) {
+    for (const p of root.querySelectorAll('.sq-cite')) {
+      if (SQUARE_HEXAGON_ID) {
+        p.innerHTML = `${TX.cite.lead}, ${TX.cite.year}, ${TX.cite.number.replace('{ID}', SQUARE_HEXAGON_ID)}.<a class="paperlink" href="https://hexagonmath.org/abs/${SQUARE_HEXAGON_ID}${SQUARE_HEXAGON_VERSION}"> ${TX.cite.link}</a>`;
+        p.hidden = false;
+      } else { p.innerHTML = `${TX.cite.lead}, ${TX.cite.year}.`; p.hidden = true; }
+    }
+    // while there is no number, a visible line names the paper, with no number and no link
+    for (const p of root.querySelectorAll('.sq-paper')) {
+      if (SQUARE_HEXAGON_ID) { p.innerHTML = ''; p.hidden = true; } else { p.innerHTML = `${TX.cite.paper}, ${TX.cite.paperDate}.`; p.hidden = false; }
+    }
+  }
+
+  /* ---------------- the game ---------------- */
+  // the solver plays its word one flip at a time, at the chosen speed, as the cube's Solve button does
+  const SOLVER = window.SquareSolver;
+  const subDigits = s => s.replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+  function gameView(view) {
+    let n = 3, Sq = E.Square(n), game = E.Game(Sq), anim = null, sel = null, rowSel = 0, colSel = 0, speed = 1, sol = null;
+    view.innerHTML = `
+      <header><h2 id="${view.id}-title">${G.title}</h2><p class="note cite sq-cite" hidden></p><p class="note cite sq-paper" hidden></p><p class="lede">${G.lede}</p><p class="note wordslink"><a href="#square-learn" class="sq-wl">${G.wordsLink}</a></p></header>
+      <div class="stagebox">
+        <p class="note own sq-hint">${G.hint}</p>
+        <div class="stage sq-stage"><div class="sq-play"><svg class="sq-board" role="group" aria-label="${G.aria}"><g class="sq-g"></g><g class="sq-hs"></g></svg>
+          <div class="sq-goal"><p class="note own sq-goalline"><b>${G.goalLabel}</b> ${G.goalLine}</p>
+            <div class="sq-goalpics"><figure><svg class="sq-mini sq-mini-start" role="img" aria-label="${G.goalAria}"></svg><figcaption class="note own">${G.goalStart}</figcaption></figure>
+              <figure><svg class="sq-mini sq-mini-rot" role="img" aria-label="${G.goalAria}"></svg><figcaption class="note own">${G.goalRot}</figcaption></figure></div></div></div>
+          <div class="counter"><div class="big">0</div><div class="small">${G.flips}</div></div></div>
+        <p class="phase" aria-live="polite"></p>
+      </div>
+      <div class="panel">
+        <div class="group"><span class="label">${G.sizeLabel}</span><div class="seg sq-nseg"></div>
+          <span class="label">${G.playLabel}</span><div class="seg"><button type="button" class="primary sq-scramble">${G.scramble}</button><button type="button" class="sq-undo">${G.undo}</button><button type="button" class="sq-reset">${G.reset}</button></div>
+          <p class="note">${G.how}</p><p class="note">${G.solvedHow}</p><p class="note">${G.keys}</p></div>
+        <div class="group"><span class="label">${G.solverLabel}</span><div class="seg"><button type="button" class="primary sq-solve" aria-pressed="false">${G.solve}</button><button type="button" class="sq-jump" hidden>${G.jump}</button></div>
+          <span class="label">${G.speedLabel}</span><div class="seg sq-spd"></div>
+          <p class="note own">${G.solveNote}</p><details class="sq-solfold"><summary>${G.solveFoldLabel}</summary><p>${G.solveFold}</p></details><div class="sq-sol" hidden><p class="note own sq-solinfo" aria-live="polite"></p><p class="note sq-soltext"></p><p class="note">${G.solveKey}</p></div></div>
+        <div class="group"><span class="label">${G.coloursLabel}</span>
+          <ul class="sq-legend">${G.legend.map(([cls, t]) => `<li><svg viewBox="0 0 1 1" aria-hidden="true"><rect class="${cls.startsWith('sq-t') ? 'sq-tile ' : 'sq-side '}${cls}" x="0.06" y="0.06" width="0.88" height="0.88" rx="0.16"/></svg><span>${t}</span></li>`).join('')}</ul>
+          <p class="note">${G.legendNote}</p></div>
+      </div>`;
+    const $ = s => view.querySelector(s), svg = $('.sq-board'), gT = $('.sq-g'), gH = $('.sq-hs'), stage = $('.sq-stage');
+    function layout() {
+      svg.setAttribute('viewBox', DR.view(n, 'game'));
+      svg.style.maxWidth = Math.min(30, 3 * (n + 1.95)).toFixed(2) + 'rem';
+      gH.innerHTML = DR.handles(n);
+      for (const h of gH.querySelectorAll('.sq-h')) h.setAttribute('aria-label', fill(h.dataset.k === 'R' ? G.handleRow : G.handleCol, { i: h.dataset.i }));
+      // the goal: the start position and its rotation by 180°, both solved
+      for (const [cls, st] of [['.sq-mini-start', Sq.start()], ['.sq-mini-rot', Sq.rotated()]]) { const m = $(cls); m.setAttribute('viewBox', `-0.5 -0.5 ${n + 1} ${n + 1}`); m.innerHTML = DR.board(Sq, st, {}); }
+    }
+    const draw = (st, a) => { gT.innerHTML = DR.board(Sq, st, { sel, anim: a || null }); };
+    function renderRest() {
+      const kind = Sq.solvedKind(game.st), ph = $('.phase');
+      stage.classList.toggle('done', !!kind); $('.counter .big').textContent = game.count(); $('.counter .small').innerHTML = game.count() === 1 ? G.flipOne : G.flips;
+      ph.textContent = kind ? (game.hist.length ? (kind === 'start' ? G.solvedStart : G.solvedRot) : G.start) : G.notSolved;
+      ph.classList.toggle('ok', !!kind);
+    }
+    function render() { anim = null; draw(game.st); renderRest(); }
+    function flip(mv, o) {
+      o = o || {}; if (!o.keepPlay) stopSolve();
+      const before = game.st; game.push(mv);
+      const dur = o.gap ? Math.min(260 / speed, o.gap * 0.85) : 260;
+      if (reduced() || dur < 30) { render(); return; }
+      const t0 = performance.now(), my = anim = {};
+      const step = now => { if (anim !== my) return; const x = Math.min(1, (now - t0) / dur); if (x >= 1) { anim = null; draw(game.st); return; } const e = x * x * (3 - 2 * x); draw(before, { k: mv.k, i: mv.i, s: Math.cos(Math.PI * e) }); requestAnimationFrame(step); };
+      draw(before, { k: mv.k, i: mv.i, s: 1 }); requestAnimationFrame(step); renderRest();
+    }
+    /* ---- the solver: a word from the position shown (never the history read backwards), played flip by flip ---- */
+    const btn = $('.sq-solve'), jump = $('.sq-jump'), solBox = $('.sq-sol'), info = $('.sq-solinfo'), text = $('.sq-soltext');
+    const gapNow = () => Math.max(4, Math.round(sol.base / speed));
+    function showInfo() { if (sol) info.textContent = fill(sol.word.length === 1 ? G.solveCountOne : G.solveCount, { N: sol.word.length, k: sol.i }); }
+    function stopSolve() { if (sol && sol.timer) { clearTimeout(sol.timer); sol.timer = null; } btn.textContent = G.solve; btn.setAttribute('aria-pressed', 'false'); jump.hidden = true; }
+    function tick() { if (!sol || !sol.timer) return; if (sol.i >= sol.word.length) { stopSolve(); return; } flip(sol.word[sol.i++], { keepPlay: true, gap: gapNow() }); showInfo(); if (sol.i >= sol.word.length) { stopSolve(); return; } sol.timer = setTimeout(tick, gapNow()); }
+    btn.addEventListener('click', () => {
+      if (sol && sol.timer) { stopSolve(); return; }
+      solBox.hidden = false; text.textContent = '';
+      if (Sq.solved(game.st)) { sol = null; info.textContent = G.solveAlready; return; }
+      const word = SOLVER.solveState(Sq, game.st).word;
+      sol = { word, i: 0, timer: null, base: Math.max(60, Math.min(430, Math.round(30000 / word.length))) };
+      text.textContent = word.map(mv => subDigits(mv.k + mv.i)).join(' '); showInfo();
+      btn.textContent = G.stop; btn.setAttribute('aria-pressed', 'true'); jump.hidden = false;
+      sol.timer = setTimeout(tick, 40);
+    });
+    jump.addEventListener('click', () => { if (!sol || !sol.timer) return; clearTimeout(sol.timer); sol.timer = null; while (sol.i < sol.word.length) game.push(sol.word[sol.i++]); stopSolve(); render(); showInfo(); });
+    function speeds() { const box = $('.sq-spd'); box.innerHTML = ''; [0.5, 1, 4, 16].forEach((v, j) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = G.speeds[j]; b.setAttribute('aria-pressed', String(v === speed)); b.addEventListener('click', () => { speed = v; speeds(); }); box.appendChild(b); }); }
+    gH.addEventListener('click', ev => { const h = ev.target.closest && ev.target.closest('.sq-h'); if (!h) return; const mv = { k: h.dataset.k, i: +h.dataset.i }; sel = null; flip(mv); });
+    function sizes() {
+      const box = $('.sq-nseg'); box.innerHTML = '';
+      for (let v = E.NMIN; v <= E.NMAX; v++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = String(v); b.setAttribute('aria-label', fill(G.sizeAria, { n: v })); b.setAttribute('aria-pressed', String(v === n)); b.addEventListener('click', () => setSize(v)); box.appendChild(b); }
+    }
+    const clearSol = () => { stopSolve(); sol = null; solBox.hidden = true; };
+    function setSize(v) { clearSol(); n = v; Sq = E.Square(n); game = E.Game(Sq); sel = null; rowSel = 0; colSel = 0; sizes(); layout(); render(); }
+    const undo = () => { stopSolve(); if (game.undo()) render(); };
+    $('.sq-scramble').addEventListener('click', () => { clearSol(); E.scramble(Sq, game); render(); });
+    $('.sq-undo').addEventListener('click', undo);
+    $('.sq-reset').addEventListener('click', () => { clearSol(); game.reset(); render(); });
+    sizes(); speeds(); layout(); render();
+    return {
+      // keys: arrows choose a row or a column, Enter or Space flips it (or the handle that has the focus), Backspace undoes
+      key(ev) {
+        const t = ev.target, h = t && t.closest ? t.closest('.sq-h') : null, tag = t && t.tagName;
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          if (h) { flip({ k: h.dataset.k, i: +h.dataset.i }); return true; }
+          if (tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY') return false;
+          if (sel) { flip(sel); return true; } return false;
+        }
+        if (ev.key === 'Backspace') { undo(); return true; }
+        if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { if (sel && sel.k === 'R') rowSel = Math.max(0, Math.min(n - 1, rowSel + (ev.key === 'ArrowUp' ? 1 : -1))); sel = { k: 'R', i: rowSel }; draw(game.st); return true; }
+        if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { if (sel && sel.k === 'C') colSel = Math.max(0, Math.min(n - 1, colSel + (ev.key === 'ArrowRight' ? 1 : -1))); sel = { k: 'C', i: colSel }; draw(game.st); return true; }
+        return false;
+      },
+      stop() { stopSolve(); anim = null; draw(game.st); },
+      flip: (k, i) => flip({ k, i: +i }),
+      state: () => ({ n, flips: game.count(), hist: game.hist.map(h => (h.scr ? '*' : '') + h.mv.k + h.mv.i), solved: Sq.solvedKind(game.st), phase: $('.phase').textContent,
+        counter: $('.counter .big').textContent, counterWord: $('.counter .small').textContent, colouring: Sq.colouring(game.st), animating: !!anim, sel: sel ? sel.k + sel.i : null,
+        solution: sol ? { len: sol.word.length, played: sol.i, playing: !!sol.timer, word: sol.word.map(mv => mv.k + mv.i) } : null, solInfo: info.textContent, speed })
+    };
+  }
+
+  /* ---------------- the square's tabs and the switch between the two puzzles ---------------- */
+  const root = document.getElementById('sq-root'), html = document.documentElement;
+  const TABS = [['game', 'square', G.tab, gameView], ['learn', 'square-learn', TX.learn.tab, v => LEARN.view(v)]];
+  const made = {};
+  let top = 'cube', tab = 'game', cubeLast = null;
+  root.innerHTML = `<nav class="nav" aria-label="${G.tab}"><div class="fams" role="tablist" id="sq-tabs"></div></nav>`
+    + TABS.map(([key]) => `<section class="view" id="sq-view-${key}" role="tabpanel" aria-labelledby="sq-tab-${key}" hidden></section>`).join('');
+  for (const [key, hash, label] of TABS) {
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'sq-tab-' + key; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'sq-view-' + key); b.textContent = label;
+    b.addEventListener('click', () => { setHash(hash); showTab(key); });
+    document.getElementById('sq-tabs').appendChild(b);
+  }
+  function setHash(h) { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { location.hash = h; } }
+  function showTab(key) {
+    if (made[tab] && tab !== key && made[tab].stop) made[tab].stop();
+    tab = key;
+    for (const [k, , , make] of TABS) {
+      const sec = document.getElementById('sq-view-' + k), on = k === key;
+      sec.hidden = !on; document.getElementById('sq-tab-' + k).setAttribute('aria-selected', String(on));
+      if (on && !made[k]) { made[k] = make(sec); citeLines(sec); }
+    }
+  }
+  const switchBtns = () => document.querySelectorAll('.pzsw button');
+  function mark() { for (const b of switchBtns()) b.setAttribute('aria-pressed', String(b.dataset.p === top)); }
+  function showSquare(key, fromHash) {
+    if (top === 'cube') { try { cubeLast = window.CUBEGAL && window.CUBEGAL.current ? window.CUBEGAL.current() : null; } catch (e) { cubeLast = null; } }
+    top = 'square'; html.setAttribute('data-puzzle', 'square'); root.hidden = false; mark();
+    if (!fromHash) setHash(key === 'learn' ? 'square-learn' : 'square');
+    showTab(key);
+  }
+  function showCube(fromHash) {
+    if (top === 'square' && made[tab] && made[tab].stop) made[tab].stop();
+    top = 'cube'; html.removeAttribute('data-puzzle'); root.hidden = true; mark();
+    if (!fromHash) { const k = cubeLast || 'cube'; setHash(k); if (window.CUBEGAL && window.CUBEGAL.show) window.CUBEGAL.show(k); }
+  }
+  for (const b of switchBtns()) b.addEventListener('click', () => { if (b.dataset.p === 'square') { if (top !== 'square') showSquare(tab); } else if (top !== 'cube') showCube(false); });
+  // the link «What the words mean» of the game opens the square's lessons
+  root.addEventListener('click', ev => { const a = ev.target.closest && ev.target.closest('a.sq-wl'); if (!a) return; ev.preventDefault(); setHash('square-learn'); showTab('learn'); const w = document.getElementById('square-words'); if (w && w.scrollIntoView) w.scrollIntoView({ block: 'start' }); });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'square' || h === 'square-learn') showSquare(h === 'square' ? 'game' : 'learn', true); else if (top === 'square') showCube(true); });
+  // keys: while the square is shown, its own keys act and no key reaches the cube's handler (the cube is hidden then)
+  addEventListener('keydown', ev => {
+    if (top !== 'square') return;
+    ev.stopImmediatePropagation();
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    const tag = ev.target && ev.target.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const v = made[tab]; if (v && v.key(ev)) ev.preventDefault();
+  }, true);
+  const h0 = location.hash.slice(1);
+  if (h0 === 'square' || h0 === 'square-learn') showSquare(h0 === 'square' ? 'game' : 'learn', true); else { root.hidden = true; mark(); }
+  window.SQUARE = { top: () => top, tab: () => tab, showSquare, showCube, state: key => (made[key] ? made[key].state() : null), view: key => made[key] || null, HEXAGON_ID: SQUARE_HEXAGON_ID };
+})();
+</script>
+<!-- Rubik's Square: the added block ends -->
 </body>
 </html>
