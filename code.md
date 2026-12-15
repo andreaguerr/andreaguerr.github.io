@@ -13,7 +13,7 @@ permalink: /code.html
 
 <p>A solver written for the cone programs of the S-matrix bootstrap. On the problems of its paper it is 10 to 26 times faster than SDPB, the standard solver of the field.</p>
 
-<p><strong>Paper submitted to arXiv, December 2026.</strong></p>
+<p><strong>Paper: <a href="https://arxiv.org/abs/2612.18881">arXiv:2612.18881</a>.</strong></p>
 
 <p><a href="https://github.com/andreaguerr/scone">Code on GitHub</a> · <a href="https://github.com/andreaguerr/scone/blob/main/docs/BENCHMARKS.md">The benchmarks behind the comparison</a></p>
 
