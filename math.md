@@ -26,6 +26,16 @@ permalink: /math.html
 
 <p><a href="https://hexagonmath.org/2612.01668">Read on Hexagon</a> · <a href="/puzzles-and-proofs/">Play the cube</a> · <a href="/puzzles-and-proofs/#learn">Learn the proof in seven levels</a></p>
 </div><figure><img src="/assets/images/research/cube-cluster.png" alt="A cube with twelve layers along each edge; one cluster of centre stickers is marked in orange and one slice in blue" loading="lazy"><figcaption>The cube for <em>n</em> = 12. In orange, one cluster: 24 centre stickers, four on each face. In blue, one slice; a move turns it by 90°. Figure 1 of the paper.</figcaption></figure></section>
+<section class="direction direction-top"><div>
+<h3>The diameter of the <em>n</em>×<em>n</em>×1 Rubik’s Square: the exact leading constant</h3>
+
+<p>Andrea Guerrieri<br>
+<strong>hexagon:2612.02165 · 2026</strong></p>
+
+<p>The Rubik’s Square is the <em>n</em>×<em>n</em>×1 version of the Rubik’s cube: its 2<em>n</em> moves are the half turns of one row or of one column. With <em>D</em>(<em>n</em>) the largest number of moves that a position needs, a counting argument of Demaine, Demaine, Eisenstat, Lubiw and Winslow gives a lower bound, and the paper proves that it is the truth to leading order: the limit of <em>D</em>(<em>n</em>) ln <em>n</em> / <em>n</em>² is ¼ ln 6 ≈ 0.4479. The limit has a proof checked in the Lean proof assistant.</p>
+
+<p><a href="https://hexagonmath.org/2612.02165">Read on Hexagon</a> · <a href="/puzzles-and-proofs/#square">Play the square</a> · <a href="/puzzles-and-proofs/#square-learn">Learn the proof</a></p>
+</div></section>
 </div>
 
 <p><a class="button button-primary" href="/puzzles-and-proofs/">Puzzles and proofs: play the cube <span class="arrow" aria-hidden="true"></span></a></p>
